@@ -134,7 +134,15 @@ p{margin:0}
 .pastello[aria-pressed="true"]{transform:translateY(-4px)}
 .pastello svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 3px rgb(0 0 0 / .25))}
 .pastello.gomma{color:#fff}
-.altri{display:flex;gap:8px;flex:1 1 100%;min-width:0;overflow-x:auto;padding:6px 4px 8px;scrollbar-width:thin}
+/* miniature: niente barra di scorrimento, due frecce tonde ai lati (col dito si scorre comunque) */
+.scorri{display:flex;align-items:center;gap:6px;flex:1 1 100%;min-width:0}
+.altri{display:flex;gap:8px;flex:1 1 auto;min-width:0;overflow-x:auto;padding:6px 4px 8px;scrollbar-width:none;scroll-behavior:smooth;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);mask:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent)}
+.altri::-webkit-scrollbar{display:none}
+.freccia{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:var(--nero);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 12px -6px rgb(0 0 0 / .5);transition:opacity 200ms,transform 160ms var(--esci)}
+.freccia svg{width:20px;height:20px}
+.freccia:active{transform:scale(.92)}
+.freccia:disabled{opacity:.22;cursor:default}
 .altri button{flex:none;width:58px;height:58px;padding:3px;border:0;background:#fff;border-radius:4px;cursor:pointer;box-shadow:var(--ombra);transition:transform 200ms var(--esci)}
 .altri button:hover{transform:rotate(-4deg) scale(1.05)}
 .altri button[aria-pressed="true"]{outline:3px solid var(--nero);outline-offset:2px}
@@ -161,7 +169,8 @@ p{margin:0}
   .album.grande .pastelli{flex-wrap:wrap;justify-content:center;overflow:visible;row-gap:0}
   .album.grande .sotto{flex-direction:column;align-items:stretch}
   .album.grande .comandi{justify-content:center}
-  .album.grande .altri{flex-wrap:wrap;justify-content:center;overflow:auto;max-height:calc(100svh - 420px)}
+  .album.grande .altri{flex-wrap:wrap;justify-content:center;overflow:auto;max-height:calc(100svh - 420px);-webkit-mask:none;mask:none}
+  .album.grande .freccia{display:none}
 }
 html:has(body.colora-grande),body.colora-grande{overflow:hidden}
 @media (max-width:900px){
@@ -379,7 +388,7 @@ dialog.sfogliatore::backdrop{background:rgb(20 20 20 / .82)}
               <button class="btn btn-bianco grande-btn" type="button" id="grande" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="grande">Ingrandisci il disegno</span><span data-t="chiudi_g">Ho finito</span></button>
               <button class="ricomincia" type="button" id="ricomincia"><span data-t="ricomincia">Cancella tutto e ricomincia</span></button>
             </div>
-            <div class="altri" id="altri" role="group" aria-label="Cambia disegno"></div>
+            <div class="scorri"><button type="button" class="freccia" id="altriSx" aria-label="Disegni precedenti"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="altri" id="altri" role="group" aria-label="Cambia disegno"></div><button type="button" class="freccia" id="altriDx" aria-label="Altri disegni"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
           </div>
         </div>
       </div>
@@ -812,8 +821,20 @@ function disegnaPastelli(){
   box.querySelectorAll("button").forEach(b => b.onclick = () => { scelto = PASTELLI[+b.dataset.i]; if (!scelto.gomma) tingi(scelto.c); disegnaPastelli(); });
   altri.innerHTML = DISEGNI.map((d, i) => `<button type="button" data-i="${i}" aria-pressed="${i === disegno}" aria-label="${d[lg]}"><img src="${d.m}" alt="" width="52" height="52" loading="lazy"></button>`).join("");
   altri.querySelectorAll("button").forEach(b => b.onclick = () => carica(+b.dataset.i));
+  requestAnimationFrame(frecce);
   box.scrollLeft = sp; altri.scrollLeft = sa; altri.scrollTop = st;
 }
+/* frecce delle miniature: spostano di quasi una schermata; spente quando si è all'inizio o alla fine */
+function frecce(){
+  const a = document.getElementById("altri");
+  document.getElementById("altriSx").disabled = a.scrollLeft < 4;
+  document.getElementById("altriDx").disabled = a.scrollLeft + a.clientWidth >= a.scrollWidth - 4;
+}
+document.getElementById("altriSx").onclick = () => { const a = document.getElementById("altri"); a.scrollBy({left: -a.clientWidth * .8}); };
+document.getElementById("altriDx").onclick = () => { const a = document.getElementById("altri"); a.scrollBy({left: a.clientWidth * .8}); };
+document.getElementById("altri").addEventListener("scroll", frecce, {passive:true});
+document.getElementById("altri").addEventListener("wheel", e => { const a = e.currentTarget; if (a.scrollWidth > a.clientWidth && Math.abs(e.deltaY) > Math.abs(e.deltaX)) { e.preventDefault(); a.scrollBy({left: e.deltaY, behavior: "instant"}); } }, {passive:false});
+addEventListener("resize", frecce);
 function libroDelDisegno(){
   const l = LIBRI.find(x => x.id === DISEGNI[disegno].libro), a = document.getElementById("ruspeLink");
   document.getElementById("dlTit").textContent = l.tit[lg]; document.getElementById("dlEta").textContent = l.eta[lg];
