@@ -801,7 +801,7 @@ const DISEGNI = [
 const tela = document.getElementById("tela"), ctx = tela.getContext("2d", {willReadFrequently:true});
 const N = 1200;
 const colore = document.createElement("canvas"); colore.width = colore.height = N; const cctx = colore.getContext("2d");
-let linee = null, muro = null, scelto = PASTELLI[0], disegno = 0, anima = null;
+let linee = null, muro = null, nero = null, scelto = PASTELLI[0], disegno = 0, anima = null;
 const lento = matchMedia("(prefers-reduced-motion: reduce)");
 
 function tingi(c){
@@ -850,6 +850,7 @@ function carica(i){
     const d = t.getImageData(0, 0, N, N).data;
     muro = new Uint8Array(N * N);
     for (let p = 0, j = 0; p < muro.length; p++, j += 4) muro[p] = (d[j] * .3 + d[j+1] * .59 + d[j+2] * .11) < 150 ? 1 : 0;
+    nero = new Uint8Array(muro);   /* le linee vere del disegno, prima di ingrossarle */
     chiudiFessure();
     const dd = DISEGNI[i]; /* cielo e terra: quota stimata a mano; sulle ruspe anche in automatico */
     if (dd.terra) orizzonte(dd.terra, dd.esatto); else if (dd.libro === "ruspe") orizzonte();
@@ -932,13 +933,45 @@ function stendi(zona, maxD, x0, y0){
   const macchia = document.createElement("canvas"); macchia.width = macchia.height = N;
   const m = macchia.getContext("2d"), id = m.createImageData(N, N), px = id.data;
   const hex = scelto.c, R = parseInt(hex.slice(1,3),16), G = parseInt(hex.slice(3,5),16), B = parseInt(hex.slice(5,7),16);
+  /* 1) la zona più 3 px sotto le linee: niente bordini bianchi */
+  const est = new Uint8Array(N * N);
+  let x1 = N, y1 = N, x2 = 0, y2 = 0;
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
     let dentro = zona[y * N + x];
     if (!dentro && muro[y * N + x]) {
-      for (let k = 1; k <= 3 && !dentro; k++) dentro = (x >= k && zona[y * N + x - k]) || (x < N - k && zona[y * N + x + k]) || (y >= k && zona[(y - k) * N + x]) || (y < N - k && zona[(y + k) * N + x]);
+      for (let k = 1; k <= 3 && !dentro; k++) {
+        const sx = x >= k, dx = x < N - k, su = y >= k, giu = y < N - k;
+        dentro = (sx && zona[y * N + x - k]) || (dx && zona[y * N + x + k]) || (su && zona[(y - k) * N + x]) || (giu && zona[(y + k) * N + x])
+          || (sx && su && zona[(y - k) * N + x - k]) || (dx && su && zona[(y - k) * N + x + k]) || (sx && giu && zona[(y + k) * N + x - k]) || (dx && giu && zona[(y + k) * N + x + k]);   /* anche negli spigoli */
+      }
     }
-    if (dentro) { const j = (y * N + x) * 4; px[j] = R; px[j+1] = G; px[j+2] = B; px[j+3] = 255; }
+    if (dentro) { est[y * N + x] = 1; if (x < x1) x1 = x; if (x > x2) x2 = x; if (y < y1) y1 = y; if (y > y2) y2 = y; }
   }
+  /* 2) i buchini: sacche bianche minuscole (negli angoli stretti tra le linee) attaccate alla zona vengono colorate anche loro */
+  if (x2 >= x1) {
+    x1 = Math.max(0, x1 - 2); y1 = Math.max(0, y1 - 2); x2 = Math.min(N - 1, x2 + 2); y2 = Math.min(N - 1, y2 + 2);
+    const vis = new Uint8Array(N * N), LIM = Math.round(N * N * .0003), pila = [], pezzo = [];
+    for (let y = y1; y <= y2; y++) for (let x = x1; x <= x2; x++) {
+      const p0 = y * N + x;
+      if (vis[p0] || est[p0] || nero[p0]) continue;
+      pila.length = 0; pezzo.length = 0; pila.push(p0); vis[p0] = 1; let tocca = false, troppo = false;
+      while (pila.length) {
+        const p = pila.pop(); if (!troppo) pezzo.push(p);
+        if (pezzo.length > LIM) { troppo = true; }
+        const px0 = p % N, py0 = (p / N) | 0;
+        for (const q of [p - 1, p + 1, p - N, p + N, p - N - 1, p - N + 1, p + N - 1, p + N + 1]) {   /* anche in diagonale: i buchini negli angoli */
+          const qx = q % N, qy = (q / N) | 0;
+          if (q < 0 || q >= N * N || Math.abs(qx - px0) > 1) continue;
+          if (est[q]) { tocca = true; continue; }
+          if (vis[q] || nero[q]) continue;
+          if (qx < x1 || qx > x2 || qy < y1 || qy > y2) { troppo = true; continue; }
+          vis[q] = 1; pila.push(q);
+        }
+      }
+      if (tocca && !troppo) for (const p of pezzo) est[p] = 1;
+    }
+  }
+  for (let p = 0, j = 0; p < est.length; p++, j += 4) if (est[p]) { px[j] = R; px[j+1] = G; px[j+2] = B; px[j+3] = 255; }
   m.putImageData(id, 0, 0);
   const fine = () => { if (scelto.gomma) { cctx.globalCompositeOperation = "destination-out"; cctx.drawImage(macchia, 0, 0); cctx.globalCompositeOperation = "source-over"; } else cctx.drawImage(macchia, 0, 0); ridisegna(); };
   if (anima) { cancelAnimationFrame(anima.id); anima.fine(); }
