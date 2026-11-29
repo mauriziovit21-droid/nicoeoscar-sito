@@ -19,7 +19,7 @@
 <link rel="icon" href="img/logo.png">
 <meta name="theme-color" content="#FFC400">
 <link rel="preload" href="fonts/Baloo2-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/ruspe/p3.jpg" as="image">
+<link rel="preload" href="img/album/ruspe_003.jpg" as="image">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{
@@ -108,6 +108,17 @@ p{margin:0}
 .apertura h1 .ora{position:relative;display:inline-block;z-index:0}
 .apertura h1 .ora::after{content:"";position:absolute;left:-4%;right:-4%;bottom:.08em;height:.36em;background:var(--crayon);z-index:-1;border-radius:40% 60% 45% 55% / 60% 40% 60% 40%;transform:rotate(-1.5deg);transition:background-color 300ms}
 .lead{font-size:clamp(18px,1.6vw,21px);max-width:34ch;margin-top:22px}
+/* i social sopra il titolo: bottoni tondi nei colori di ogni canale */
+.social{display:flex;align-items:center;gap:12px;margin-bottom:clamp(18px,3vw,34px)}
+.social .seguici{font:800 15px/1 var(--body);margin-right:2px}
+.social a{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 8px 14px -8px rgb(0 0 0 / .55);transition:transform 200ms var(--esci)}
+.social a:hover{transform:translateY(-3px) rotate(-5deg)}
+.social a:active{transform:scale(.94)}
+.social svg{width:25px;height:25px}
+.social .yt{background:#FF0000} .social .tt{background:#141414} .social .fb{background:#1877F2} .social .pi{background:#E60023} .social .xx{background:#141414}
+.social .ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}
+@media (max-width:900px){.social{gap:8px;margin-bottom:14px}.social a{width:40px;height:40px}.social svg{width:21px;height:21px}}
+@media (max-width:380px){.social .seguici{display:none}}
 .azioni{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:center;margin-top:28px}
 .prova{margin-top:30px;display:flex;gap:12px;align-items:flex-start;font-weight:700;max-width:34ch}
 .prova svg{flex:none;width:34px;height:34px;margin-top:-2px}
@@ -364,6 +375,15 @@ dialog.sfogliatore::backdrop{background:rgb(20 20 20 / .82)}
   <section class="apertura giallo" aria-labelledby="h1">
     <div class="wrap">
       <div class="testo">
+        <div class="social" aria-label="Nico e Oscar sui social">
+          <span class="seguici" data-t="seguici">Seguici</span>
+          <a class="yt" href="https://www.youtube.com/@NicoeOscar" target="_blank" rel="noopener" aria-label="YouTube" data-social="youtube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15.1V8.9l5.4 3.1-5.4 3.1Z"/></svg></a>
+          <a class="ig" href="https://www.instagram.com/nicoeoscar" target="_blank" rel="noopener" aria-label="Instagram" data-social="instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg></a>
+          <a class="tt" href="https://www.tiktok.com/@nicoeoscar" target="_blank" rel="noopener" aria-label="TikTok" data-social="tiktok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.2a2.8 2.8 0 1 1-2.8-2.8c.3 0 .6 0 .8.1V9.1a6.2 6.2 0 1 0 5.3 6.1V8.6a8 8 0 0 0 4.6 1.5V6.8A4.6 4.6 0 0 1 16.6 2Z"/></svg></a>
+          <a class="fb" href="https://www.facebook.com/nicoeoscar" target="_blank" rel="noopener" aria-label="Facebook" data-social="facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.4H7.6V14h2.7v8Z"/></svg></a>
+          <a class="pi" href="https://it.pinterest.com/nicoeoscar/" target="_blank" rel="noopener" aria-label="Pinterest" data-social="pinterest"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0C5.37 0 0 5.37 0 12c0 5.08 3.16 9.42 7.62 11.17-.1-.95-.2-2.4.04-3.44l1.4-5.96s-.36-.72-.36-1.78c0-1.66.97-2.9 2.17-2.9 1.02 0 1.52.77 1.52 1.69 0 1.03-.66 2.57-1 4-.28 1.2.6 2.17 1.78 2.17 2.13 0 3.77-2.25 3.77-5.49 0-2.87-2.06-4.88-5.01-4.88-3.41 0-5.41 2.56-5.41 5.2 0 1.03.4 2.13.89 2.73.1.12.11.22.08.34l-.33 1.36c-.05.22-.17.27-.4.16-1.5-.7-2.43-2.89-2.43-4.65 0-3.78 2.75-7.26 7.92-7.26 4.16 0 7.4 2.97 7.4 6.93 0 4.13-2.6 7.46-6.22 7.46-1.21 0-2.36-.63-2.75-1.38l-.75 2.85c-.27 1.04-1 2.35-1.49 3.15A12 12 0 0 0 24 12C24 5.37 18.63 0 12 0Z"/></svg></a>
+          <a class="xx" href="https://x.com/Nicoeoscar" target="_blank" rel="noopener" aria-label="X" data-social="x"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.2 2.3h3.4l-7.4 8.4 8.7 11H16l-5.3-6.9-6 6.9H1.3l7.9-9L.8 2.3h6.9l4.8 6.3 5.7-6.3Zm-1.2 17.4h1.9L6.9 4.2H4.9L17 19.7Z"/></svg></a>
+        </div>
         <h1 id="h1"><span data-t="h1a">Colora il cantiere.</span> <span class="ora" data-t="h1b">Adesso.</span></h1>
         <p class="lead" data-t="lead">Libri da colorare di Nico e Oscar per bambini da 1 a 8 anni: ruspe, case, ospedali e cantieri veri, una pagina alla volta.</p>
         <div class="azioni">
@@ -667,7 +687,7 @@ const CAT = {tutti:{it:"Tutti i tipi",en:"All kinds",de:"Alle Arten"}, colora:{i
 const T = {
   en:{skip:"Skip to the books",nav_libri:"Books",nav_video:"Cartoons",nav_gratis:"Free page",nav_scuole:"Schools & shops",
     h1a:"Color the building site.",h1b:"Right now.",lead:"Nico & Oscar coloring books for children aged 1 to 8: diggers, houses, hospitals and real building sites, one page at a time.",
-    cta:"Find the book for their age",prova:"Try it here: pick a crayon and tap the picture.",dal:"This picture is from the book",ruspe_tit:"Oscar's Diggers",ruspe_eta:"ages 2-4",ricomincia:"Erase everything and start again",grande:"Make it bigger",chiudi_g:"Done",piu:"Zoom in",meno:"Zoom out",
+    cta:"Find the book for their age",prova:"Try it here: pick a crayon and tap the picture.",dal:"This picture is from the book",ruspe_tit:"Oscar's Diggers",ruspe_eta:"ages 2-4",ricomincia:"Erase everything and start again",grande:"Make it bigger",seguici:"Follow us",chiudi_g:"Done",piu:"Zoom in",meno:"Zoom out",
     eta_tit:"How old is the child?",eta_txt:"Tap the crayon with their age and we'll show you the right books. All printed on one side only, available on Amazon.",anni:"years",
     buy:"Buy on Amazon",buy_s:"On Amazon",tocca:"Tap the picture to color it",carta:"Paperback",kindle:"Kindle eBook",soon:"Coming soon",nolg:"Italian edition on Amazon.it",sfoglia:"Look inside",vuoto:"No books here yet: try another crayon.",
     nat_h2:"A Christmas gift to color",nat_txt:"Nico and Oscar build Santa's village: elves, reindeer and a nice wide chimney to color!",nat_nota2:"Gift pack book + colored pencils: on request only, hand delivered locally.",nat_btn2:"Gift it on Amazon",nat_sfoglia2:"Look inside",nat_pac2:"Order the pack with pencils",
@@ -683,7 +703,7 @@ const T = {
     f_diritti:"All rights reserved. No part of this website, including the characters Nico and Oscar, illustrations and texts, may be reproduced without the author's permission. The free coloring page may be printed for personal, non-commercial use only."},
   de:{skip:"Zu den Büchern",nav_libri:"Bücher",nav_video:"Zeichentrick",nav_gratis:"Gratis-Bild",nav_scuole:"Schulen & Läden",
     h1a:"Mal die Baustelle aus.",h1b:"Jetzt.",lead:"Malbücher mit Nico & Oscar für Kinder von 1 bis 8 Jahren: Bagger, Häuser, Krankenhäuser und echte Baustellen, Seite für Seite.",
-    cta:"Das Buch für sein Alter finden",prova:"Probier es hier: Stift wählen und aufs Bild tippen.",dal:"Dieses Bild ist aus dem Buch",ruspe_tit:"Oscars Bagger",ruspe_eta:"2-4 Jahre",ricomincia:"Alles löschen und neu anfangen",grande:"Größer machen",chiudi_g:"Fertig",piu:"Vergrößern",meno:"Verkleinern",
+    cta:"Das Buch für sein Alter finden",prova:"Probier es hier: Stift wählen und aufs Bild tippen.",dal:"Dieses Bild ist aus dem Buch",ruspe_tit:"Oscars Bagger",ruspe_eta:"2-4 Jahre",ricomincia:"Alles löschen und neu anfangen",grande:"Größer machen",seguici:"Folge uns",chiudi_g:"Fertig",piu:"Vergrößern",meno:"Verkleinern",
     eta_tit:"Wie alt ist das Kind?",eta_txt:"Tippe auf den Stift mit seinem Alter: Wir zeigen dir die passenden Bücher. Alle einseitig bedruckt, erhältlich bei Amazon.",anni:"Jahre",
     buy:"Bei Amazon kaufen",buy_s:"Bei Amazon",tocca:"Tippe aufs Bild zum Ausmalen",carta:"Taschenbuch",kindle:"Kindle-eBook",soon:"Bald erhältlich",nolg:"Italienische Ausgabe bei Amazon.it",sfoglia:"Blick ins Buch",vuoto:"Hier gibt es noch keine Bücher: probier einen anderen Stift.",
     nat_h2:"Ein Weihnachtsgeschenk zum Ausmalen",nat_txt:"Nico und Oscar bauen das Weihnachtsdorf: Wichtel, Rentiere und ein breiter Kamin zum Ausmalen!",nat_nota2:"Geschenkset Buch + Buntstifte: nur auf Bestellung, persönliche Übergabe vor Ort.",nat_btn2:"Bei Amazon verschenken",nat_sfoglia2:"Blick ins Buch",nat_pac2:"Set mit Buntstiften bestellen",
@@ -1054,6 +1074,11 @@ document.querySelectorAll(".yt").forEach(b => b.addEventListener("click", () => 
   b.replaceWith(f);
 }, {once:true}));
 
+/* ===== Clic sui social contati da GoatCounter ===== */
+document.addEventListener("click", e => {
+  const a = e.target.closest("a[data-social]"); if (!a || !window.goatcounter || !goatcounter.count) return;
+  goatcounter.count({path:"clic-social-" + a.dataset.social, title:"Social " + a.dataset.social, event:true});
+});
 /* ===== Clic verso Amazon contati da GoatCounter ===== */
 document.addEventListener("click", e => {
   const a = e.target.closest('a[href*="amazon."]'); if (!a || !window.goatcounter || !goatcounter.count) return;
