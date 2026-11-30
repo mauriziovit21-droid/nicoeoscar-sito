@@ -145,6 +145,14 @@ p{margin:0}
 .pastello[aria-pressed="true"]{transform:translateY(-4px)}
 .pastello svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 3px rgb(0 0 0 / .25))}
 .pastello.gomma{color:#fff}
+/* sfumature del pastello scelto: dal molto chiaro al molto scuro */
+.toni{display:flex;align-items:center;justify-content:center;gap:9px;padding:4px 2px 6px;font:800 13px/1 var(--body)}
+.toni[hidden]{display:none}
+.toni button{width:34px;height:34px;border-radius:50%;border:3px solid #fff;padding:0;cursor:pointer;background:var(--t);box-shadow:0 3px 6px -2px rgb(0 0 0 / .45);transition:transform 160ms var(--esci),border-color 160ms}
+.toni button:hover{transform:scale(1.08)}
+.toni button[aria-pressed="true"]{transform:scale(1.2);border-color:var(--nero)}
+.altri button{position:relative}
+.altri button.fatto::after{content:"";position:absolute;right:-5px;top:-5px;width:14px;height:14px;border-radius:50%;background:#19A55A;border:2px solid #fff;box-shadow:0 1px 3px rgb(0 0 0 / .4)}
 /* miniature: niente barra di scorrimento, due frecce tonde ai lati (col dito si scorre comunque) */
 .scorri{display:flex;align-items:center;gap:6px;flex:1 1 100%;min-width:0}
 .altri{display:flex;gap:8px;flex:1 1 auto;min-width:0;overflow-x:auto;padding:6px 4px 8px;scrollbar-width:none;scroll-behavior:smooth;
@@ -403,6 +411,7 @@ dialog.sfogliatore::backdrop{background:rgb(20 20 20 / .82)}
         </div>
         <div class="strumenti">
           <div class="pastelli" id="pastelli" role="group" aria-label="Pastelli"></div>
+          <div class="toni" id="toni" role="group" aria-label="Più chiaro o più scuro"></div>
           <div class="sotto">
             <div class="comandi">
               <button class="btn btn-bianco grande-btn" type="button" id="grande" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="grande">Ingrandisci il disegno</span><span data-t="chiudi_g">Ho finito</span></button>
@@ -818,7 +827,8 @@ const DISEGNI = [
   {f:"img/album/casa_008.jpg", m:"img/album/mini/casa_008.jpg", libro:"casa", it:"Lo scavo", en:"Digging the hole", de:"Die Baugrube"},
   {f:"img/album/casa_023.jpg", m:"img/album/mini/casa_023.jpg", libro:"casa", it:"La casa finita", en:"The finished house", de:"Das fertige Haus", terra:0.703},
   {f:"img/album/mandala_017.jpg", m:"img/album/mini/mandala_017.jpg", libro:"mandala", it:"Il mandala di Oscar", en:"Oscar's mandala", de:"Oscars Mandala"},
-  {f:"img/album/mandala_005.jpg", m:"img/album/mini/mandala_005.jpg", libro:"mandala", it:"Il mandala degli ingranaggi", en:"The gears mandala", de:"Das Zahnrad-Mandala"}
+  {f:"img/album/mandala_005.jpg", m:"img/album/mini/mandala_005.jpg", libro:"mandala", it:"Il mandala degli ingranaggi", en:"The gears mandala", de:"Das Zahnrad-Mandala"},
+  {f:"img/album/mandala_083.jpg", m:"img/album/mini/mandala_083.jpg", libro:"mandala", it:"Il grande mandala di Oscar (difficile)", en:"Oscar's big mandala (hard)", de:"Oscars großes Mandala (schwer)"}
 ];
 const tela = document.getElementById("tela"), ctx = tela.getContext("2d", {willReadFrequently:true});
 const N = 1200;
@@ -836,12 +846,32 @@ function svgPastello(p){
   if (p.gomma) return `<svg viewBox="0 0 36 112" aria-hidden="true"><rect x="3" y="30" width="30" height="80" rx="6" fill="#FF8FB0"/><rect x="3" y="12" width="30" height="26" rx="6" fill="#fff" stroke="#141414" stroke-width="2"/><rect x="3" y="58" width="30" height="8" fill="#141414" opacity=".2"/></svg>`;
   return `<svg viewBox="0 0 36 112" aria-hidden="true"><path d="M18 2 L31 30 H5 Z" fill="#F4D7A8"/><path d="M18 2 L23.5 14 H12.5 Z" fill="currentColor"/><rect x="4" y="29" width="28" height="82" rx="4" fill="currentColor"/><rect x="4" y="42" width="28" height="7" fill="#141414" opacity=".22"/><rect x="4" y="94" width="28" height="7" fill="#141414" opacity=".22"/></svg>`;
 }
+/* ===== Sfumature: ogni pastello anche più chiaro o più scuro ===== */
+let tono = 0;
+const TONI = [2, 1, 0, -1, -2];
+const NOMI_TONO = {it:["Molto chiaro","Chiaro","Normale","Scuro","Molto scuro"], en:["Very light","Light","Normal","Dark","Very dark"], de:["Sehr hell","Hell","Normal","Dunkel","Sehr dunkel"]};
+function tinta(c, t){
+  let r = parseInt(c.slice(1,3),16), g = parseInt(c.slice(3,5),16), b = parseInt(c.slice(5,7),16);
+  if (t > 0) { const k = [.38, .66][t - 1]; r += (255 - r) * k; g += (255 - g) * k; b += (255 - b) * k; }
+  if (t < 0) { const k = [.3, .52][-t - 1]; r *= 1 - k; g *= 1 - k; b *= 1 - k; }
+  return "#" + [r, g, b].map(v => Math.round(v).toString(16).padStart(2, "0")).join("");
+}
+function coloreAttuale(){ return scelto.gomma ? "#FFFFFF" : tinta(scelto.c, tono); }
+function disegnaToni(){
+  const box = document.getElementById("toni");
+  box.hidden = !!scelto.gomma;
+  if (scelto.gomma) return;
+  const nomi = NOMI_TONO[lg] || NOMI_TONO.it;
+  box.innerHTML = TONI.map((t, k) => `<button type="button" style="--t:${tinta(scelto.c, t)}" data-t="${t}" aria-pressed="${t === tono}" aria-label="${nomi[k]}" title="${nomi[k]}"></button>`).join("");
+  box.querySelectorAll("button").forEach(b => b.onclick = () => { tono = +b.dataset.t; tingi(coloreAttuale()); disegnaToni(); });
+}
 function disegnaPastelli(){
   const box = document.getElementById("pastelli"), altri = document.getElementById("altri");
   const sp = box.scrollLeft, sa = altri.scrollLeft, st = altri.scrollTop;   /* ridisegnare non deve riportare le file all'inizio */
   box.innerHTML = PASTELLI.map((p, i) => `<button type="button" class="pastello${p.gomma ? " gomma" : ""}" style="--c:${p.c}" data-i="${i}" aria-pressed="${p === scelto}" aria-label="${p[lg]}">${svgPastello(p)}</button>`).join("");
-  box.querySelectorAll("button").forEach(b => b.onclick = () => { scelto = PASTELLI[+b.dataset.i]; if (!scelto.gomma) tingi(scelto.c); disegnaPastelli(); });
-  altri.innerHTML = DISEGNI.map((d, i) => `<button type="button" data-i="${i}" aria-pressed="${i === disegno}" aria-label="${d[lg]}"><img src="${d.m}" alt="" width="52" height="52" loading="lazy"></button>`).join("");
+  box.querySelectorAll("button").forEach(b => b.onclick = () => { scelto = PASTELLI[+b.dataset.i]; tono = 0; if (!scelto.gomma) tingi(scelto.c); disegnaPastelli(); });
+  disegnaToni();
+  altri.innerHTML = DISEGNI.map((d, i) => `<button type="button" data-i="${i}" class="${miniDi(i) ? "fatto" : ""}" aria-pressed="${i === disegno}" aria-label="${d[lg]}"><img src="${miniDi(i) || d.m}" alt="" width="52" height="52" loading="lazy"></button>`).join("");
   altri.querySelectorAll("button").forEach(b => b.onclick = () => carica(+b.dataset.i));
   requestAnimationFrame(frecce);
   box.scrollLeft = sp; altri.scrollLeft = sa; altri.scrollTop = st;
@@ -862,8 +892,38 @@ function libroDelDisegno(){
   document.getElementById("dlTit").textContent = l.tit[lg]; document.getElementById("dlEta").textContent = l.eta[lg];
   a.href = linkDi(l); a.dataset.id = l.id + "-album";
 }
+/* ===== Memoria: ogni disegno colorato resta com'era, anche chiudendo la pagina (salvato nel browser) ===== */
+const memoria = new Map(), mini = new Map();
+let sporco = false;
+const CHIAVE = i => "album-colori:" + DISEGNI[i].f, CHIAVE_MINI = i => "album-mini:" + DISEGNI[i].f;
+function miniDi(i){ if (mini.has(i)) return mini.get(i); try { const u = localStorage.getItem(CHIAVE_MINI(i)); if (u) { mini.set(i, u); return u; } } catch (e) {} return ""; }
+function salva(){
+  if (!muro || !sporco || !linee) return;
+  const c = document.createElement("canvas"); c.width = c.height = N; c.getContext("2d").drawImage(colore, 0, 0);
+  memoria.set(disegno, c);
+  const m = document.createElement("canvas"); m.width = m.height = 120; const mc = m.getContext("2d");
+  mc.fillStyle = "#fff"; mc.fillRect(0, 0, 120, 120); mc.drawImage(colore, 0, 0, 120, 120);
+  mc.globalCompositeOperation = "multiply"; mc.drawImage(linee, 0, 0, 120, 120);
+  const u = m.toDataURL("image/jpeg", .82); mini.set(disegno, u);
+  try { localStorage.setItem(CHIAVE(disegno), colore.toDataURL("image/png")); localStorage.setItem(CHIAVE_MINI(disegno), u); } catch (e) {}
+}
+function dimentica(i){
+  memoria.delete(i); mini.delete(i); sporco = false;
+  try { localStorage.removeItem(CHIAVE(i)); localStorage.removeItem(CHIAVE_MINI(i)); } catch (e) {}
+}
+addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") salva(); });
+addEventListener("pagehide", salva);
+function riprendi(i){
+  if (memoria.has(i)) { cctx.drawImage(memoria.get(i), 0, 0); sporco = true; return true; }
+  let u = null; try { u = localStorage.getItem(CHIAVE(i)); } catch (e) {}
+  if (!u) return false;
+  const im = new Image();
+  im.onload = () => { if (disegno !== i) return; cctx.drawImage(im, 0, 0); sporco = true; ridisegna(); };
+  im.src = u; return true;
+}
 function carica(i){
-  disegno = i; muro = null; disegnaPastelli(); libroDelDisegno();
+  salva();
+  disegno = i; muro = null; sporco = false; disegnaPastelli(); libroDelDisegno();
   const img = new Image();
   img.onload = () => {
     linee = img;
@@ -877,7 +937,9 @@ function carica(i){
     const dd = DISEGNI[i]; /* cielo e terra: quota stimata a mano; sulle ruspe anche in automatico */
     if (dd.terra) orizzonte(dd.terra, dd.esatto); else if (dd.libro === "ruspe") orizzonte();
     cctx.clearRect(0, 0, N, N);
+    const ripreso = riprendi(i);
     ridisegna();
+    if (ripreso) window._primo = 1;
     if (i === 0 && !window._primo) { window._primo = 1; setTimeout(() => { const s0 = scelto; scelto = PASTELLI[0]; riempi(N * (.025 + .95 * .42), N * .95 * .52); scelto = s0; }, lento.matches ? 0 : 250); }
     tela.setAttribute("aria-label", `${DISEGNI[i][lg]}: ${lg === "it" ? "tocca una zona per colorarla" : lg === "de" ? "tippe auf eine Fläche zum Ausmalen" : "tap an area to color it"}`);
   };
@@ -954,7 +1016,7 @@ function orizzonte(stima, esatto){
 function stendi(zona, maxD, x0, y0){
   const macchia = document.createElement("canvas"); macchia.width = macchia.height = N;
   const m = macchia.getContext("2d"), id = m.createImageData(N, N), px = id.data;
-  const hex = scelto.c, R = parseInt(hex.slice(1,3),16), G = parseInt(hex.slice(3,5),16), B = parseInt(hex.slice(5,7),16);
+  const hex = coloreAttuale(), R = parseInt(hex.slice(1,3),16), G = parseInt(hex.slice(3,5),16), B = parseInt(hex.slice(5,7),16);
   /* 1) la zona più 3 px sotto le linee: niente bordini bianchi */
   const est = new Uint8Array(N * N);
   let x1 = N, y1 = N, x2 = 0, y2 = 0;
@@ -1019,7 +1081,7 @@ tela.addEventListener("pointerup", e => {
   if (!giu || e.pointerId !== giu.id || Math.hypot(e.clientX - giu.x, e.clientY - giu.y) > 10) { giu = null; return; }
   giu = null;
   const r = tela.getBoundingClientRect();
-  riempi((e.clientX - r.left) * N / r.width, (e.clientY - r.top) * N / r.height);
+  riempi((e.clientX - r.left) * N / r.width, (e.clientY - r.top) * N / r.height); sporco = true;
   document.getElementById("tocca").classList.add("via");
   if (!tela.dataset.usata) { tela.dataset.usata = 1; if (window.goatcounter && goatcounter.count) goatcounter.count({path:"colora-album", title:"Ha colorato l'album", event:true}); }
 });
@@ -1030,7 +1092,7 @@ function grande(on){
 }
 document.getElementById("grande").onclick = () => grande(!album.classList.contains("grande"));
 addEventListener("keydown", e => { if (e.key === "Escape" && album.classList.contains("grande")) grande(false); });
-document.getElementById("ricomincia").onclick = () => { cctx.clearRect(0, 0, N, N); ridisegna(); };
+document.getElementById("ricomincia").onclick = () => { cctx.clearRect(0, 0, N, N); ridisegna(); dimentica(disegno); disegnaPastelli(); };
 
 /* ===== Sfoglia le pagine ===== */
 const SF = document.getElementById("sfoglia"), SFI = document.getElementById("sfImg");
