@@ -344,7 +344,7 @@ html:has(body.colora-grande),body.colora-grande{overflow:hidden}
 .tv-natale .play{width:58px;height:58px}
 .tv-natale .play svg{width:24px;height:24px;margin-left:3px}
 .tv-natale .dida{font:800 15px/1.2 var(--body);text-align:center;margin-top:7px}
-@media (max-width:900px){.tv-natale.on{display:none}}
+@media (max-width:900px){.tv-natale{width:min(340px,100%);margin:6px auto 0}}  /* sul telefono sta sotto l'album (lo sposta lo script) */
 
 /* DISEGNO GRATIS */
 .modulo{padding:clamp(22px,3vw,34px);transform:rotate(-.8deg);max-width:520px}
@@ -1379,6 +1379,10 @@ document.getElementById("formEmail").addEventListener("submit", ev => {
 /* ===== Natale: dal 1 novembre al 24 dicembre (o con ?natale=1) ===== */
 (function(){ const o = new Date(), m = o.getMonth() + 1, g = o.getDate();
   if (m === 11 || (m === 12 && g <= 24) || qs.has("natale")) { document.getElementById("natale").classList.add("on"); document.getElementById("tvNatale").classList.add("on"); } })();
+/* video di Natale: su schermi stretti va sotto l'album, per non spingere giù il disegno da colorare */
+(function(){ const tv = document.getElementById("tvNatale"), mq = matchMedia("(max-width:900px)");
+  const metti = () => { if (mq.matches) document.getElementById("album").after(tv); else document.querySelector(".apertura .testo").append(tv); };
+  metti(); mq.addEventListener("change", metti); })();
 
 /* ===== Video: si carica solo al clic ===== */
 document.querySelectorAll("button.yt[data-id]").forEach(b => b.addEventListener("click", () => {
