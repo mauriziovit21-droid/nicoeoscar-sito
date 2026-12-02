@@ -135,8 +135,8 @@ p{margin:0}
 /* blocco sotto il disegno: copertina piccola + libro + bottone, su una riga sola così non ruba spazio al disegno */
 .da-libro{display:flex;align-items:center;gap:6px 12px;margin-top:12px;font-size:15px;padding:0 4px;line-height:1.25}
 .da-libro b{font-family:var(--disp);font-size:17px}
-.mini-cop{flex:none;display:block;width:56px;height:56px;border-radius:4px;overflow:hidden;box-shadow:var(--ombra);transform:rotate(-3deg);transition:transform 200ms var(--esci)}
-.mini-cop:hover{transform:rotate(0) scale(1.06)}
+.mini-cop{flex:none;display:block;width:56px;height:56px;border-radius:4px;overflow:hidden;box-shadow:var(--ombra);transition:transform 200ms var(--esci)}
+.mini-cop:hover{transform:scale(1.06)}
 .mini-cop img{width:100%;height:100%;object-fit:cover}
 .dl-t{flex:1 1 auto;min-width:0}
 .mini-btn{flex:none;min-height:44px;padding:0 16px;font-size:15px}
@@ -459,7 +459,7 @@ dialog.sfogliatore::backdrop{background:rgb(20 20 20 / .82)}
           <span class="tocca" id="tocca" aria-hidden="true" data-t="tocca">Tocca il disegno per colorarlo</span>
           <div class="vista" id="vista"><canvas id="tela" width="1200" height="1200" role="img" aria-label="Pagina da colorare delle Ruspe di Oscar: tocca una zona per colorarla"></canvas></div>
           <div class="da-libro">
-            <a class="mini-cop" id="dlCop" href="https://www.amazon.it/dp/B0HNH5T5PX" target="_blank" rel="noopener" data-id="ruspe-album-cop"><img id="dlCopImg" src="img/cop/ruspe.jpg" alt="Copertina del libro Le ruspe di Oscar" width="64" height="64"></a>
+            <a class="mini-cop" id="dlCop" href="https://www.amazon.it/dp/B0HNH5T5PX" target="_blank" rel="noopener" data-id="ruspe-album-cop"><img id="dlCopImg" src="img/cop/ruspe_s.jpg" alt="Copertina del libro Le ruspe di Oscar" width="56" height="56"></a>
             <span class="dl-t"><span data-t="dal">Questo disegno è nel libro</span> <b id="dlTit">Le ruspe di Oscar</b> · <span id="dlEta">2-4 anni</span></span>
             <a class="btn btn-nero mini-btn" id="ruspeLink" href="https://www.amazon.it/dp/B0HNH5T5PX" target="_blank" rel="noopener" data-id="ruspe-album" data-t="buy">Compra su Amazon</a>
           </div>
@@ -1004,7 +1004,7 @@ function libroDelDisegno(){
   a.href = linkDi(l); a.dataset.id = l.id + "-album";
   const cl = document.getElementById("dlCop"), ci = document.getElementById("dlCopImg");   /* copertina piccola del libro */
   cl.href = a.href; cl.dataset.id = l.id + "-album-cop";
-  ci.src = `img/cop/${l.id}.jpg`; ci.alt = (lg === "de" ? "Buchcover: " : lg === "en" ? "Book cover: " : "Copertina del libro ") + l.tit[lg];
+  ci.src = `img/cop/${l.id}_s.jpg`; ci.alt = (lg === "de" ? "Buchcover: " : lg === "en" ? "Book cover: " : "Copertina del libro ") + l.tit[lg];
 }
 /* ===== Memoria: ogni disegno colorato resta com'era, anche chiudendo la pagina (salvato nel browser) ===== */
 const memoria = new Map(), mini = new Map();
