@@ -338,6 +338,13 @@ html:has(body.colora-grande),body.colora-grande{overflow:hidden}
 .tv button:hover .play{transform:scale(1.08)}
 .tv .play svg{width:36px;height:36px;margin-left:5px;color:#fff}
 .tv iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+/* video di Natale nell'apertura: solo dal 1/11 al 24/12 e solo su schermi larghi */
+.tv-natale{display:none;max-width:340px;margin-top:26px;padding:8px 8px 7px;transform:rotate(-1.5deg)}
+.tv-natale.on{display:block}
+.tv-natale .play{width:58px;height:58px}
+.tv-natale .play svg{width:24px;height:24px;margin-left:3px}
+.tv-natale .dida{font:800 15px/1.2 var(--body);text-align:center;margin-top:7px}
+@media (max-width:900px){.tv-natale.on{display:none}}
 
 /* DISEGNO GRATIS */
 .modulo{padding:clamp(22px,3vw,34px);transform:rotate(-.8deg);max-width:520px}
@@ -453,6 +460,13 @@ dialog.sfogliatore::backdrop{background:rgb(20 20 20 / .82)}
           <a class="btn btn-nero" href="#libri"><span data-t="cta">Trova il libro per la sua età</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v13m-5-5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
         <p class="prova"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M4 27c6-1 10-6 14-12s7-9 12-10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M23 4l7 1-2 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="prova">Prova qui: scegli un pastello e tocca il disegno.</span></p>
+        <div class="tv foglio nastro tv-natale" id="tvNatale">
+          <button class="yt" type="button" data-id="x452G4Ja86o" aria-label="Guarda Din don! Il villaggio di Babbo Natale, la canzone di Natale di Nico e Oscar">
+            <img src="img/video_natale.jpg" alt="" loading="lazy" width="800" height="450">
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor"/></svg></span>
+          </button>
+          <p class="dida" data-t="vn_dida">Novità: la canzone di Natale!</p>
+        </div>
       </div>
 
       <div class="album" id="album">
@@ -793,7 +807,7 @@ const T = {
   en:{skip:"Skip to the books",nav_libri:"Books",nav_video:"Cartoons",nav_gratis:"Free page",nav_scuole:"Schools & shops",
     h1a:"Coloring pages online.",h1b:"Free.",lead:"Color with a finger or a stylus: diggers, mandalas and animals to color online on tablet and phone, for children aged 1 to 8.",
     indietro:"Go back",salva:"Save my drawing",salvato:"Saved!",
-    cta:"Find the book for their age",prova:"Try it here: pick a crayon and tap the picture.",dal:"This picture is from the book",ruspe_tit:"Oscar's Diggers",ruspe_eta:"ages 2-4",ricomincia:"Erase everything and start again",grande:"Make it bigger",seguici:"Follow us",chiudi_g:"Done",piu:"Zoom in",meno:"Zoom out",
+    cta:"Find the book for their age",prova:"Try it here: pick a crayon and tap the picture.",vn_dida:"New: the Christmas song! (in Italian)",dal:"This picture is from the book",ruspe_tit:"Oscar's Diggers",ruspe_eta:"ages 2-4",ricomincia:"Erase everything and start again",grande:"Make it bigger",seguici:"Follow us",chiudi_g:"Done",piu:"Zoom in",meno:"Zoom out",
     eta_tit:"How old is the child?",eta_txt:"Tap the crayon with their age and we'll show you the right books. All printed on one side only, available on Amazon.",anni:"years",
     buy:"Buy on Amazon",buy_s:"On Amazon",tocca:"Tap the picture to color it",carta:"Paperback",kindle:"Kindle eBook",soon:"Coming soon",nolg:"Italian edition on Amazon.it",sfoglia:"Look inside",vuoto:"No books here yet: try another crayon.",
     nat_h2:"A Christmas gift to color",nat_txt:"Nico and Oscar build Santa's village: elves, reindeer and a nice wide chimney to color!",nat_nota2:"Gift pack book + colored pencils: on request only, hand delivered locally.",nat_btn2:"Gift it on Amazon",nat_sfoglia2:"Look inside",nat_pac2:"Order the pack with pencils",
@@ -810,7 +824,7 @@ const T = {
   de:{skip:"Zu den Büchern",nav_libri:"Bücher",nav_video:"Zeichentrick",nav_gratis:"Gratis-Bild",nav_scuole:"Schulen & Läden",
     h1a:"Ausmalbilder online.",h1b:"Gratis.",lead:"Mit dem Finger oder dem Stift ausmalen: Bagger, Mandalas und Tiere online auf Tablet und Handy, für Kinder von 1 bis 8 Jahren.",
     indietro:"Zurück",salva:"Bild speichern",salvato:"Gespeichert!",
-    cta:"Das Buch für sein Alter finden",prova:"Probier es hier: Stift wählen und aufs Bild tippen.",dal:"Dieses Bild ist aus dem Buch",ruspe_tit:"Oscars Bagger",ruspe_eta:"2-4 Jahre",ricomincia:"Alles löschen und neu anfangen",grande:"Größer machen",seguici:"Folge uns",chiudi_g:"Fertig",piu:"Vergrößern",meno:"Verkleinern",
+    cta:"Das Buch für sein Alter finden",prova:"Probier es hier: Stift wählen und aufs Bild tippen.",vn_dida:"Neu: das Weihnachtslied! (auf Italienisch)",dal:"Dieses Bild ist aus dem Buch",ruspe_tit:"Oscars Bagger",ruspe_eta:"2-4 Jahre",ricomincia:"Alles löschen und neu anfangen",grande:"Größer machen",seguici:"Folge uns",chiudi_g:"Fertig",piu:"Vergrößern",meno:"Verkleinern",
     eta_tit:"Wie alt ist das Kind?",eta_txt:"Tippe auf den Stift mit seinem Alter: Wir zeigen dir die passenden Bücher. Alle einseitig bedruckt, erhältlich bei Amazon.",anni:"Jahre",
     buy:"Bei Amazon kaufen",buy_s:"Bei Amazon",tocca:"Tippe aufs Bild zum Ausmalen",carta:"Taschenbuch",kindle:"Kindle-eBook",soon:"Bald erhältlich",nolg:"Italienische Ausgabe bei Amazon.it",sfoglia:"Blick ins Buch",vuoto:"Hier gibt es noch keine Bücher: probier einen anderen Stift.",
     nat_h2:"Ein Weihnachtsgeschenk zum Ausmalen",nat_txt:"Nico und Oscar bauen das Weihnachtsdorf: Wichtel, Rentiere und ein breiter Kamin zum Ausmalen!",nat_nota2:"Geschenkset Buch + Buntstifte: nur auf Bestellung, persönliche Übergabe vor Ort.",nat_btn2:"Bei Amazon verschenken",nat_sfoglia2:"Blick ins Buch",nat_pac2:"Set mit Buntstiften bestellen",
@@ -1364,10 +1378,10 @@ document.getElementById("formEmail").addEventListener("submit", ev => {
 
 /* ===== Natale: dal 1 novembre al 24 dicembre (o con ?natale=1) ===== */
 (function(){ const o = new Date(), m = o.getMonth() + 1, g = o.getDate();
-  if (m === 11 || (m === 12 && g <= 24) || qs.has("natale")) document.getElementById("natale").classList.add("on"); })();
+  if (m === 11 || (m === 12 && g <= 24) || qs.has("natale")) { document.getElementById("natale").classList.add("on"); document.getElementById("tvNatale").classList.add("on"); } })();
 
 /* ===== Video: si carica solo al clic ===== */
-document.querySelectorAll(".yt").forEach(b => b.addEventListener("click", () => {
+document.querySelectorAll("button.yt[data-id]").forEach(b => b.addEventListener("click", () => {
   const f = document.createElement("iframe");
   f.src = "https://www.youtube-nocookie.com/embed/" + b.dataset.id + "?autoplay=1&rel=0";
   f.title = b.getAttribute("aria-label"); f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
