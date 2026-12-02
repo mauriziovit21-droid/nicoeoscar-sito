@@ -898,7 +898,7 @@ const DISEGNI = [
   {f:"img/album/ruspe_003.jpg", m:"img/album/mini/ruspe_003.jpg", libro:"ruspe", it:"L'escavatore", en:"The excavator", de:"Der Bagger"},
   {f:"img/album/natale_003.jpg", m:"img/album/mini/natale_003.jpg", libro:"natale", it:"Pronti per il cantiere", en:"Ready to build", de:"Bereit zum Bauen", terra:0.76},
   {f:"img/album/natale_006.jpg", m:"img/album/mini/natale_006.jpg", libro:"natale", it:"Il villaggio di Babbo Natale", en:"Santa's village", de:"Das Dorf vom Weihnachtsmann"},
-  {f:"img/album/natale_007.jpg", m:"img/album/mini/natale_007.jpg", libro:"natale", it:"La ruspa nella neve", en:"The loader in the snow", de:"Der Radlader im Schnee"},
+  {f:"img/album/natale_007.jpg", m:"img/album/mini/natale_007.jpg", libro:"natale", it:"La ruspa nella neve", en:"The loader in the snow", de:"Der Radlader im Schnee", terra:0.36},
   {f:"img/album/natale_017.jpg", m:"img/album/mini/natale_017.jpg", libro:"natale", it:"La casa di Babbo Natale", en:"Santa's house", de:"Das Haus vom Weihnachtsmann", terra:0.76},
   {f:"img/album/natale_019.jpg", m:"img/album/mini/natale_019.jpg", libro:"natale", it:"L'albero di Natale", en:"The Christmas tree", de:"Der Weihnachtsbaum", terra:0.741},
   {f:"img/album/natale_021.jpg", m:"img/album/mini/natale_021.jpg", libro:"natale", it:"La slitta vola", en:"The flying sleigh", de:"Der fliegende Schlitten", terra:0.76},
@@ -922,7 +922,7 @@ const DISEGNI = [
   {f:"img/album/amici_037.jpg", m:"img/album/mini/amici_037.jpg", libro:"amici", it:"Il pinguino", en:"The penguin", de:"Der Pinguin", terra:0.7885},
   {f:"img/album/amici_040.jpg", m:"img/album/mini/amici_040.jpg", libro:"amici", it:"La farfalla", en:"The butterfly", de:"Der Schmetterling"},
   {f:"img/album/casa_003.jpg", m:"img/album/mini/casa_003.jpg", libro:"casa", it:"Nico e Oscar", en:"Nico and Oscar", de:"Nico und Oscar", terra:0.7315},
-  {f:"img/album/casa_008.jpg", m:"img/album/mini/casa_008.jpg", libro:"casa", it:"Lo scavo", en:"Digging the hole", de:"Die Baugrube"},
+  {f:"img/album/casa_008.jpg", m:"img/album/mini/casa_008.jpg", libro:"casa", it:"Lo scavo", en:"Digging the hole", de:"Die Baugrube", terra:0.44},
   {f:"img/album/casa_023.jpg", m:"img/album/mini/casa_023.jpg", libro:"casa", it:"La casa finita", en:"The finished house", de:"Das fertige Haus", terra:0.703},
   {f:"img/album/mandala_017.jpg", m:"img/album/mini/mandala_017.jpg", libro:"mandala", it:"Il mandala di Oscar", en:"Oscar's mandala", de:"Oscars Mandala"},
   {f:"img/album/mandala_005.jpg", m:"img/album/mini/mandala_005.jpg", libro:"mandala", it:"Il mandala degli ingranaggi", en:"The gears mandala", de:"Das Zahnrad-Mandala"},
@@ -1053,6 +1053,7 @@ function carica(i){
     chiudiFessure();
     const dd = DISEGNI[i]; /* cielo e terra: quota stimata a mano; sulle ruspe anche in automatico */
     if (dd.terra) orizzonte(dd.terra, dd.esatto); else if (dd.libro === "ruspe") orizzonte();
+    calcolaRegioni();
     cctx.clearRect(0, 0, N, N);
     const ripreso = riprendi(i);
     ridisegna();
@@ -1079,7 +1080,11 @@ function riempi(x0, y0){
     }
     if (!ok) return;
   }
-  const {zona, maxD} = zonaDi(x0, y0);
+  let zona, maxD = 0;
+  if (reg && reg[y0 * N + x0]) {   /* la regione di quell'oggetto, già separata dai vicini anche dove la linea ha un buco */
+    const id = reg[y0 * N + x0]; zona = new Uint8Array(N * N);
+    for (let p = 0; p < N * N; p++) if (reg[p] === id) { zona[p] = 1; const dx = p % N - x0, dy = ((p / N) | 0) - y0, dd = dx * dx + dy * dy; if (dd > maxD) maxD = dd; }
+  } else ({zona, maxD} = zonaDi(x0, y0));
   /* allarga di 2 px sotto le linee: niente bordini bianchi */
   stendi(zona, maxD, x0, y0);
 }
@@ -1099,6 +1104,61 @@ function zonaDi(x0, y0){
     }
   }
   return {zona, maxD};
+}
+/* ===== Oggetti separati: ogni oggetto è una regione a sé, anche dove la linea ha un buco =====
+   Si fa solo nel calcolo, sul disegno non cambia nulla:
+   1) le linee si ingrossano di R px → i buchi piccoli si chiudono e gli oggetti si staccano;
+   2) le aree che restano (i "semi") si allargano fino a toccarsi, a metà del buco;
+   3) le zone troppo sottili per avere un seme restano com'erano. */
+const RAGGIO_BUCHI = 3;
+let reg = null;
+function etichetta(parete){
+  const L = new Int32Array(N * N), area = [0], pila = new Int32Array(N * N); let n = 0;
+  for (let s = 0; s < N * N; s++) {
+    if (parete[s] || L[s]) continue;
+    n++; let a = 0, top = 0; pila[top++] = s; L[s] = n;
+    while (top) {
+      const p = pila[--top]; a++; const x = p % N;
+      if (x > 0 && !parete[p - 1] && !L[p - 1]) { L[p - 1] = n; pila[top++] = p - 1; }
+      if (x < N - 1 && !parete[p + 1] && !L[p + 1]) { L[p + 1] = n; pila[top++] = p + 1; }
+      if (p >= N && !parete[p - N] && !L[p - N]) { L[p - N] = n; pila[top++] = p - N; }
+      if (p < N * N - N && !parete[p + N] && !L[p + N]) { L[p + N] = n; pila[top++] = p + N; }
+    }
+    area.push(a);
+  }
+  return {L, area, n};
+}
+function ingrossa(m, r){
+  const t = new Uint8Array(N * N), o = new Uint8Array(N * N);
+  for (let y = 0; y < N; y++) {
+    let u = -1e9; for (let x = 0; x < N; x++) { if (m[y * N + x]) u = x; if (x - u <= r) t[y * N + x] = 1; }
+    u = 1e9; for (let x = N - 1; x >= 0; x--) { if (m[y * N + x]) u = x; if (u - x <= r) t[y * N + x] = 1; }
+  }
+  for (let x = 0; x < N; x++) {
+    let u = -1e9; for (let y = 0; y < N; y++) { if (t[y * N + x]) u = y; if (y - u <= r) o[y * N + x] = 1; }
+    u = 1e9; for (let y = N - 1; y >= 0; y--) { if (t[y * N + x]) u = y; if (u - y <= r) o[y * N + x] = 1; }
+  }
+  return o;
+}
+function calcolaRegioni(){
+  const M = N * N, T = etichetta(ingrossa(muro, RAGGIO_BUCHI));
+  reg = T.L;
+  for (let p = 0; p < M; p++) if (reg[p] && T.area[reg[p]] < 60) reg[p] = 0;      /* semi minuscoli: assorbiti dai vicini */
+  const coda = new Int32Array(M); let testa = 0, fine = 0;
+  for (let p = 0; p < M; p++) if (reg[p]) {
+    const x = p % N;
+    if ((x > 0 && !muro[p - 1] && !reg[p - 1]) || (x < N - 1 && !muro[p + 1] && !reg[p + 1]) || (p >= N && !muro[p - N] && !reg[p - N]) || (p < M - N && !muro[p + N] && !reg[p + N])) coda[fine++] = p;
+  }
+  while (testa < fine) {   /* i semi crescono a onde: dove due si incontrano, lì finisce il confine */
+    const p = coda[testa++], v = reg[p], x = p % N;
+    if (x > 0 && !muro[p - 1] && !reg[p - 1]) { reg[p - 1] = v; coda[fine++] = p - 1; }
+    if (x < N - 1 && !muro[p + 1] && !reg[p + 1]) { reg[p + 1] = v; coda[fine++] = p + 1; }
+    if (p >= N && !muro[p - N] && !reg[p - N]) { reg[p - N] = v; coda[fine++] = p - N; }
+    if (p < M - N && !muro[p + N] && !reg[p + N]) { reg[p + N] = v; coda[fine++] = p + N; }
+  }
+  const resto = new Uint8Array(M); let serve = false;
+  for (let p = 0; p < M; p++) if (muro[p] || reg[p]) resto[p] = 1; else serve = true;
+  if (serve) { const R2 = etichetta(resto); for (let p = 0; p < M; p++) if (!resto[p]) reg[p] = T.n + R2.L[p]; }   /* zone sottili senza seme: restano com'erano */
 }
 /* chiude le fessure sottili tra le linee (1 px per lato): alberi, cespugli e oggetti diventano zone a sé */
 function chiudiFessure(){
