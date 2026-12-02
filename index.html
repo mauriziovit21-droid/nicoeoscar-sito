@@ -186,16 +186,17 @@ p{margin:0}
 .grande-btn [data-t=chiudi_g]{display:none}
 /* modalità grande: il disegno intero, il più grande che lo schermo permette */
 .album.grande{position:fixed;inset:0;z-index:90;background:var(--giallo);padding:10px 10px calc(8px + env(safe-area-inset-bottom));justify-content:safe center;align-items:center;gap:6px;overflow:auto}
-.album.grande .foglio{transform:none;animation:none;width:min(100%,calc(100svh - 270px));max-width:none;min-width:0;margin:0;padding:6px}
-.album.grande .da-libro,.album.grande .tocca,.album.grande .foglio::before,.album.grande .foglio::after{display:none}
+.album.grande .foglio{transform:none;animation:none;width:min(100%,calc(100svh - 340px));max-width:none;min-width:0;margin:0;padding:6px}
+.album.grande .tocca,.album.grande .foglio::before,.album.grande .foglio::after{display:none}
 .album.grande .strumenti{width:100%;max-width:820px;min-width:0;margin:0}
+.album.grande .da-libro{margin-top:6px}
 .album.grande .grande-btn{background:var(--nero);color:#fff}
 .album.grande .grande-btn [data-t=grande]{display:none}
 .album.grande .grande-btn [data-t=chiudi_g]{display:inline}
 /* schermo orizzontale: disegno a tutta altezza, pastelli e disegni di lato */
 @media (min-aspect-ratio:1/1){
   .album.grande{flex-direction:row;justify-content:center;gap:24px}
-  .album.grande .foglio{width:min(calc(100svh - 20px),calc(100vw - 360px))}
+  .album.grande .foglio{width:min(calc(100svh - 92px),calc(100vw - 360px))}
   .album.grande .strumenti{width:300px;flex:none;max-height:calc(100svh - 20px)}
   .album.grande .pastelli{flex-wrap:wrap;justify-content:center;overflow:visible;row-gap:0}
   .album.grande .sotto{flex-direction:column;align-items:stretch}
@@ -222,10 +223,10 @@ html:has(body.colora-grande),body.colora-grande{overflow:hidden}
 @media (max-width:560px){
   .dl-t [data-t=dal]{display:none}   /* sul telefono resta: copertina · titolo del libro · età · bottone */
   /* tre comandi sulla stessa riga: poca altezza rubata ai pastelli */
-  .album:not(.grande) .comandi{flex-wrap:wrap;width:100%;gap:6px}
-  .album:not(.grande) .grande-btn{flex:1 1 0;min-width:0;padding:0 8px;gap:5px;font-size:13px;line-height:1.05;white-space:normal;text-align:left;justify-content:center}
-  .album:not(.grande) .grande-btn svg{width:18px;height:18px}
-  .album:not(.grande) .ricomincia{flex:1 1 100%;justify-content:center}
+  .album .comandi{flex-wrap:wrap;width:100%;gap:6px}
+  .album .grande-btn{flex:1 1 0;min-width:0;padding:0 8px;gap:5px;font-size:13px;line-height:1.05;white-space:normal;text-align:left;justify-content:center}
+  .album .grande-btn svg{width:18px;height:18px}
+  .album .ricomincia{flex:1 1 100%;justify-content:center}
   .pastelli{justify-content:flex-start}
   .sotto{justify-content:center}
   .altri button{width:52px;height:52px}
