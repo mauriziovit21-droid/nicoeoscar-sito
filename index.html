@@ -900,7 +900,7 @@ const DISEGNI = [
   {f:"img/album/natale_006.jpg", m:"img/album/mini/natale_006.jpg", libro:"natale", it:"Il villaggio di Babbo Natale", en:"Santa's village", de:"Das Dorf vom Weihnachtsmann"},
   {f:"img/album/natale_007.jpg", m:"img/album/mini/natale_007.jpg", libro:"natale", it:"La ruspa nella neve", en:"The loader in the snow", de:"Der Radlader im Schnee", terra:0.36},
   {f:"img/album/natale_017.jpg", m:"img/album/mini/natale_017.jpg", libro:"natale", it:"La casa di Babbo Natale", en:"Santa's house", de:"Das Haus vom Weihnachtsmann", terra:0.76},
-  {f:"img/album/natale_019.jpg", m:"img/album/mini/natale_019.jpg", libro:"natale", it:"L'albero di Natale", en:"The Christmas tree", de:"Der Weihnachtsbaum", terra:0.741},
+  {f:"img/album/natale_019.jpg", m:"img/album/mini/natale_019.jpg", libro:"natale", it:"L'albero di Natale", en:"The Christmas tree", de:"Der Weihnachtsbaum", terra:0.741, tagli:[[118,318,118,444]]},
   {f:"img/album/natale_021.jpg", m:"img/album/mini/natale_021.jpg", libro:"natale", it:"La slitta vola", en:"The flying sleigh", de:"Der fliegende Schlitten", terra:0.76},
   {f:"img/album/natale_023.jpg", m:"img/album/mini/natale_023.jpg", libro:"natale", it:"Il villaggio è pronto", en:"The village is ready", de:"Das Dorf ist fertig", terra:0.7885},
   {f:"img/album/natale_025.jpg", m:"img/album/mini/natale_025.jpg", libro:"natale", it:"Gli oggetti di Natale", en:"Christmas things", de:"Weihnachtssachen"},
@@ -1053,7 +1053,8 @@ function carica(i){
     chiudiFessure();
     const dd = DISEGNI[i]; /* cielo e terra: quota stimata a mano; sulle ruspe anche in automatico */
     if (dd.terra) orizzonte(dd.terra, dd.esatto); else if (dd.libro === "ruspe") orizzonte();
-    calcolaRegioni();
+    for (const t of dd.tagli || []) segmento(muro, t);   /* tagli invisibili: chiudono le aperture troppo grandi (solo nel calcolo, non nel disegno) */
+    calcolaRegioni(dd.buchi || (dd.libro === "natale" ? 6 : RAGGIO_BUCHI));
     cctx.clearRect(0, 0, N, N);
     const ripreso = riprendi(i);
     ridisegna();
@@ -1128,6 +1129,13 @@ function etichetta(parete){
   }
   return {L, area, n};
 }
+function segmento(m, [x1, y1, x2, y2]){   /* riga spessa 3 px dentro la mappa dei muri */
+  const n = Math.max(Math.abs(x2 - x1), Math.abs(y2 - y1), 1);
+  for (let k = 0; k <= n; k++) {
+    const x = Math.round(x1 + (x2 - x1) * k / n), y = Math.round(y1 + (y2 - y1) * k / n);
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const px = x + dx, py = y + dy; if (px >= 0 && py >= 0 && px < N && py < N) m[py * N + px] = 1; }
+  }
+}
 function ingrossa(m, r){
   const t = new Uint8Array(N * N), o = new Uint8Array(N * N);
   for (let y = 0; y < N; y++) {
@@ -1140,8 +1148,8 @@ function ingrossa(m, r){
   }
   return o;
 }
-function calcolaRegioni(){
-  const M = N * N, T = etichetta(ingrossa(muro, RAGGIO_BUCHI));
+function calcolaRegioni(R = RAGGIO_BUCHI){
+  const M = N * N, T = etichetta(ingrossa(muro, R));
   reg = T.L;
   for (let p = 0; p < M; p++) if (reg[p] && T.area[reg[p]] < 60) reg[p] = 0;      /* semi minuscoli: assorbiti dai vicini */
   const coda = new Int32Array(M); let testa = 0, fine = 0;
