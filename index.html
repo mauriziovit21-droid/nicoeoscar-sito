@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="p:domain_verify" content="8682f9c0935c013a2cf9862ecca38d8b"/>
-<title>Nico e Oscar: libri da colorare per bambini da 1 a 8 anni</title>
-<meta name="description" content="Costruiamo con Nico e Oscar! Ruspe, case, ospedali e cantieri da colorare per bambini da 1 a 8 anni: disegni grandi, linee spesse, una frase per pagina. In vendita su Amazon.">
+<title>Disegni da colorare online per bambini, gratis | Nico e Oscar</title>
+<meta name="description" content="Colora online con il dito o la pennina: ruspe, mandala e animali da colorare gratis su tablet e smartphone, per bambini da 1 a 8 anni. Con Nico e Oscar.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Nico e Oscar – Libri da colorare per bambini">
-<meta property="og:description" content="Libri da colorare e di giochi con Nico il costruttore e il cagnolino Oscar.">
+<meta property="og:title" content="Disegni da colorare online per bambini – Nico e Oscar">
+<meta property="og:description" content="Ruspe, mandala e animali da colorare online, gratis, con il dito o la pennina. Dai disegni ai libri da colorare di Nico e Oscar.">
 <meta property="og:image" content="https://nicoeoscar.it/img/anteprima_social.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -132,8 +132,20 @@ p{margin:0}
 .tocca{position:absolute;left:50%;top:-18px;transform:translateX(-50%) rotate(-2deg);z-index:3;background:var(--nero);color:#fff;font:800 15px/1 var(--body);padding:10px 16px;border-radius:999px;pointer-events:none;white-space:nowrap;transition:opacity 300ms,transform 300ms var(--esci);box-shadow:0 8px 16px -8px rgb(0 0 0 / .5)}
 .tocca.via{opacity:0;transform:translateX(-50%) translateY(-8px)}
 #tela{display:block;width:100%;height:auto;aspect-ratio:1;cursor:crosshair;touch-action:manipulation;border-radius:2px;background:#fff}
-.da-libro{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin-top:12px;font-size:15px;padding:0 4px}
+/* blocco sotto il disegno: copertina piccola + libro + bottone, su una riga sola così non ruba spazio al disegno */
+.da-libro{display:flex;align-items:center;gap:6px 12px;margin-top:12px;font-size:15px;padding:0 4px;line-height:1.25}
 .da-libro b{font-family:var(--disp);font-size:17px}
+.mini-cop{flex:none;display:block;width:56px;height:56px;border-radius:4px;overflow:hidden;box-shadow:var(--ombra);transform:rotate(-3deg);transition:transform 200ms var(--esci)}
+.mini-cop:hover{transform:rotate(0) scale(1.06)}
+.mini-cop img{width:100%;height:100%;object-fit:cover}
+.dl-t{flex:1 1 auto;min-width:0}
+.mini-btn{flex:none;min-height:44px;padding:0 16px;font-size:15px}
+#indietro:disabled{opacity:.4;cursor:default}
+#indietro:disabled:active{transform:none}
+/* col dito o la pennina: niente zoom con doppio tocco, niente menu di pressione lunga, niente evidenziazione */
+#tela{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.album.grande{overscroll-behavior:contain}
+.album.grande #tela{touch-action:none}
 .strumenti{display:flex;flex-direction:column;gap:8px;width:100%;max-width:min(620px,calc(100svh - 300px));min-width:min(100%,420px);margin:14px 0 0 auto}
 .strumenti > div{min-width:0}
 .pastelli{justify-content:center}
@@ -199,18 +211,49 @@ html:has(body.colora-grande),body.colora-grande{overflow:hidden}
   .prova{display:none}
   .strumenti{margin:6px auto 0}
   .apertura .azioni{display:none}
-  .apertura h1{font-size:clamp(40px,11vw,56px)}
+  .apertura h1{font-size:clamp(34px,9.2vw,52px)}
   .lead{font-size:16px;margin-top:12px}
-  .da-libro{font-size:14px;margin-top:8px}
-  .da-libro b{font-size:15px}
+  .da-libro{font-size:13px;margin-top:8px;gap:6px 10px}
+  .da-libro b{font-size:14px}
+  .mini-cop{width:48px;height:48px}
+  .mini-btn{padding:0 12px;font-size:14px}
   .apertura{padding-top:12px}
 }
 @media (max-width:560px){
+  .dl-t [data-t=dal]{display:none}   /* sul telefono resta: copertina · titolo del libro · età · bottone */
+  /* tre comandi sulla stessa riga: poca altezza rubata ai pastelli */
+  .album:not(.grande) .comandi{flex-wrap:wrap;width:100%;gap:6px}
+  .album:not(.grande) .grande-btn{flex:1 1 0;min-width:0;padding:0 8px;gap:5px;font-size:13px;line-height:1.05;white-space:normal;text-align:left;justify-content:center}
+  .album:not(.grande) .grande-btn svg{width:18px;height:18px}
+  .album:not(.grande) .ricomincia{flex:1 1 100%;justify-content:center}
   .pastelli{justify-content:flex-start}
   .sotto{justify-content:center}
   .altri button{width:52px;height:52px}
   .pastello{width:32px;height:96px}
 }
+
+/* COLORARE ONLINE (testo per chi cerca) */
+.album{scroll-margin-top:84px}
+.seo .testa-sez p{max-width:52ch}
+.seo-h3{font-size:clamp(24px,2.4vw,30px);margin:34px 0 14px}
+.seo p{max-width:60ch}
+.seo p + p{margin-top:12px}
+.soggetti{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.soggetto{display:flex;gap:14px;align-items:center;padding:12px 14px;text-decoration:none;transition:transform 200ms var(--esci)}
+.soggetto:hover{transform:translateY(-3px) rotate(-.6deg)}
+.soggetto img{flex:none;width:72px;height:72px;border-radius:4px;object-fit:cover}
+.soggetto b{display:block;font:800 19px/1.1 var(--disp);margin-bottom:4px}
+.soggetto span{font-size:15px;line-height:1.35}
+.seo-col{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(24px,4vw,56px)}
+@media (max-width:820px){.seo-col{grid-template-columns:1fr}}
+.seo .btn{margin-top:6px}
+.faq{display:grid;gap:10px;max-width:820px}
+.faq details{background:#fff;color:var(--inchiostro);border-radius:12px;box-shadow:var(--ombra)}
+.faq summary{cursor:pointer;font:800 18px/1.25 var(--disp);padding:16px 18px;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:52px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:26px;line-height:1;flex:none}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 18px 16px}
 
 /* LIBRI */
 .testa-sez{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:flex-end;justify-content:space-between;margin-bottom:34px}
@@ -361,6 +404,17 @@ dialog.sfogliatore::backdrop{background:rgb(20 20 20 / .82)}
 </style>
 <!-- Statistiche visite senza cookie (GoatCounter, account "nicoeoscar") -->
 <script data-goatcounter="https://nicoeoscar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"Album da colorare online di Nico e Oscar","url":"https://nicoeoscar.it/","description":"Disegni da colorare online per bambini da 1 a 8 anni: ruspe, mandala, animali e Natale. Si colora con un tocco, con il dito o con la pennina, gratis e senza registrazione.","applicationCategory":"EducationalApplication","operatingSystem":"Qualsiasi (browser)","browserRequirements":"Richiede JavaScript","inLanguage":["it","en","de"],"isAccessibleForFree":true,"audience":{"@type":"PeopleAudience","suggestedMinAge":1,"suggestedMaxAge":8},"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Organization","name":"Nico e Oscar","url":"https://nicoeoscar.it/"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Si può colorare online gratis, senza app?","acceptedAnswer":{"@type":"Answer","text":"Sì. L'album di Nico e Oscar si apre direttamente nel browser: non serve scaricare niente né registrarsi. Scegli un pastello e tocca una zona del disegno."}},
+{"@type":"Question","name":"Funziona con la pennina del tablet e con il dito?","acceptedAnswer":{"@type":"Answer","text":"Sì. Funziona con il dito, con la pennina (Apple Pencil, S Pen e simili) e con il mouse: basta un tocco su una zona per colorarla, senza uscire dalle righe."}},
+{"@type":"Question","name":"Come salvo o stampo il disegno colorato?","acceptedAnswer":{"@type":"Answer","text":"Premi «Salva il disegno»: sul telefono puoi condividerlo o salvarlo nelle Foto, sul computer scarica un'immagine. Il disegno resta anche nel browser, così lo ritrovi quando torni. Per stampare un disegno da colorare a mano, scarica quello gratuito in PDF."}},
+{"@type":"Question","name":"Da che età si può usare?","acceptedAnswer":{"@type":"Answer","text":"Dai 2 anni circa, con un adulto accanto. Colorare con un tocco è facile per i più piccoli; i mandala e le sfumature chiare e scure sono pensati per i bambini più grandi e per i genitori."}},
+{"@type":"Question","name":"Da dove vengono questi disegni?","acceptedAnswer":{"@type":"Answer","text":"Sono pagine dei libri da colorare di Nico e Oscar, in vendita su Amazon: sotto ogni disegno trovi il libro da cui viene."}}
+]}]}
+</script>
 </head>
 <body>
 <a class="skip" href="#libri" data-t="skip">Vai ai libri</a>
@@ -392,21 +446,22 @@ dialog.sfogliatore::backdrop{background:rgb(20 20 20 / .82)}
           <a class="pi" href="https://it.pinterest.com/nicoeoscar/" target="_blank" rel="noopener" aria-label="Pinterest" data-social="pinterest"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0C5.37 0 0 5.37 0 12c0 5.08 3.16 9.42 7.62 11.17-.1-.95-.2-2.4.04-3.44l1.4-5.96s-.36-.72-.36-1.78c0-1.66.97-2.9 2.17-2.9 1.02 0 1.52.77 1.52 1.69 0 1.03-.66 2.57-1 4-.28 1.2.6 2.17 1.78 2.17 2.13 0 3.77-2.25 3.77-5.49 0-2.87-2.06-4.88-5.01-4.88-3.41 0-5.41 2.56-5.41 5.2 0 1.03.4 2.13.89 2.73.1.12.11.22.08.34l-.33 1.36c-.05.22-.17.27-.4.16-1.5-.7-2.43-2.89-2.43-4.65 0-3.78 2.75-7.26 7.92-7.26 4.16 0 7.4 2.97 7.4 6.93 0 4.13-2.6 7.46-6.22 7.46-1.21 0-2.36-.63-2.75-1.38l-.75 2.85c-.27 1.04-1 2.35-1.49 3.15A12 12 0 0 0 24 12C24 5.37 18.63 0 12 0Z"/></svg></a>
           <a class="xx" href="https://x.com/Nicoeoscar" target="_blank" rel="noopener" aria-label="X" data-social="x"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.2 2.3h3.4l-7.4 8.4 8.7 11H16l-5.3-6.9-6 6.9H1.3l7.9-9L.8 2.3h6.9l4.8 6.3 5.7-6.3Zm-1.2 17.4h1.9L6.9 4.2H4.9L17 19.7Z"/></svg></a>
         </div>
-        <h1 id="h1"><span data-t="h1a">Colora il cantiere.</span> <span class="ora" data-t="h1b">Adesso.</span></h1>
-        <p class="lead" data-t="lead">Libri da colorare di Nico e Oscar per bambini da 1 a 8 anni: ruspe, case, ospedali e cantieri veri, una pagina alla volta.</p>
+        <h1 id="h1"><span data-t="h1a">Disegni da colorare online.</span> <span class="ora" data-t="h1b">Gratis.</span></h1>
+        <p class="lead" data-t="lead">Colora con il dito o con la pennina: ruspe, mandala e animali da colorare online su tablet e smartphone, per bambini da 1 a 8 anni.</p>
         <div class="azioni">
           <a class="btn btn-nero" href="#libri"><span data-t="cta">Trova il libro per la sua età</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v13m-5-5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
         <p class="prova"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M4 27c6-1 10-6 14-12s7-9 12-10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M23 4l7 1-2 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="prova">Prova qui: scegli un pastello e tocca il disegno.</span></p>
       </div>
 
-      <div class="album">
+      <div class="album" id="album">
         <div class="foglio nastro">
           <span class="tocca" id="tocca" aria-hidden="true" data-t="tocca">Tocca il disegno per colorarlo</span>
           <div class="vista" id="vista"><canvas id="tela" width="1200" height="1200" role="img" aria-label="Pagina da colorare delle Ruspe di Oscar: tocca una zona per colorarla"></canvas></div>
           <div class="da-libro">
-            <span><span data-t="dal">Questo disegno è nel libro</span> <b id="dlTit">Le ruspe di Oscar</b> · <span id="dlEta">2-4 anni</span></span>
-            <a class="link" id="ruspeLink" href="https://www.amazon.it/dp/B0HNH5T5PX" target="_blank" rel="noopener" data-id="ruspe-album" data-t="buy">Compra su Amazon</a>
+            <a class="mini-cop" id="dlCop" href="https://www.amazon.it/dp/B0HNH5T5PX" target="_blank" rel="noopener" data-id="ruspe-album-cop"><img id="dlCopImg" src="img/cop/ruspe.jpg" alt="Copertina del libro Le ruspe di Oscar" width="64" height="64"></a>
+            <span class="dl-t"><span data-t="dal">Questo disegno è nel libro</span> <b id="dlTit">Le ruspe di Oscar</b> · <span id="dlEta">2-4 anni</span></span>
+            <a class="btn btn-nero mini-btn" id="ruspeLink" href="https://www.amazon.it/dp/B0HNH5T5PX" target="_blank" rel="noopener" data-id="ruspe-album" data-t="buy">Compra su Amazon</a>
           </div>
         </div>
         <div class="strumenti">
@@ -414,12 +469,52 @@ dialog.sfogliatore::backdrop{background:rgb(20 20 20 / .82)}
           <div class="toni" id="toni" role="group" aria-label="Più chiaro o più scuro"></div>
           <div class="sotto">
             <div class="comandi">
+              <button class="btn btn-bianco grande-btn" type="button" id="indietro" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 4 9l5 5M4 9h9a6.5 6.5 0 0 1 0 13H9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="indietro">Torna indietro</span></button>
               <button class="btn btn-bianco grande-btn" type="button" id="grande" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="grande">Ingrandisci il disegno</span><span data-t="chiudi_g">Ho finito</span></button>
+              <button class="btn btn-bianco grande-btn" type="button" id="salva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="salvaTxt" data-t="salva">Salva il disegno</span></button>
               <button class="ricomincia" type="button" id="ricomincia"><span data-t="ricomincia">Cancella tutto e ricomincia</span></button>
             </div>
             <div class="scorri"><button type="button" class="freccia" id="altriSx" aria-label="Disegni precedenti"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="altri" id="altri" role="group" aria-label="Cambia disegno"></div><button type="button" class="freccia" id="altriDx" aria-label="Altri disegni"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Colorare online: testo per chi cerca (genitori, nonni, insegnanti) e collegamenti per soggetto -->
+  <section class="campo verde seo" id="colora-online" aria-labelledby="seo-h" lang="it">
+    <div class="wrap">
+      <div class="testa-sez">
+        <h2 id="seo-h" class="tit" style="--segno:#fff"><span>Colorare online con Nico e Oscar</span><svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 12c45-7 95-9 150-4s95 4 142-5"/></svg></h2>
+        <p>Un album da colorare gratis, per bambini da 1 a 8 anni: scegli un pastello, tocca una zona e il colore la riempie, senza uscire dalle righe. Si apre nel browser: niente app da scaricare e niente registrazione.</p>
+      </div>
+      <h3 class="seo-h3">Cosa vuoi colorare?</h3>
+      <ul class="soggetti">
+        <li><a class="foglio soggetto" href="?colora=ruspe#album" data-colora="ruspe"><img src="img/cop/ruspe.jpg" alt="Libro da colorare Le ruspe di Oscar" width="72" height="72" loading="lazy"><span><b>Ruspe da colorare online</b>Escavatore, bulldozer, gru e betoniera: mezzi grandi e semplici, perfetti dai 2 anni.</span></a></li>
+        <li><a class="foglio soggetto" href="?colora=mandala#album" data-colora="mandala"><img src="img/cop/mandala.jpg" alt="Libro di mandala da colorare del cantiere" width="72" height="72" loading="lazy"><span><b>Mandala da colorare online</b>Con ingranaggi e il cagnolino Oscar, dal più facile al più difficile: per rilassarsi anche da grandi.</span></a></li>
+        <li><a class="foglio soggetto" href="?colora=animali#album" data-colora="animali"><img src="img/cop/amici.jpg" alt="Libro da colorare Gli amici di Oscar" width="72" height="72" loading="lazy"><span><b>Animali da colorare online</b>Mucca, cavallo, gattino, leone, pinguino: i primi disegni per i più piccoli.</span></a></li>
+        <li><a class="foglio soggetto" href="?colora=natale#album" data-colora="natale"><img src="img/cop/natale.jpg" alt="Libro da colorare Il villaggio di Babbo Natale" width="72" height="72" loading="lazy"><span><b>Natale da colorare online</b>Il villaggio di Babbo Natale, la slitta e l'albero, da colorare aspettando il 25.</span></a></li>
+        <li><a class="foglio soggetto" href="?colora=casa#album" data-colora="casa"><img src="img/cop/casa.jpg" alt="Libro da colorare Costruiamo una casa" width="72" height="72" loading="lazy"><span><b>Il cantiere e la casa</b>Nico e Oscar scavano, costruiscono e finiscono la casa: un disegno per ogni tappa.</span></a></li>
+      </ul>
+      <div class="seo-col">
+        <div>
+          <h3 class="seo-h3">Per genitori, nonni e insegnanti</h3>
+          <p>Colorare con un tocco è facile anche per le mani più piccole, che non devono ancora seguire le righe: la soddisfazione arriva subito. Per i più grandi ci sono le sfumature chiare e scure e i mandala difficili. Funziona con il dito, con la pennina (Apple Pencil, S Pen) e con il mouse, su tablet, smartphone e computer.</p>
+          <p>Nonni lontani? Basta mandare il link. In classe? Si può usare sulla LIM o sul tablet, senza account. Il disegno resta nel browser, e con «Salva il disegno» diventa un'immagine da condividere o stampare.</p>
+        </div>
+        <div>
+          <h3 class="seo-h3">Dal tablet alla carta</h3>
+          <p>I disegni sono pagine dei nostri libri da colorare: linee spesse, stampati su un solo lato e con la stessa storia di Nico e Oscar. Sotto ogni disegno trovi il libro da cui viene, in vendita su Amazon. Se preferisci i pastelli veri, scarica anche <a class="link" href="#gratis">un disegno gratis in PDF da stampare</a>.</p>
+          <p><a class="btn btn-nero" href="#libri"><span>Scegli il libro per la sua età</span></a></p>
+        </div>
+      </div>
+      <h3 class="seo-h3">Domande frequenti</h3>
+      <div class="faq">
+        <details><summary>Si può colorare online gratis, senza app?</summary><p>Sì. L'album di Nico e Oscar si apre direttamente nel browser: non serve scaricare niente né registrarsi. Scegli un pastello e tocca una zona del disegno.</p></details>
+        <details><summary>Funziona con la pennina del tablet e con il dito?</summary><p>Sì. Funziona con il dito, con la pennina (Apple Pencil, S Pen e simili) e con il mouse: basta un tocco su una zona per colorarla, senza uscire dalle righe.</p></details>
+        <details><summary>Come salvo o stampo il disegno colorato?</summary><p>Premi «Salva il disegno»: sul telefono puoi condividerlo o salvarlo nelle Foto, sul computer scarica un'immagine. Il disegno resta anche nel browser, così lo ritrovi quando torni. Per stampare un disegno da colorare a mano, scarica quello gratuito in PDF.</p></details>
+        <details><summary>Da che età si può usare?</summary><p>Dai 2 anni circa, con un adulto accanto. Colorare con un tocco è facile per i più piccoli; i mandala e le sfumature chiare e scure sono pensati per i bambini più grandi e per i genitori.</p></details>
+        <details><summary>Da dove vengono questi disegni?</summary><p>Sono pagine dei libri da colorare di Nico e Oscar, in vendita su Amazon: sotto ogni disegno trovi il libro da cui viene.</p></details>
       </div>
     </div>
   </section>
@@ -695,7 +790,8 @@ const CAT = {tutti:{it:"Tutti i tipi",en:"All kinds",de:"Alle Arten"}, colora:{i
 
 const T = {
   en:{skip:"Skip to the books",nav_libri:"Books",nav_video:"Cartoons",nav_gratis:"Free page",nav_scuole:"Schools & shops",
-    h1a:"Color the building site.",h1b:"Right now.",lead:"Nico & Oscar coloring books for children aged 1 to 8: diggers, houses, hospitals and real building sites, one page at a time.",
+    h1a:"Coloring pages online.",h1b:"Free.",lead:"Color with a finger or a stylus: diggers, mandalas and animals to color online on tablet and phone, for children aged 1 to 8.",
+    indietro:"Go back",salva:"Save my drawing",salvato:"Saved!",
     cta:"Find the book for their age",prova:"Try it here: pick a crayon and tap the picture.",dal:"This picture is from the book",ruspe_tit:"Oscar's Diggers",ruspe_eta:"ages 2-4",ricomincia:"Erase everything and start again",grande:"Make it bigger",seguici:"Follow us",chiudi_g:"Done",piu:"Zoom in",meno:"Zoom out",
     eta_tit:"How old is the child?",eta_txt:"Tap the crayon with their age and we'll show you the right books. All printed on one side only, available on Amazon.",anni:"years",
     buy:"Buy on Amazon",buy_s:"On Amazon",tocca:"Tap the picture to color it",carta:"Paperback",kindle:"Kindle eBook",soon:"Coming soon",nolg:"Italian edition on Amazon.it",sfoglia:"Look inside",vuoto:"No books here yet: try another crayon.",
@@ -711,7 +807,8 @@ const T = {
     f_priv:"This site uses no cookies. Visits are counted anonymously. Emails are used only to send the free page and book news.",
     f_diritti:"All rights reserved. No part of this website, including the characters Nico and Oscar, illustrations and texts, may be reproduced without the author's permission. The free coloring page may be printed for personal, non-commercial use only."},
   de:{skip:"Zu den Büchern",nav_libri:"Bücher",nav_video:"Zeichentrick",nav_gratis:"Gratis-Bild",nav_scuole:"Schulen & Läden",
-    h1a:"Mal die Baustelle aus.",h1b:"Jetzt.",lead:"Malbücher mit Nico & Oscar für Kinder von 1 bis 8 Jahren: Bagger, Häuser, Krankenhäuser und echte Baustellen, Seite für Seite.",
+    h1a:"Ausmalbilder online.",h1b:"Gratis.",lead:"Mit dem Finger oder dem Stift ausmalen: Bagger, Mandalas und Tiere online auf Tablet und Handy, für Kinder von 1 bis 8 Jahren.",
+    indietro:"Zurück",salva:"Bild speichern",salvato:"Gespeichert!",
     cta:"Das Buch für sein Alter finden",prova:"Probier es hier: Stift wählen und aufs Bild tippen.",dal:"Dieses Bild ist aus dem Buch",ruspe_tit:"Oscars Bagger",ruspe_eta:"2-4 Jahre",ricomincia:"Alles löschen und neu anfangen",grande:"Größer machen",seguici:"Folge uns",chiudi_g:"Fertig",piu:"Vergrößern",meno:"Verkleinern",
     eta_tit:"Wie alt ist das Kind?",eta_txt:"Tippe auf den Stift mit seinem Alter: Wir zeigen dir die passenden Bücher. Alle einseitig bedruckt, erhältlich bei Amazon.",anni:"Jahre",
     buy:"Bei Amazon kaufen",buy_s:"Bei Amazon",tocca:"Tippe aufs Bild zum Ausmalen",carta:"Taschenbuch",kindle:"Kindle-eBook",soon:"Bald erhältlich",nolg:"Italienische Ausgabe bei Amazon.it",sfoglia:"Blick ins Buch",vuoto:"Hier gibt es noch keine Bücher: probier einen anderen Stift.",
@@ -726,7 +823,7 @@ const T = {
     close_tit:"Wähle die nächste Baustelle zum Ausmalen",f_lede:"Malbücher, Spielbücher und Geschichten für Kinder, von einer echten Baustelle.",f_contatti:"Kontakt",
     f_priv:"Diese Seite verwendet keine Cookies. Besuche werden anonym gezählt. E-Mails dienen nur dem Gratis-Bild und Buch-Neuigkeiten.",
     f_diritti:"Alle Rechte vorbehalten. Die Vervielfältigung der Inhalte dieser Website, der Figuren Nico und Oscar, der Illustrationen und Texte – auch auszugsweise – ist ohne Zustimmung des Autors untersagt. Das Gratis-Malbild darf nur für den privaten, nicht kommerziellen Gebrauch ausgedruckt werden."},
-  it:{anni:"anni",buy:"Compra su Amazon",buy_s:"Su Amazon",carta:"Cartaceo",kindle:"eBook Kindle",soon:"In arrivo",nolg:"",sfoglia:"Sfoglia",vuoto:"Qui non ci sono ancora libri: prova un altro pastello.",
+  it:{salvato:"Salvato!",anni:"anni",buy:"Compra su Amazon",buy_s:"Su Amazon",carta:"Cartaceo",kindle:"eBook Kindle",soon:"In arrivo",nolg:"",sfoglia:"Sfoglia",vuoto:"Qui non ci sono ancora libri: prova un altro pastello.",
     err_mail:"Scrivi un indirizzo email valido.",err_cons:"Spunta la casella della privacy."}
 };
 const IT_TXT = {};
@@ -832,9 +929,23 @@ const DISEGNI = [
 ];
 const tela = document.getElementById("tela"), ctx = tela.getContext("2d", {willReadFrequently:true});
 const N = 1200;
-const colore = document.createElement("canvas"); colore.width = colore.height = N; const cctx = colore.getContext("2d");
+const colore = document.createElement("canvas"); colore.width = colore.height = N; const cctx = colore.getContext("2d", {willReadFrequently:true});
 let linee = null, muro = null, nero = null, scelto = PASTELLI[0], disegno = 0, anima = null;
 const lento = matchMedia("(prefers-reduced-motion: reduce)");
+/* ===== Torna indietro: ogni colpo di pastello salva com'era il rettangolo che cambia (poca memoria) ===== */
+const storia = []; let senzaStoria = false;
+function taglia(){   /* al massimo 30 passi o ~64 MB: i più vecchi si dimenticano */
+  let tot = 0, tieni = 0;
+  for (let i = storia.length - 1; i >= 0; i--) { tot += storia[i].d.data.length; if (tot > 64e6 || tieni >= 30) break; tieni++; }
+  if (storia.length > tieni) storia.splice(0, storia.length - tieni);
+}
+function aggiornaIndietro(){ document.getElementById("indietro").disabled = !storia.length; }
+function indietro(){
+  if (anima) { cancelAnimationFrame(anima.id); const f = anima.fine; anima = null; f(); }   /* se sta ancora colorando, finisce e poi torna indietro */
+  const s = storia.pop(); if (!s) return;
+  cctx.putImageData(s.d, s.x, s.y); ridisegna(); sporco = true; aggiornaIndietro();
+  if (window.goatcounter && goatcounter.count && !indietro.contato) { indietro.contato = 1; goatcounter.count({path:"colora-indietro", title:"Ha usato Torna indietro", event:true}); }
+}
 
 function tingi(c){
   const R = document.documentElement.style; R.setProperty("--crayon", c);
@@ -871,7 +982,7 @@ function disegnaPastelli(){
   box.innerHTML = PASTELLI.map((p, i) => `<button type="button" class="pastello${p.gomma ? " gomma" : ""}" style="--c:${p.c}" data-i="${i}" aria-pressed="${p === scelto}" aria-label="${p[lg]}">${svgPastello(p)}</button>`).join("");
   box.querySelectorAll("button").forEach(b => b.onclick = () => { scelto = PASTELLI[+b.dataset.i]; tono = 0; if (!scelto.gomma) tingi(scelto.c); disegnaPastelli(); });
   disegnaToni();
-  altri.innerHTML = DISEGNI.map((d, i) => `<button type="button" data-i="${i}" class="${miniDi(i) ? "fatto" : ""}" aria-pressed="${i === disegno}" aria-label="${d[lg]}"><img src="${miniDi(i) || d.m}" alt="" width="52" height="52" loading="lazy"></button>`).join("");
+  altri.innerHTML = DISEGNI.map((d, i) => `<button type="button" data-i="${i}" class="${miniDi(i) ? "fatto" : ""}" aria-pressed="${i === disegno}" aria-label="${d[lg]}"><img src="${miniDi(i) || d.m}" alt="${lg === "de" ? "Zum Ausmalen: " : lg === "en" ? "To color: " : "Da colorare: "}${d[lg]}" width="52" height="52" loading="lazy"></button>`).join("");
   altri.querySelectorAll("button").forEach(b => b.onclick = () => carica(+b.dataset.i));
   requestAnimationFrame(frecce);
   box.scrollLeft = sp; altri.scrollLeft = sa; altri.scrollTop = st;
@@ -891,6 +1002,9 @@ function libroDelDisegno(){
   const l = LIBRI.find(x => x.id === DISEGNI[disegno].libro), a = document.getElementById("ruspeLink");
   document.getElementById("dlTit").textContent = l.tit[lg]; document.getElementById("dlEta").textContent = l.eta[lg];
   a.href = linkDi(l); a.dataset.id = l.id + "-album";
+  const cl = document.getElementById("dlCop"), ci = document.getElementById("dlCopImg");   /* copertina piccola del libro */
+  cl.href = a.href; cl.dataset.id = l.id + "-album-cop";
+  ci.src = `img/cop/${l.id}.jpg`; ci.alt = (lg === "de" ? "Buchcover: " : lg === "en" ? "Book cover: " : "Copertina del libro ") + l.tit[lg];
 }
 /* ===== Memoria: ogni disegno colorato resta com'era, anche chiudendo la pagina (salvato nel browser) ===== */
 const memoria = new Map(), mini = new Map();
@@ -922,7 +1036,9 @@ function riprendi(i){
   im.src = u; return true;
 }
 function carica(i){
+  if (anima) { cancelAnimationFrame(anima.id); const f = anima.fine; anima = null; f(); }   /* chiude l'ultimo colpo prima di cambiare disegno */
   salva();
+  storia.length = 0; aggiornaIndietro();
   disegno = i; muro = null; sporco = false; disegnaPastelli(); libroDelDisegno();
   const img = new Image();
   img.onload = () => {
@@ -940,7 +1056,7 @@ function carica(i){
     const ripreso = riprendi(i);
     ridisegna();
     if (ripreso) window._primo = 1;
-    if (i === 0 && !window._primo) { window._primo = 1; setTimeout(() => { const s0 = scelto; scelto = PASTELLI[0]; riempi(N * (.025 + .95 * .42), N * .95 * .52); scelto = s0; }, lento.matches ? 0 : 250); }
+    if (i === 0 && !window._primo) { window._primo = 1; setTimeout(() => { const s0 = scelto; scelto = PASTELLI[0]; senzaStoria = true; riempi(N * (.025 + .95 * .42), N * .95 * .52); senzaStoria = false; scelto = s0; }, lento.matches ? 0 : 250); }
     tela.setAttribute("aria-label", `${DISEGNI[i][lg]}: ${lg === "it" ? "tocca una zona per colorarla" : lg === "de" ? "tippe auf eine Fläche zum Ausmalen" : "tap an area to color it"}`);
   };
   img.src = DISEGNI[i].f;
@@ -1057,7 +1173,10 @@ function stendi(zona, maxD, x0, y0){
   }
   for (let p = 0, j = 0; p < est.length; p++, j += 4) if (est[p]) { px[j] = R; px[j+1] = G; px[j+2] = B; px[j+3] = 255; }
   m.putImageData(id, 0, 0);
-  const fine = () => { if (scelto.gomma) { cctx.globalCompositeOperation = "destination-out"; cctx.drawImage(macchia, 0, 0); cctx.globalCompositeOperation = "source-over"; } else cctx.drawImage(macchia, 0, 0); ridisegna(); };
+  const registra = !senzaStoria && x2 >= x1;
+  const fine = () => {
+    if (registra) { try { storia.push({x:x1, y:y1, d:cctx.getImageData(x1, y1, x2 - x1 + 1, y2 - y1 + 1)}); taglia(); } catch (e) {} aggiornaIndietro(); }   /* per "Torna indietro": solo il rettangolo che cambia */
+    if (scelto.gomma) { cctx.globalCompositeOperation = "destination-out"; cctx.drawImage(macchia, 0, 0); cctx.globalCompositeOperation = "source-over"; } else cctx.drawImage(macchia, 0, 0); ridisegna(); };
   if (anima) { cancelAnimationFrame(anima.id); anima.fine(); }
   if (lento.matches) return fine();
   const raggio = Math.sqrt(maxD) + 4, t0 = performance.now(), dur = Math.min(520, 180 + raggio * .9);
@@ -1092,7 +1211,56 @@ function grande(on){
 }
 document.getElementById("grande").onclick = () => grande(!album.classList.contains("grande"));
 addEventListener("keydown", e => { if (e.key === "Escape" && album.classList.contains("grande")) grande(false); });
-document.getElementById("ricomincia").onclick = () => { cctx.clearRect(0, 0, N, N); ridisegna(); dimentica(disegno); disegnaPastelli(); };
+document.getElementById("ricomincia").onclick = () => {
+  if (anima) { cancelAnimationFrame(anima.id); const f = anima.fine; anima = null; f(); }
+  try { storia.push({x:0, y:0, d:cctx.getImageData(0, 0, N, N)}); taglia(); } catch (e) {}   /* anche "cancella tutto" si può annullare con Torna indietro */
+  cctx.clearRect(0, 0, N, N); ridisegna(); dimentica(disegno); disegnaPastelli(); aggiornaIndietro();
+};
+document.getElementById("indietro").onclick = indietro;
+addEventListener("keydown", e => {
+  if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === "z" && !/input|textarea/i.test(e.target.tagName)) { e.preventDefault(); indietro(); }
+});
+
+/* ===== Salva il disegno: immagine PNG (col timbro nicoeoscar.it già dentro il disegno) ===== */
+function nomeFile(){ return "Nico-e-Oscar_" + DISEGNI[disegno].it.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + ".png"; }
+async function salvaDisegno(){
+  if (!linee || !muro) return;
+  if (anima) { cancelAnimationFrame(anima.id); const f = anima.fine; anima = null; f(); }
+  /* la firma "nicoeoscar.it · disegni gratis da colorare" è già stampata sotto ogni disegno: non se ne aggiunge un'altra */
+  const c = document.createElement("canvas"); c.width = c.height = N;
+  const x = c.getContext("2d");
+  x.fillStyle = "#fff"; x.fillRect(0, 0, N, N);
+  x.drawImage(colore, 0, 0);
+  x.globalCompositeOperation = "multiply"; x.drawImage(linee, 0, 0, N, N); x.globalCompositeOperation = "source-over";
+  const blob = await new Promise(r => c.toBlob(r, "image/png"));
+  if (!blob) return;
+  const nome = nomeFile(), file = new File([blob], nome, {type:"image/png"});
+  let fatto = false;
+  if (navigator.canShare && navigator.canShare({files:[file]}) && matchMedia("(pointer:coarse)").matches) {   /* telefono e tablet: foglio di condivisione (Salva nelle Foto) */
+    try { await navigator.share({files:[file], title:"Nico e Oscar"}); fatto = true; } catch (e) { if (e && e.name === "AbortError") return; }
+  }
+  if (!fatto) {
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nome;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  }
+  const t = document.getElementById("salvaTxt"); t.textContent = testo("salvato"); setTimeout(() => { t.textContent = testo("salva"); }, 2200);
+  if (window.goatcounter && goatcounter.count) goatcounter.count({path:"colora-salva", title:"Ha salvato il disegno", event:true});
+}
+document.getElementById("salva").onclick = salvaDisegno;
+
+/* ===== Collegamenti per soggetto: ?colora=mandala | ruspe | animali | natale | casa ===== */
+const SOGGETTI = {mandala:"mandala", ruspe:"ruspe", animali:"amici", natale:"natale", casa:"casa"};
+function primoDi(k){ return SOGGETTI[k] ? DISEGNI.findIndex(d => d.libro === SOGGETTI[k]) : -1; }
+function mostraMiniatura(){
+  const a = document.getElementById("altri"), b = a.querySelector('button[aria-pressed="true"]');
+  if (b) a.scrollTo({left: b.offsetLeft - (a.clientWidth - b.offsetWidth) / 2, behavior:"instant"});
+}
+document.querySelectorAll("a[data-colora]").forEach(a => a.addEventListener("click", e => {
+  const i = primoDi(a.dataset.colora); if (i < 0) return;
+  e.preventDefault(); carica(i); mostraMiniatura();
+  document.getElementById("album").scrollIntoView({behavior: lento.matches ? "auto" : "smooth", block:"start"});
+  if (window.goatcounter && goatcounter.count) goatcounter.count({path:"colora-soggetto-" + a.dataset.colora, title:"Soggetto " + a.dataset.colora, event:true});
+}));
 
 /* ===== Sfoglia le pagine ===== */
 const SF = document.getElementById("sfoglia"), SFI = document.getElementById("sfImg");
@@ -1161,7 +1329,8 @@ addEventListener("scroll", () => {
   barra.classList.toggle("via", a.bottom > 0 || (r.top < innerHeight && r.bottom > 0));
 }, {passive:true});
 
-disegna(); disegnaPastelli(); tingi(scelto.c); carica(0);
+const iPartenza = primoDi(qs.get("colora"));
+disegna(); disegnaPastelli(); tingi(scelto.c); carica(iPartenza > 0 ? iPartenza : 0); if (iPartenza > 0) mostraMiniatura();
 </script>
 </body>
 </html>
