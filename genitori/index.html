@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Per i genitori – i libri di Nico e Oscar per età e i colori consigliati</title>
+<meta name="description" content="Quale libro di Nico e Oscar scegliere? Libri da colorare dai 1 agli 8 anni, storie sulle emozioni dai 6 ai 10 anni e i colori che consigliamo per le mani piccole.">
+<link rel="icon" href="../img/logo.png">
+<meta property="og:title" content="Per i genitori – i libri di Nico e Oscar">
+<meta property="og:description" content="Libri da colorare per età, storie sulle emozioni e i colori consigliati.">
+<meta property="og:image" content="https://nicoeoscar.it/img/anteprima_social.jpg">
+<meta property="og:url" content="https://nicoeoscar.it/genitori/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://nicoeoscar.it/genitori/">
+<link href="../fonts/fonts.css" rel="stylesheet">
+<style>
+  :root{
+    --carta:#fffdf6; --riga:#dbe9f7; --navy:#1b2a4a; --rosso:#c62828; --giallo:#ffcf2e; --verde:#2e8c57; --blu:#2f6db5;
+    --crema:#fcefc8; --testo:#25324a; --grigio:#5d6b80; --r:26px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Nunito,system-ui,sans-serif;color:var(--testo);line-height:1.55;overflow-x:hidden;
+    background-color:var(--carta);
+    background-image:linear-gradient(var(--riga) 1px,transparent 1px),linear-gradient(90deg,var(--riga) 1px,transparent 1px);
+    background-size:28px 28px}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{font-family:"Fredoka","Baloo 2",sans-serif;font-weight:700;line-height:1.08;margin:0 0 .4em;color:var(--navy)}
+  .strisce{height:14px;background:repeating-linear-gradient(-45deg,var(--blu) 0 18px,#fff 18px 36px)}
+
+  header{position:sticky;top:0;z-index:20;background:var(--navy)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:70px}
+  .marchio{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Fredoka";font-weight:700;font-size:1.45rem;color:#fff}
+  .marchio img{width:50px;height:50px;background:#fff;border-radius:50%}
+  .nav .torna{color:#fff;font-weight:800;text-decoration:none;padding:8px 14px;border-radius:999px}
+  .nav .torna:hover{background:var(--blu)}
+
+  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;border-radius:16px;padding:14px 26px;border:3px solid var(--navy);box-shadow:5px 5px 0 var(--navy);transition:transform .12s, box-shadow .12s}
+  .btn:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--navy)}
+  .btn.giallo{background:var(--giallo);color:var(--navy)}
+  .btn.bianco{background:#fff;color:var(--navy)}
+  .btn.spento{background:#e8eef6;color:var(--grigio);box-shadow:none;border-style:dashed;cursor:default}
+
+  .hero{background:var(--blu);color:#fff;padding:48px 0 54px}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:48px;align-items:center}
+  .hero .cop{border-radius:12px;border:6px solid #fff;transform:rotate(-3deg);box-shadow:8px 8px 0 var(--navy)}
+  .tag{display:inline-block;background:var(--giallo);color:var(--navy);font-weight:800;border-radius:12px;padding:6px 16px;margin-bottom:14px;transform:rotate(-2deg);box-shadow:4px 4px 0 var(--navy)}
+  .hero h1{color:#fff;font-size:clamp(2.1rem,5vw,3.4rem)}
+  .hero .sotto{font-size:1.2rem;font-weight:800;margin:0 0 14px}
+  .hero p{font-size:1.1rem;margin:0 0 6px;opacity:.97}
+  .punti{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0;padding:0;list-style:none}
+  .punti li{background:#fff;color:var(--navy);border:3px solid var(--navy);border-radius:14px;padding:5px 13px;font-weight:800;box-shadow:3px 3px 0 var(--navy)}
+  .azioni{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+
+  section{padding:60px 0}
+  .titolo-sez{text-align:center;margin-bottom:28px}
+  .titolo-sez h2{font-size:clamp(1.9rem,4.5vw,2.7rem)}
+  .titolo-sez p{color:var(--grigio);margin:0 auto;max-width:40em}
+
+  .frase{background:var(--crema);border:3px solid var(--navy);border-radius:var(--r);padding:26px 30px;text-align:center;box-shadow:7px 7px 0 var(--navy);max-width:820px;margin:0 auto}
+  .frase p{font-family:"Fredoka";font-weight:700;font-size:clamp(1.3rem,3vw,1.8rem);color:var(--navy);margin:0}
+  .frase p+p{color:var(--rosso)}
+
+  .pagine{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+  .pagine button{border:3px solid var(--navy);border-radius:16px;background:#fff;padding:8px;cursor:zoom-in;box-shadow:5px 5px 0 var(--navy);transition:transform .15s}
+  .pagine button:nth-child(odd){transform:rotate(-1deg)} .pagine button:nth-child(even){transform:rotate(1deg)}
+  .pagine button:hover{transform:rotate(0) translateY(-4px)}
+  .pagine img{border-radius:8px;width:100%;aspect-ratio:1275/1650;object-fit:cover}
+
+  .kit{background:var(--verde);color:#fff}
+  .kit h2,.kit h3{color:#fff}
+  .kit .wrap>.titolo-sez p{color:#eaf7ef}
+  .scarica{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+  .scarica .card{color:var(--testo)}
+  .scarica .card h3{color:var(--navy)}
+
+  .due{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+  .card{border-radius:var(--r);padding:28px;border:3px solid var(--navy);background:#fff;box-shadow:7px 7px 0 var(--navy)}
+  .card h3{font-size:1.6rem}
+  .card ul{padding-left:20px;margin:8px 0 18px}
+  .card li{margin-bottom:4px}
+  .psico{display:flex;gap:20px;align-items:center}
+  .psico img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:4px solid var(--crema);flex:none}
+
+  #zoom{position:fixed;inset:0;background:rgba(27,42,74,.9);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+  #zoom.on{display:flex}
+  #zoom img{max-width:min(92vw,620px);max-height:88vh;border-radius:12px;border:5px solid #fff;background:#fff}
+  #zoom button{position:absolute;background:var(--giallo);border:3px solid var(--navy);border-radius:50%;width:48px;height:48px;font-size:1.5rem;font-weight:800;cursor:pointer;color:var(--navy)}
+  #zoom .x{top:14px;right:18px}
+  #zoom .prev{left:14px;top:50%;transform:translateY(-50%)} #zoom .next{right:14px;top:50%;transform:translateY(-50%)}
+
+  footer{background:var(--navy);color:#cfe0f5;padding:34px 0 24px;font-size:.92rem}
+  footer a{color:#fff;text-decoration:none;font-weight:800;margin-right:16px}
+  footer small{display:block;margin-top:10px;opacity:.8}
+
+  .collana{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:18px}
+  .vol{border:3px solid var(--navy);border-radius:var(--r);background:#fff;box-shadow:5px 5px 0 var(--navy);overflow:hidden;display:flex;flex-direction:column}
+  .vol img{width:100%;display:block;border-bottom:3px solid var(--navy)}
+  .vol div{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .vol h3{font-size:1.15rem;margin:0}
+  .vol p{margin:0;font-size:.95rem;color:var(--grigio)}
+  .vol .eta{font-weight:800;font-size:.85rem;color:var(--blu)}
+  .vol .presto{margin-top:auto;text-align:center;font-weight:800;border:3px dashed #aab7c9;border-radius:14px;padding:8px;color:var(--grigio)}
+  @media (max-width:820px){.collana{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+  @media (max-width:820px){
+    .hero .wrap,.due,.scarica{grid-template-columns:1fr}
+    .hero .cop{max-width:260px;margin:0 auto}
+    .hero{text-align:center} .punti,.azioni{justify-content:center}
+    .pagine{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .psico{flex-direction:column;text-align:center}
+  }
+
+  .vol .mini,.col-card .mini{margin-top:auto;padding:9px 16px;font-size:.95rem;justify-content:center;box-shadow:4px 4px 0 var(--navy)}
+  .vol .link{font-weight:800;color:var(--blu);font-size:.92rem}
+  .eta-guida{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .eta-guida a{text-decoration:none}
+  .eta-guida .card h3{margin-bottom:.2em}
+  .eta-guida .card p{margin:0;color:var(--grigio)}
+  .eta-guida .card:hover{transform:translateY(-3px)}
+  .colori{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .col-card{border:3px solid var(--navy);border-radius:var(--r);background:#fff;box-shadow:5px 5px 0 var(--navy);padding:18px 18px 20px;display:flex;flex-direction:column;gap:6px}
+  .col-card h3{font-size:1.2rem;margin:0}
+  .col-card p{margin:0 0 10px;color:var(--grigio);font-size:.95rem}
+  .col-card .eta,.vol .eta{font-weight:800;font-size:.85rem;color:var(--blu)}
+  .fondo-blu{background:var(--blu)} .fondo-blu .titolo-sez h2{color:#fff} .fondo-blu .titolo-sez p{color:#e6efff}
+  .avviso{font-size:.9rem;color:var(--grigio);text-align:center;max-width:46em;margin:26px auto 0}
+  #storie .collana{grid-template-columns:repeat(2,minmax(0,260px));justify-content:center}
+  @media (max-width:820px){.eta-guida,.colori{grid-template-columns:1fr} #storie .collana{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<!-- Statistiche visite senza cookie (GoatCounter, account "nicoeoscar"); i clic Amazon sono contati come eventi -->
+<script data-goatcounter="https://nicoeoscar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="marchio" href="../"><img src="../img/logo.png" alt="Logo Nico e Oscar">Nico e Oscar</a>
+    <a class="torna" href="../#libri">Tutti i libri →</a>
+  </div>
+</header>
+<div class="strisce"></div>
+
+<section class="hero">
+  <div class="wrap">
+    <img class="cop" src="../img/nico_oscar.png" alt="Nico e il cagnolino Oscar" style="background:#fff">
+    <div>
+      <span class="tag">Per i genitori e gli insegnanti</span>
+      <h1>Quale libro scegliere?</h1>
+      <p class="sotto">Tutti i libri di Nico e Oscar divisi per età, più i colori che consigliamo.</p>
+      <p>In ogni libro ci sono gli stessi personaggi: chi conosce Oscar in un volume lo ritrova negli altri. Così i libri crescono insieme al bambino, dai primi scarabocchi alle storie per parlare di emozioni.</p>
+      <div class="azioni">
+        <a class="btn giallo" href="#colorare">Libri da colorare</a>
+        <a class="btn bianco" href="#storie">Storie ed emozioni</a>
+        <a class="btn bianco" href="#colori">Colori consigliati</a>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="strisce"></div>
+
+<section>
+  <div class="wrap">
+    <div class="titolo-sez"><h2>Da dove cominciare</h2><p>Una scelta veloce, età per età.</p></div>
+    <div class="eta-guida">
+      <a href="#colorare"><div class="card"><h3>1-4 anni</h3><p>I primi libri di Oscar: un disegno grande per pagina, linee extra spesse, il nome da leggere insieme.</p></div></a>
+      <a href="#colorare"><div class="card"><h3>3-8 anni</h3><p>Costruiamo con Nico e Oscar!: ogni volume è un cantiere diverso. Più giochi e pregrafismo.</p></div></a>
+      <a href="#storie"><div class="card"><h3>6-10 anni</h3><p>Storie per crescere insieme: albi a colori su emozioni e rispetto, con attività per casa e classe.</p></div></a>
+    </div>
+  </div>
+</section>
+
+<section id="colorare" style="padding-top:20px">
+  <div class="wrap">
+    <div class="titolo-sez"><h2>I libri da colorare</h2><p>Disegni grandi a tratto spesso, stampati su una sola facciata. Si possono colorare in qualsiasi ordine.</p></div>
+    <div class="collana">
+      <article class="vol"><img src="../img/amici.jpg" alt="Copertina del libro Gli amici di Oscar" loading="lazy"><div><span class="eta">1-4 anni</span><h3>Gli amici di Oscar</h3><p>40 animali grandi con il loro nome e il loro verso.</p><a class="btn giallo mini" href="https://www.amazon.it/dp/B0HMNP6GB5?tag=nicoeoscar-21" target="_blank" rel="noopener sponsored" data-goatcounter-click="genitori-amici">Vedi su Amazon</a></div></article>
+      <article class="vol"><img src="../img/ruspe.jpg" alt="Copertina del libro Le ruspe di Oscar" loading="lazy"><div><span class="eta">2-4 anni</span><h3>Le ruspe di Oscar</h3><p>I mezzi del cantiere, uno grande per pagina, con il loro rumore.</p><a class="btn giallo mini" href="https://www.amazon.it/dp/B0HNH5T5PX?tag=nicoeoscar-21" target="_blank" rel="noopener sponsored" data-goatcounter-click="genitori-ruspe">Vedi su Amazon</a></div></article>
+      <article class="vol"><img src="../img/casa.jpg" alt="Copertina del libro Costruiamo una casa" loading="lazy"><div><span class="eta">3-8 anni · vol. 1</span><h3>Costruiamo una casa</h3><p>Dallo scavo al tetto: ruspe, gru, betoniere e tutti i mestieri.</p><a class="btn giallo mini" href="https://www.amazon.it/dp/B0HLLR336K?tag=nicoeoscar-21" target="_blank" rel="noopener sponsored" data-goatcounter-click="genitori-casa">Vedi su Amazon</a></div></article>
+      <article class="vol"><img src="../img/ospedale.jpg" alt="Copertina del libro Costruiamo un ospedale" loading="lazy"><div><span class="eta">3-8 anni · vol. 2</span><h3>Costruiamo un ospedale</h3><p>Gru, trivelle, ambulanze e la nascita della piccola Rebecca.</p><a class="btn giallo mini" href="https://www.amazon.it/dp/B0HP8DP9Y1?tag=nicoeoscar-21" target="_blank" rel="noopener sponsored" data-goatcounter-click="genitori-ospedale">Vedi su Amazon</a></div></article>
+      <article class="vol"><img src="../img/asilo.jpg" alt="Copertina del libro Costruiamo un asilo" loading="lazy"><div><span class="eta">3-8 anni · vol. 3</span><h3>Costruiamo un asilo</h3><p>Un asilo in legno con il tetto verde, tutto a misura di bambino.</p><a class="btn giallo mini" href="https://www.amazon.it/dp/B0HPK784V2?tag=nicoeoscar-21" target="_blank" rel="noopener sponsored" data-goatcounter-click="genitori-asilo">Vedi su Amazon</a></div></article>
+      <article class="vol"><img src="../img/scuola.jpg" alt="Copertina del libro Costruiamo una scuola" loading="lazy"><div><span class="eta">3-8 anni · vol. 4</span><h3>Costruiamo una scuola</h3><p>Dalle fondamenta al primo giorno di scuola.</p><a class="btn giallo mini" href="https://www.amazon.it/dp/B0HQZJXTF3?tag=nicoeoscar-21" target="_blank" rel="noopener sponsored" data-goatcounter-click="genitori-scuola">Vedi su Amazon</a></div></article>
+      <article class="vol"><img src="../img/pompieri.jpg" alt="Copertina del libro Costruiamo la caserma dei pompieri" loading="lazy"><div><span class="eta">3-8 anni · vol. 5</span><h3>Costruiamo la caserma dei pompieri</h3><p>Autopompa, autoscala e il palo per scendere in fretta.</p><a class="btn giallo mini" href="https://www.amazon.it/dp/B0HRS685K1?tag=nicoeoscar-21" target="_blank" rel="noopener sponsored" data-goatcounter-click="genitori-pompieri">Vedi su Amazon</a></div></article>
+      <article class="vol"><img src="../img/danza.jpg" alt="Copertina del libro Costruiamo una scuola di danza" loading="lazy"><div><span class="eta">3-8 anni · vol. 6</span><h3>Costruiamo una scuola di danza</h3><p>Per Celeste, che balla dappertutto.</p><a class="btn giallo mini" href="https://www.amazon.it/dp/B0HSL2QYXQ?tag=nicoeoscar-21" target="_blank" rel="noopener sponsored" data-goatcounter-click="genitori-danza">Vedi su Amazon</a></div></article>
+      <article class="vol"><img src="../img/zoo.jpg" alt="Copertina del libro Costruiamo lo zoo" loading="lazy"><div><span class="eta">3-8 anni · vol. 7</span><h3>Costruiamo lo zoo</h3><p>Recinti grandi e verdi per giraffe, elefanti e pinguini.</p><a class="btn giallo mini" href="https://www.amazon.it/dp/B0HT86GWZ6?tag=nicoeoscar-21" target="_blank" rel="noopener sponsored" data-goatcounter-click="genitori-zoo">Vedi su Amazon</a></div></article>
+      <article class="vol"><img src="../img/natale.jpg" alt="Copertina del libro Il villaggio di Babbo Natale" loading="lazy"><div><span class="eta">3-8 anni · Natale</span><h3>Il villaggio di Babbo Natale</h3><p>Un villaggio nuovo al Polo Nord: un regalo da mettere sotto l'albero.</p><a class="btn giallo mini" href="https://www.amazon.it/dp/B0HMNT7DQG?tag=nicoeoscar-21" target="_blank" rel="noopener sponsored" data-goatcounter-click="genitori-natale">Vedi su Amazon</a></div></article>
+      <article class="vol"><img src="../img/halloween.jpg" alt="Copertina del libro La casa dei fantasmi" loading="lazy"><div><span class="eta">3-8 anni · Halloween</span><h3>La casa dei fantasmi</h3><p>Una casa nuova per il piccolo fantasma Bu.</p><a class="btn giallo mini" href="https://www.amazon.it/dp/B0HLX31YWK?tag=nicoeoscar-21" target="_blank" rel="noopener sponsored" data-goatcounter-click="genitori-halloween">Vedi su Amazon</a></div></article>
+      <article class="vol"><img src="../img/giochi35.jpg" alt="Copertina del libro Giochiamo con Oscar!" loading="lazy"><div><span class="eta">3-5 anni</span><h3>Giochiamo con Oscar!</h3><p>60 giochi: intruso, differenze, ombre e dove si è nascosto Oscar.</p><a class="btn giallo mini" href="https://www.amazon.it/dp/B0HPZSWYFB?tag=nicoeoscar-21" target="_blank" rel="noopener sponsored" data-goatcounter-click="genitori-giochi35">Vedi su Amazon</a></div></article>
+      <article class="vol"><img src="../img/giochi68.jpg" alt="Copertina del libro Giochiamo con Oscar!" loading="lazy"><div><span class="eta">6-8 anni</span><h3>Giochiamo con Oscar!</h3><p>60 giochi per chi sa già leggere: crucipuzzle e cruciverba.</p><a class="btn giallo mini" href="https://www.amazon.it/dp/B0HSL4JBFY?tag=nicoeoscar-21" target="_blank" rel="noopener sponsored" data-goatcounter-click="genitori-giochi68">Vedi su Amazon</a></div></article>
+      <article class="vol"><img src="../img/ripassa.jpg" alt="Copertina del libro Ripassa con Oscar!" loading="lazy"><div><span class="eta">3-5 anni</span><h3>Ripassa con Oscar!</h3><p>Linee, curve e forme: pregrafismo per la scuola dell'infanzia.</p><a class="btn giallo mini" href="https://www.amazon.it/dp/B0HT88VK55?tag=nicoeoscar-21" target="_blank" rel="noopener sponsored" data-goatcounter-click="genitori-ripassa">Vedi su Amazon</a></div></article>
+      <article class="vol"><img src="../img/mandala.jpg" alt="Copertina del libro I mandala del cantiere" loading="lazy"><div><span class="eta">6-10 anni</span><h3>I mandala del cantiere</h3><p>40 mandala con ingranaggi, mattoni, caschetti e gru.</p><a class="btn giallo mini" href="https://www.amazon.it/dp/B0HQWHZ7RF?tag=nicoeoscar-21" target="_blank" rel="noopener sponsored" data-goatcounter-click="genitori-mandala">Vedi su Amazon</a></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="storie" class="fondo-blu">
+  <div class="wrap">
+    <div class="titolo-sez"><h2>Storie ed emozioni</h2><p>Per parlare con i bambini di prese in giro, amicizia e coraggio. Il primo volume è scritto con la consulenza della Dott.ssa Giuliana Pelizzari, psicologa e psicoterapeuta.</p></div>
+    <div class="collana">
+      <article class="vol"><img src="../img/scherzo.jpg" alt="Copertina del libro Non è uno scherzo!" loading="lazy"><div><span class="eta">6-10 anni · vol. 1</span><h3>Non è uno scherzo!</h3><p>Le prese in giro a scuola e il coraggio di chiedere aiuto. Con la consulenza di una psicologa.</p><a class="link" href="https://www.amazon.it/dp/B0HRRQXJXV?tag=nicoeoscar-21" target="_blank" rel="noopener sponsored" data-goatcounter-click="genitori-scherzo-kindle">Anche in eBook Kindle</a><a class="btn giallo mini" href="https://www.amazon.it/dp/B0HRS85S81?tag=nicoeoscar-21" target="_blank" rel="noopener sponsored" data-goatcounter-click="genitori-scherzo">Vedi su Amazon</a></div></article>
+      <article class="vol"><img src="../img/porcellini.jpg" alt="Copertina del libro I tre porcellini" loading="lazy"><div><span class="eta">3-7 anni · eBook</span><h3>I tre porcellini</h3><p>La prima delle favole di Oscar, a colori.</p><a class="btn giallo mini" href="https://www.amazon.it/dp/B0HNRH4YFY?tag=nicoeoscar-21" target="_blank" rel="noopener sponsored" data-goatcounter-click="genitori-porcellini">Vedi su Amazon</a></div></article>
+    </div>
+    <p class="avviso" style="color:#e6efff">Per gli insegnanti: il kit didattico di «Non è uno scherzo!» è gratuito, <a href="../non-e-uno-scherzo/#kit"><strong>si scarica qui</strong></a>.</p>
+  </div>
+</section>
+
+<section id="colori">
+  <div class="wrap">
+    <div class="titolo-sez"><h2>I colori che consigliamo</h2><p>I nostri libri sono stampati su carta normale: questi sono i colori che funzionano meglio con le mani piccole e con i disegni a tratto spesso.</p></div>
+    <div class="colori">
+      <article class="col-card"><span class="eta">1-4 anni</span><h3>Pastelli a cera grossi</h3><p>Facili da impugnare, non si spezzano e non passano dietro la pagina.</p><a class="btn bianco mini" href="https://www.amazon.it/s?k=pastelli+a+cera+bambini+1+anno+grossi+lavabili&tag=nicoeoscar-21" target="_blank" rel="noopener sponsored" data-goatcounter-click="genitori-colori-1">Vedi su Amazon</a></article>
+      <article class="col-card"><span class="eta">3-8 anni</span><h3>Pastelli in legno maxi</h3><p>Mina grossa e forma triangolare: aiutano a tenere bene la matita.</p><a class="btn bianco mini" href="https://www.amazon.it/s?k=pastelli+maxi+triangolari+bambini&tag=nicoeoscar-21" target="_blank" rel="noopener sponsored" data-goatcounter-click="genitori-colori-2">Vedi su Amazon</a></article>
+      <article class="col-card"><span class="eta">3-8 anni</span><h3>Pennarelli lavabili a punta grossa</h3><p>Colori vivi e si lavano via da mani e vestiti. Mettete un foglio sotto la pagina.</p><a class="btn bianco mini" href="https://www.amazon.it/s?k=pennarelli+lavabili+punta+grossa+bambini&tag=nicoeoscar-21" target="_blank" rel="noopener sponsored" data-goatcounter-click="genitori-colori-3">Vedi su Amazon</a></article>
+      <article class="col-card"><span class="eta">6-10 anni</span><h3>Pennarelli a punta fine</h3><p>Per i mandala e i dettagli piccoli.</p><a class="btn bianco mini" href="https://www.amazon.it/s?k=pennarelli+punta+fine+bambini+set&tag=nicoeoscar-21" target="_blank" rel="noopener sponsored" data-goatcounter-click="genitori-colori-4">Vedi su Amazon</a></article>
+      <article class="col-card"><span class="eta">Per tutti</span><h3>Temperamatite con serbatoio</h3><p>Raccoglie i trucioli: niente briciole sul tavolo.</p><a class="btn bianco mini" href="https://www.amazon.it/s?k=temperamatite+con+serbatoio+doppio&tag=nicoeoscar-21" target="_blank" rel="noopener sponsored" data-goatcounter-click="genitori-colori-5">Vedi su Amazon</a></article>
+      <article class="col-card"><span class="eta">In viaggio</span><h3>Cartellina rigida e astuccio</h3><p>Per colorare in auto, al ristorante o dai nonni.</p><a class="btn bianco mini" href="https://www.amazon.it/s?k=astuccio+colori+bambini+viaggio&tag=nicoeoscar-21" target="_blank" rel="noopener sponsored" data-goatcounter-click="genitori-colori-6">Vedi su Amazon</a></article>
+    </div>
+  </div>
+</section>
+
+<div class="strisce"></div>
+<footer>
+  <div class="wrap">
+    <a href="../">nicoeoscar.it</a>
+    <a href="https://www.instagram.com/nicoeoscar" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.facebook.com/nicoeoscar" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://www.tiktok.com/@nicoeoscar" target="_blank" rel="noopener">TikTok</a>
+    <a href="https://it.pinterest.com/nicoeoscar/" target="_blank" rel="noopener">Pinterest</a>
+    <a href="../privacy.html">Privacy</a>
+    <small>In qualità di Affiliato Amazon ricevo un guadagno dagli acquisti idonei.</small>
+    <small>Questo sito non usa cookie. Le visite sono contate in forma anonima.</small>
+    <small>© 2026 MV · Nico e Oscar · Tutti i diritti riservati.</small>
+  </div>
+</footer>
+</body>
+</html>
