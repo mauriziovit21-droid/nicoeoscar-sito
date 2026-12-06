@@ -221,7 +221,7 @@ html:has(body.colora-grande),body.colora-grande{overflow:hidden}
   .apertura{padding-top:12px}
 }
 @media (max-width:560px){
-  .dl-t [data-t=dal]{display:none}   /* sul telefono resta: copertina · titolo del libro · età · bottone */
+  .dl-t [data-t=dal], .dl-t [data-t=dal2]{display:none}   /* sul telefono resta: copertina · titolo del libro · età · bottone */
   /* tre comandi sulla stessa riga: poca altezza rubata ai pastelli */
   .album .comandi{flex-wrap:wrap;width:100%;gap:6px}
   .album .grande-btn{flex:1 1 0;min-width:0;padding:0 8px;gap:5px;font-size:13px;line-height:1.05;white-space:normal;text-align:left;justify-content:center}
@@ -815,7 +815,7 @@ const T = {
   en:{skip:"Skip to the books",nav_libri:"Books",nav_video:"Cartoons",nav_gratis:"Free page",nav_scuole:"Schools & shops",
     h1a:"Coloring pages online.",h1b:"Free.",lead:"Color with a finger or a stylus: diggers, mandalas and animals to color online on tablet and phone, for children aged 1 to 8.",
     indietro:"Go back",salva:"Save my drawing",salvato:"Saved!",
-    cta:"Find the book for their age",prova:"Try it here: pick a crayon and tap the picture.",vn_dida:"New: the Christmas song! (in Italian)",dal:"This picture is from the book",ruspe_tit:"Oscar's Diggers",ruspe_eta:"ages 2-4",ricomincia:"Erase everything and start again",grande:"Make it bigger",seguici:"Follow us",chiudi_g:"Done",piu:"Zoom in",meno:"Zoom out",
+    cta:"Find the book for their age",prova:"Try it here: pick a crayon and tap the picture.",vn_dida:"New: the Christmas song! (in Italian)",dal:"This picture is from the book",dal2:"Oscar is also in the book",ruspe_tit:"Oscar's Diggers",ruspe_eta:"ages 2-4",ricomincia:"Erase everything and start again",grande:"Make it bigger",seguici:"Follow us",chiudi_g:"Done",piu:"Zoom in",meno:"Zoom out",
     eta_tit:"How old is the child?",eta_txt:"Tap the crayon with their age and we'll show you the right books. All printed on one side only, available on Amazon.",anni:"years",
     buy:"Buy on Amazon",buy_s:"On Amazon",tocca:"Tap the picture to color it",carta:"Paperback",kindle:"Kindle eBook",soon:"Coming soon",nolg:"Italian edition on Amazon.it",sfoglia:"Look inside",vuoto:"No books here yet: try another crayon.",
     nat_h2:"A Christmas gift to color",nat_txt:"Nico and Oscar build Santa's village: elves, reindeer and a nice wide chimney to color!",nat_nota2:"Gift pack book + colored pencils: on request only, hand delivered locally.",nat_btn2:"Gift it on Amazon",nat_sfoglia2:"Look inside",nat_pac2:"Order the pack with pencils",
@@ -832,7 +832,7 @@ const T = {
   de:{skip:"Zu den Büchern",nav_libri:"Bücher",nav_video:"Zeichentrick",nav_gratis:"Gratis-Bild",nav_scuole:"Schulen & Läden",
     h1a:"Ausmalbilder online.",h1b:"Gratis.",lead:"Mit dem Finger oder dem Stift ausmalen: Bagger, Mandalas und Tiere online auf Tablet und Handy, für Kinder von 1 bis 8 Jahren.",
     indietro:"Zurück",salva:"Bild speichern",salvato:"Gespeichert!",
-    cta:"Das Buch für sein Alter finden",prova:"Probier es hier: Stift wählen und aufs Bild tippen.",vn_dida:"Neu: das Weihnachtslied! (auf Italienisch)",dal:"Dieses Bild ist aus dem Buch",ruspe_tit:"Oscars Bagger",ruspe_eta:"2-4 Jahre",ricomincia:"Alles löschen und neu anfangen",grande:"Größer machen",seguici:"Folge uns",chiudi_g:"Fertig",piu:"Vergrößern",meno:"Verkleinern",
+    cta:"Das Buch für sein Alter finden",prova:"Probier es hier: Stift wählen und aufs Bild tippen.",vn_dida:"Neu: das Weihnachtslied! (auf Italienisch)",dal:"Dieses Bild ist aus dem Buch",dal2:"Oscar ist auch im Buch",ruspe_tit:"Oscars Bagger",ruspe_eta:"2-4 Jahre",ricomincia:"Alles löschen und neu anfangen",grande:"Größer machen",seguici:"Folge uns",chiudi_g:"Fertig",piu:"Vergrößern",meno:"Verkleinern",
     eta_tit:"Wie alt ist das Kind?",eta_txt:"Tippe auf den Stift mit seinem Alter: Wir zeigen dir die passenden Bücher. Alle einseitig bedruckt, erhältlich bei Amazon.",anni:"Jahre",
     buy:"Bei Amazon kaufen",buy_s:"Bei Amazon",tocca:"Tippe aufs Bild zum Ausmalen",carta:"Taschenbuch",kindle:"Kindle-eBook",soon:"Bald erhältlich",nolg:"Italienische Ausgabe bei Amazon.it",sfoglia:"Blick ins Buch",vuoto:"Hier gibt es noch keine Bücher: probier einen anderen Stift.",
     nat_h2:"Ein Weihnachtsgeschenk zum Ausmalen",nat_txt:"Nico und Oscar bauen das Weihnachtsdorf: Wichtel, Rentiere und ein breiter Kamin zum Ausmalen!",nat_nota2:"Geschenkset Buch + Buntstifte: nur auf Bestellung, persönliche Übergabe vor Ort.",nat_btn2:"Bei Amazon verschenken",nat_sfoglia2:"Blick ins Buch",nat_pac2:"Set mit Buntstiften bestellen",
@@ -851,6 +851,7 @@ const T = {
 };
 const IT_TXT = {};
 document.querySelectorAll("[data-t]").forEach(e => { if (!(e.dataset.t in IT_TXT)) IT_TXT[e.dataset.t] = e.innerHTML; });
+IT_TXT.dal2 = "Oscar ti aspetta anche nel libro";   /* disegni che non sono pagine del libro (es. Oscar ti saluta) */
 let lg = "it", eta = "tutti", tipo = "tutti";
 try { const s = localStorage.getItem("lg"); if (s && T[s]) lg = s; } catch (e) {}
 const qs = new URLSearchParams(location.search); if (T[qs.get("lang")]) lg = qs.get("lang");
@@ -926,7 +927,7 @@ const DISEGNI = [
   {f:"img/album/natale_023.jpg", m:"img/album/mini/natale_023.jpg", libro:"natale", it:"Il villaggio è pronto", en:"The village is ready", de:"Das Dorf ist fertig", terra:0.7885},
   {f:"img/album/natale_025.jpg", m:"img/album/mini/natale_025.jpg", libro:"natale", it:"Gli oggetti di Natale", en:"Christmas things", de:"Weihnachtssachen"},
   {f:"img/album/nicoscar_nomi.jpg", m:"img/album/mini/nicoscar_nomi.jpg", libro:"pompieri", it:"Nico e Oscar (con i nomi)", en:"Nico and Oscar (with names)", de:"Nico und Oscar (mit Namen)"},
-  {f:"img/album/oscar_saluta.jpg", m:"img/album/mini/oscar_saluta.jpg", libro:"giochi35", it:"Oscar ti saluta", en:"Oscar says hi", de:"Oscar winkt"},
+  {f:"img/album/oscar_saluta.jpg", m:"img/album/mini/oscar_saluta.jpg", libro:"giochi35", anche:1, it:"Oscar ti saluta", en:"Oscar says hi", de:"Oscar winkt"},
   {f:"img/album/porcellini_031.jpg", m:"img/album/mini/porcellini_031.jpg", libro:"porcellini", it:"I tre porcellini", en:"The three little pigs", de:"Die drei kleinen Schweinchen", terra:0.408, esatto:1},
   {f:"img/album/pinocchio_031.jpg", m:"img/album/mini/pinocchio_031.jpg", libro:"pinocchio", it:"Pinocchio e Geppetto", en:"Pinocchio and Geppetto", de:"Pinocchio und Geppetto"},
   {f:"img/album/ruspe_004.jpg", m:"img/album/mini/ruspe_004.jpg", libro:"ruspe", it:"La ruspa", en:"The wheel loader", de:"Der Radlader"},
@@ -1027,6 +1028,7 @@ addEventListener("resize", frecce);
 function libroDelDisegno(){
   const l = LIBRI.find(x => x.id === DISEGNI[disegno].libro), a = document.getElementById("ruspeLink");
   document.getElementById("dlTit").textContent = l.tit[lg]; document.getElementById("dlEta").textContent = l.eta[lg];
+  const sd = document.querySelector(".dl-t [data-t]"); sd.dataset.t = DISEGNI[disegno].anche ? "dal2" : "dal"; sd.innerHTML = testo(sd.dataset.t);
   a.href = linkDi(l); a.dataset.id = l.id + "-album";
   const cl = document.getElementById("dlCop"), ci = document.getElementById("dlCopImg");   /* copertina piccola del libro */
   cl.href = a.href; cl.dataset.id = l.id + "-album-cop";
