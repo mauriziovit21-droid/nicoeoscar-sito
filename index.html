@@ -239,6 +239,7 @@ html:has(body.colora-grande),body.colora-grande{overflow:hidden}
 .seo-h3{font-size:clamp(24px,2.4vw,30px);margin:34px 0 14px}
 .seo p{max-width:60ch}
 .seo p + p{margin-top:12px}
+.soggetti .largo{grid-column:1/-1}
 .soggetti{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
 .soggetto{display:flex;gap:14px;align-items:center;padding:12px 14px;text-decoration:none;transition:transform 200ms var(--esci)}
 .soggetto:hover{transform:translateY(-3px) rotate(-.6deg)}
@@ -455,6 +456,7 @@ html:not([lang=it]) .solo-it{display:none!important}
     <a class="marchio" href="#top"><img src="img/logo.png" alt="" width="40" height="40">Nico e Oscar</a>
     <nav class="menu" aria-label="Menu principale">
       <a href="#libri" data-t="nav_libri">I libri</a>
+      <a href="mandala/" class="solo-it" data-goatcounter-click="menu-mandala">Crea un mandala</a>
       <a href="genitori/" class="solo-it" data-goatcounter-click="menu-genitori">Per i genitori</a>
       <a href="#video" data-t="nav_video">Cartoni</a>
       <a href="#gratis" data-t="nav_gratis">Disegno gratis</a>
@@ -636,6 +638,7 @@ html:not([lang=it]) .solo-it{display:none!important}
         <li><a class="foglio soggetto" href="?colora=animali#album" data-colora="animali"><img src="img/cop/amici.jpg" alt="Libro da colorare Gli amici di Oscar" width="72" height="72" loading="lazy"><span><b>Animali da colorare online</b>Mucca, cavallo, gattino, leone, pinguino: i primi disegni per i più piccoli.</span></a></li>
         <li><a class="foglio soggetto" href="?colora=natale#album" data-colora="natale"><img src="img/cop/natale.jpg" alt="Libro da colorare Il villaggio di Babbo Natale" width="72" height="72" loading="lazy"><span><b>Natale da colorare online</b>Il villaggio di Babbo Natale, la slitta e l'albero, da colorare aspettando il 25.</span></a></li>
         <li><a class="foglio soggetto" href="?colora=casa#album" data-colora="casa"><img src="img/cop/casa.jpg" alt="Libro da colorare Costruiamo una casa" width="72" height="72" loading="lazy"><span><b>Il cantiere e la casa</b>Nico e Oscar scavano, costruiscono e finiscono la casa: un disegno per ogni tappa.</span></a></li>
+        <li class="largo"><a class="foglio soggetto" href="mandala/" data-goatcounter-click="soggetti-crea-mandala"><img src="img/cop/crea_mandala.jpg" alt="Un mandala creato con il configuratore" width="72" height="72" loading="lazy"><span><b>Novità: crea il tuo mandala</b>Disegni in uno spicchio e si ripete in tutto il cerchio. Poi lo colori, lo stampi o ne fai un libretto con il tuo nome.</span></a></li>
       </ul>
       <div class="seo-col">
         <div>
@@ -704,7 +707,7 @@ html:not([lang=it]) .solo-it{display:none!important}
         <a class="marchio" href="#top" style="color:#fff"><img src="img/logo.png" alt="" width="40" height="40">Nico e Oscar</a>
         <p style="margin-top:14px;color:#d6d6d6;max-width:36ch" data-t="f_lede">Libri da colorare, giochi e storie per bambini, da un cantiere vero.</p>
       </div>
-      <div><h3 data-t="nav_libri">I libri</h3><ul><li><a href="natale/">Natale</a></li><li><a href="ruspe/">Ruspe</a></li><li><a href="amici/">Amici</a></li><li><a href="non-e-uno-scherzo/">Non è uno scherzo!</a></li><li class="solo-it"><a href="genitori/">Per i genitori</a></li></ul></div>
+      <div><h3 data-t="nav_libri">I libri</h3><ul><li><a href="natale/">Natale</a></li><li><a href="ruspe/">Ruspe</a></li><li><a href="amici/">Amici</a></li><li><a href="non-e-uno-scherzo/">Non è uno scherzo!</a></li><li class="solo-it"><a href="mandala/">Crea un mandala</a></li><li class="solo-it"><a href="genitori/">Per i genitori</a></li></ul></div>
       <div><h3>Video</h3><ul><li><a href="https://www.youtube.com/@NicoeOscar" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.tiktok.com/@nicoeoscar" target="_blank" rel="noopener">TikTok</a></li></ul></div>
       <div><h3>Social</h3><ul><li><a href="https://www.instagram.com/nicoeoscar" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/nicoeoscar" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://it.pinterest.com/nicoeoscar/" target="_blank" rel="noopener">Pinterest</a></li></ul></div>
       <div><h3 data-t="f_contatti">Contatti</h3><ul><li><a href="mailto:info@nicoeoscar.it">Email</a></li><li><a href="https://www.amazon.com/author/nicoeoscar" target="_blank" rel="noopener">Amazon</a></li></ul></div>

@@ -5,8 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Crea il tuo mandala da colorare · Nico e Oscar</title>
 <meta name="description" content="Crea il tuo mandala: disegna con il dito in uno spicchio e il disegno si ripete in tutto il cerchio, poi coloralo. Gratis, per bambini, su tablet e telefono.">
-<!-- FASE 1 / PASSO 1: pagina di prova, non ancora collegata al sito. Togliere noindex quando si pubblica. -->
-<meta name="robots" content="noindex">
+<link rel="canonical" href="https://nicoeoscar.it/mandala/">
+<meta property="og:title" content="Crea il tuo mandala da colorare · Nico e Oscar">
+<meta property="og:description" content="Disegna con il dito in uno spicchio e il mandala si ripete in tutto il cerchio. Coloralo, stampalo o fanne un libretto. Gratis.">
+<meta property="og:image" content="https://nicoeoscar.it/img/anteprima_social.jpg">
+<meta property="og:url" content="https://nicoeoscar.it/mandala/">
+<meta property="og:type" content="website">
+<script data-goatcounter="https://nicoeoscar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <link rel="icon" href="../img/logo.png">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>
@@ -1144,6 +1149,9 @@ a.tasto{text-decoration:none}
   }
   const nomeFile = t => (t || '').trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
+  function conta(path, title) {
+    if (window.goatcounter && goatcounter.count) goatcounter.count({ path, title, event: true });
+  }
   async function scaricaPdf() {
     const b = $('scarica'), et = b.querySelector('.etic'), prima = et.innerHTML;
     if (b.disabled) return;
@@ -1159,6 +1167,7 @@ a.tasto{text-decoration:none}
       const file = `mandala${chi ? '-' + chi : ''}-nico-e-oscar.pdf`;
       const a = document.createElement('a'); a.href = ultimoPdf; a.download = file; document.body.appendChild(a); a.click(); a.remove();
       $('riscarica').href = ultimoPdf; $('riscarica').download = file;
+      conta('mandala-pdf-a4', 'Ha scaricato il PDF A4');
       apriFinestra();
       et.innerHTML = prima;
     } catch (e) {
@@ -1359,6 +1368,7 @@ a.tasto{text-decoration:none}
       }
       $('libInterno').textContent = `Scarica le pagine (${pagine.length})`;
       $('libPronto').hidden = false;
+      conta('mandala-libretto', 'Ha creato il libretto');
       et.textContent = 'Crea di nuovo';
     } catch (e) {
       et.textContent = 'Non riuscito: riprova';
