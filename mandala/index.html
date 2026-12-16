@@ -45,9 +45,9 @@ body.gomma #tavola{cursor:cell}
 
 /* pannello strumenti */
 .pannello{background:#fff;border-radius:22px;box-shadow:var(--ombra);padding:10px 12px;display:flex;flex-direction:column;gap:10px}
-.schede{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.scheda{font-family:var(--disp);font-weight:800;font-size:1.05rem;min-width:0;padding:0 4px;border:3px solid var(--nero);border-radius:16px;background:#fff;color:var(--nero);
-  min-height:52px;display:flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;touch-action:manipulation}
+.schede{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.scheda{font-family:var(--disp);font-weight:800;font-size:.95rem;min-width:0;padding:4px 2px;flex-direction:column;line-height:1;border:3px solid var(--nero);border-radius:16px;background:#fff;color:var(--nero);
+  min-height:58px;display:flex;align-items:center;justify-content:center;gap:3px;cursor:pointer;touch-action:manipulation}
 .scheda svg{width:22px;height:22px;flex:none}
 .scheda[aria-selected="true"]{background:var(--nero);color:#fff}
 .riga{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
@@ -83,6 +83,10 @@ body.gomma #tavola{cursor:cell}
 .forme{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px}
 .forme .tasto{padding:4px;min-height:54px}
 .forme .tasto svg{width:36px;height:36px}
+.campo{font-family:var(--disp);font-weight:800;font-size:1.45rem;color:var(--nero);width:100%;padding:8px 14px;border:3px solid var(--nero);border-radius:14px;
+  background:#fff;-webkit-user-select:text;user-select:text;outline:none}
+.campo:focus{box-shadow:0 0 0 4px rgb(30 91 255 / .3)}
+.campo::placeholder{color:#aaa}
 .cursori{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2px 10px;font-family:var(--disp);font-weight:800;font-size:.92rem}
 .cursori input:disabled{opacity:.35}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:40px;background:transparent;margin:0;touch-action:manipulation;cursor:pointer}
@@ -103,7 +107,12 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
   .tasto{min-width:44px;min-height:46px;padding:3px 7px}
   .etichetta{min-width:0;width:100%;margin-bottom:-4px;font-size:.8rem}
   .pannello{padding:8px;gap:8px}
-  .scheda{font-size:.98rem;gap:4px;min-height:48px} .scheda svg{width:21px;height:21px}
+  .scheda{font-size:.85rem;min-height:52px} .scheda svg{width:21px;height:21px}
+  #pNome{gap:6px!important;flex-direction:row!important;flex-wrap:wrap;justify-content:space-between}
+  #pNome .etichetta{display:none}
+  #pNome .campo,#pNome .cursori,#pNome .riga-intera{width:100%}
+  #pNome .campo{font-size:1.25rem;padding:6px 12px}
+  #nomeDove,#nomeStile{gap:5px}
   .forme{grid-template-columns:repeat(7,1fr);gap:4px}
   .forme .tasto{min-width:0;min-height:44px;padding:2px}
   .forme .tasto svg{width:28px;height:28px}
@@ -128,6 +137,10 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
         <svg id="tavola" viewBox="-500 -500 1000 1000" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Il tuo mandala">
           <defs>
             <clipPath id="taglio"><circle r="480"/></clipPath>
+            <!-- dove c'è il nastro del nome le linee del mandala non passano (i colori sì) -->
+            <mask id="mascheraNome" maskUnits="userSpaceOnUse" x="-500" y="-500" width="1000" height="1000">
+              <rect x="-500" y="-500" width="1000" height="1000" fill="#fff"/><path id="bucoNome" fill="#000" d=""/>
+            </mask>
             <!-- lo spicchio "modello": ogni linea sta qui e viene ripetuta con <use> -->
             <g id="modello" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round"></g>
             <!-- personaggi: solo ruotati, mai specchiati (la macchia di Oscar resta sull'occhio giusto) -->
@@ -141,8 +154,9 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
               <path d="M0 -268 v70 m-22 -24 l22 26 l22 -26" fill="none" stroke="#c99700" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
             </g>
           </g>
-          <g id="copie" clip-path="url(#taglio)"></g>
-          <g id="alCentro" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round"></g>
+          <g mask="url(#mascheraNome)"><g id="copie" clip-path="url(#taglio)"></g>
+          <g id="alCentro" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round"></g></g>
+          <g id="nomeLayer" stroke-linejoin="round" stroke-linecap="round"></g>
           <circle r="480" fill="none" stroke="#141414" stroke-width="6"/>
           <circle id="selezione" fill="none" stroke="#1E5BFF" stroke-width="5" stroke-dasharray="12 9" pointer-events="none" display="none"/>
           <path id="misura" d="M0 0" fill="none" stroke="none" opacity="0" pointer-events="none"/>
@@ -158,6 +172,8 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M13.5 6.5l4 4"/></svg>Disegna</button>
       <button class="scheda" role="tab" id="tabTimbri" aria-selected="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"><path d="M12 20.5c-1.3-1-8.5-5.6-8.5-10.6C3.5 7 5.6 5 8 5c1.7 0 3.2 1 4 2.4C12.8 6 14.3 5 16 5c2.4 0 4.5 2 4.5 4.9 0 5-7.2 9.6-8.5 10.6z"/></svg>Timbri</button>
+      <button class="scheda" role="tab" id="tabNome" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19 8 5l5 14M4.8 14h6.4"/><path d="M15 10.5a3.2 3.2 0 1 1 0 6.4 3.2 3.2 0 0 1 0-6.4zM18.2 10v9"/></svg>Nome</button>
       <button class="scheda" role="tab" id="tabColora" aria-selected="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M12 3c-5 0-9 3.6-9 8.3 0 3 2.3 4.7 4.6 4.7 1.4 0 2 .8 2 1.9 0 1.6 1 3.1 2.9 3.1 5 0 8.5-4 8.5-9.2C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg>Colora</button>
     </div>
@@ -189,6 +205,25 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
         <span>Distanza</span><input type="range" id="distanza" min="0" max="440" value="250" aria-label="Distanza dal centro">
       </div>
       <button class="tasto riga-intera" id="togli" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Togli questa forma</button>
+    </div>
+
+    <!-- strumenti NOME: lettere Fredoka trasformate in tracciati (assets/font/fredoka.json) -->
+    <div id="pNome" hidden style="display:flex;flex-direction:column;gap:10px">
+      <input class="campo" id="nomeTesto" type="text" maxlength="14" placeholder="Scrivi il nome" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Nome del bambino">
+      <div class="riga"><span class="etichetta">Dove</span><span class="riga" id="nomeDove">
+        <button class="tasto" data-dove="centro" aria-label="Al centro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M7 12h10" stroke-width="3" stroke-linecap="round"/></svg><small>Centro</small></button>
+        <button class="tasto" data-dove="cima" aria-label="In alto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M6 7.5a8 8 0 0 1 12 0" stroke-width="3" stroke-linecap="round"/></svg><small>In alto</small></button>
+        <button class="tasto" data-dove="giro" aria-label="Tutto intorno"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6.5" stroke-width="3" stroke-dasharray="5 2.5"/></svg><small>Intorno</small></button>
+      </span></div>
+      <div class="riga"><span class="etichetta">Lettere</span><span class="riga" id="nomeStile">
+        <button class="tasto" data-stile="contorno" aria-label="Lettere da colorare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 20 9.5 4h5L21 20h-4.6l-1.2-3.4H8.8L7.6 20zM10 13h4l-2-5.6z"/></svg><small>Da colorare</small></button>
+        <button class="tasto" data-stile="pieno" aria-label="Lettere piene"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M3 20 9.5 4h5L21 20h-4.6l-1.2-3.4H8.8L7.6 20zM10 13h4l-2-5.6z"/></svg><small>Piene</small></button>
+      </span></div>
+      <div class="cursori">
+        <span>Grandezza</span><input type="range" id="nomeGrandezza" min="40" max="220" value="90" aria-label="Grandezza del nome">
+        <span>Distanza</span><input type="range" id="nomeDistanza" min="120" max="440" value="400" aria-label="Distanza del nome dal centro">
+      </div>
+      <button class="tasto riga-intera" id="togliNome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Togli il nome</button>
     </div>
 
     <!-- strumenti COLORA -->
@@ -223,12 +258,12 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 
   // ---------- stato ----------
   // tratti: linee nello spicchio "modello"  ·  colori: tocchi del pastello, rifatti ogni volta che cambiano le linee
-  let S = { n: 8, specchio: true, tratti: [], colori: [] };
+  let S = { n: 8, specchio: true, tratti: [], colori: [], nome: null };
   let spessore = 11, modo = 'disegna', gommaAttiva = false, pastello = PASTELLI[0], tuttiUguali = true;
   const indietro = [], avanti = [];
   const f1 = v => Math.round(v * 10) / 10;
 
-  const copia = () => ({ n: S.n, specchio: S.specchio, tratti: S.tratti.slice(), colori: S.colori.slice() });
+  const copia = () => ({ n: S.n, specchio: S.specchio, tratti: S.tratti.slice(), colori: S.colori.slice(), nome: S.nome });
   function salvaStoria() { indietro.push(copia()); if (indietro.length > 150) indietro.shift(); avanti.length = 0; }
 
   // tutte le trasformazioni della simmetria: rotazioni (+ specchio)
@@ -387,6 +422,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
     modello.replaceChildren(); modelloR.replaceChildren();
     elementi = S.tratti.map(nuovoPath);
     aggiornaCentro();
+    if (typeof disegnaNome === 'function') disegnaNome();
     creaCopie();
     rasterizza();
     aggiorna();
@@ -394,7 +430,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 
   function aggiorna() {
     $('suggerimento').style.display = S.tratti.length ? 'none' : '';
-    $('aiuti').style.display = modo === 'colora' ? 'none' : '';
+    $('aiuti').style.display = (modo === 'colora' || modo === 'nome') ? 'none' : '';
     $('testoSuggerimento').textContent = modo === 'timbri' ? 'Tocca qui!' : 'Disegna qui!';
     $('aiuti').style.opacity = S.tratti.length ? '.35' : '1';   // con il disegno già fatto, lo spicchio guida resta appena accennato
     $('annulla').disabled = !indietro.length;
@@ -530,7 +566,8 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
     }
     return `<svg xmlns="${NS}" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-500 -500 1000 1000" width="${N}" height="${N}">` +
       `<defs><clipPath id="c"><circle r="480"/></clipPath><g id="m" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">${modello.innerHTML}</g><g id="mr" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">${modelloR.innerHTML}</g></defs>` +
-      `<g clip-path="url(#c)">${uses}</g><g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">${$('alCentro').innerHTML}</g><circle r="480" fill="none" stroke="#000" stroke-width="6"/></svg>`;
+      `<mask id="mn" maskUnits="userSpaceOnUse" x="-500" y="-500" width="1000" height="1000"><rect x="-500" y="-500" width="1000" height="1000" fill="#fff"/><path fill="#000" d="${$('bucoNome').getAttribute('d')}"/></mask>` +
+      `<g mask="url(#mn)"><g clip-path="url(#c)">${uses}</g><g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">${$('alCentro').innerHTML}</g></g>${$('nomeLayer').outerHTML}<circle r="480" fill="none" stroke="#000" stroke-width="6"/></svg>`;
   }
 
   function rasterizza() { clearTimeout(timer); timer = setTimeout(rasterizzaOra, 60); }
@@ -649,6 +686,9 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
     $('pDisegna').hidden = m !== 'disegna';
     $('pColora').hidden = m !== 'colora';
     $('pTimbri').hidden = m !== 'timbri';
+    $('pNome').hidden = m !== 'nome';
+    $('tabNome').setAttribute('aria-selected', String(m === 'nome'));
+    if (m === 'nome') mostraNome();
     $('tabTimbri').setAttribute('aria-selected', String(m === 'timbri'));
     mostraSelezione();
     aggiorna();
@@ -656,6 +696,109 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
   $('tabDisegna').addEventListener('click', () => cambiaModo('disegna'));
   $('tabColora').addEventListener('click', () => cambiaModo('colora'));
   $('tabTimbri').addEventListener('click', () => cambiaModo('timbri'));
+  $('tabNome').addEventListener('click', () => cambiaModo('nome'));
+
+  // ---------- nome del bambino ----------
+  // S.nome = { t: testo, dove: 'centro' | 'cima' | 'giro', stile: 'contorno' | 'pieno', g: grandezza, r: raggio della riga di base }
+  let FONT = null, inModificaNome = false;
+  const NOME_BASE = { t: '', dove: 'giro', stile: 'contorno', g: 90, r: 400 };
+  fetch('../assets/font/fredoka.json').then(r => r.json()).then(j => { FONT = j; disegnaNome(); rasterizza(); }).catch(() => {});
+
+  function glifiDi(testo) {
+    const out = []; let x = 0;
+    for (const c of testo) { const g = FONT.glifi[c] || FONT.glifi[c.toUpperCase()] || (c === ' ' ? null : null); if (!g) { if (c === ' ') x += 280; continue; } out.push({ x, w: g[0], d: g[1] }); x += g[0]; }
+    return { glifi: out, w: x };
+  }
+  function stella(cx, cy, raggio, rot) {
+    let d = '';
+    for (let k = 0; k < 10; k++) { const r = k % 2 ? raggio * .45 : raggio, a = rot + k * Math.PI / 5; d += (k ? 'L' : 'M') + f1(cx + r * Math.sin(a)) + ' ' + f1(cy - r * Math.cos(a)); }
+    return d + 'Z';
+  }
+  function disegnaNome() {
+    const L = $('nomeLayer'); L.replaceChildren(); $('bucoNome').setAttribute('d', '');
+    const N = S.nome;
+    if (!FONT || !N || !N.t.trim()) return;
+    const k = N.g / 1000, cap = FONT.cap * k;
+    const { glifi, w } = glifiDi(N.t.trim());
+    if (!glifi.length) return;
+    const W = w * k;
+    const pieno = N.stile === 'pieno';
+    L.setAttribute('fill', pieno ? '#141414' : 'none');
+    L.setAttribute('stroke', '#141414');
+    const sw = pieno ? 0 : Math.max(3, N.g * .055);                 // spessore del contorno, in unità del foglio
+    let html = '';
+    const lettera = (gl, tr) => html += `<path transform="${tr} scale(${k.toFixed(4)})" stroke-width="${f1(sw / k)}" d="${gl.d}"/>`;
+    const pad = cap * .42, bordo = Math.max(4, sw * .8);
+    let nastro = '';                                                  // contorno del nastro (disegnato) = buco nelle linee del mandala
+    const P = (r, a) => f1(r * Math.cos(a)) + ' ' + f1(r * Math.sin(a));
+    if (N.dove === 'centro') {
+      for (const gl of glifi) lettera(gl, `translate(${f1(-W / 2 + gl.x * k)} ${f1(cap / 2)})`);
+      const hh = cap / 2 + pad, ww = W / 2 + pad * .9;                // targhetta arrotondata
+      nastro = `M${f1(-ww)} ${f1(-hh)}H${f1(ww)}A${f1(hh)} ${f1(hh)} 0 0 1 ${f1(ww)} ${f1(hh)}H${f1(-ww)}A${f1(hh)} ${f1(hh)} 0 0 1 ${f1(-ww)} ${f1(-hh)}Z`;
+    } else {
+      const r = Math.max(60, Math.min(N.r, 478 - cap - pad));         // le lettere non escono dal cerchio
+      const ri = r - pad, re = Math.min(480, r + cap + pad);
+      const sep = cap * .9;                                           // spazio per la stellina tra un nome e l'altro
+      const copie = N.dove === 'giro' ? Math.max(1, Math.floor(2 * Math.PI * r / (W + sep * 1.6))) : 1;
+      for (let j = 0; j < copie; j++) {
+        const centro = -Math.PI / 2 + j * 2 * Math.PI / copie;
+        for (const gl of glifi) {
+          const th = centro + ((gl.x + gl.w / 2) * k - W / 2) / r;
+          html += `<g transform="rotate(${f1(th * 180 / Math.PI + 90)})">`;
+          lettera(gl, `translate(${f1(-gl.w * k / 2)} ${f1(-r)})`);
+          html += '</g>';
+        }
+        if (copie > 1) {
+          const a = centro + Math.PI / copie, rs = r + cap / 2;
+          html += `<path stroke-width="${f1(Math.max(3, sw))}" d="${stella(rs * Math.cos(a), rs * Math.sin(a), cap * .32, a + Math.PI / 2)}"/>`;
+        }
+      }
+      if (copie > 1) {                                                // anello intero
+        nastro = `M${f1(re)} 0A${f1(re)} ${f1(re)} 0 1 1 ${f1(-re)} 0A${f1(re)} ${f1(re)} 0 1 1 ${f1(re)} 0ZM${f1(ri)} 0A${f1(ri)} ${f1(ri)} 0 1 0 ${f1(-ri)} 0A${f1(ri)} ${f1(ri)} 0 1 0 ${f1(ri)} 0Z`;
+      } else {                                                        // arco in alto con le punte tonde
+        const mezzo = (W / 2 + pad * .9) / r, a1 = -Math.PI / 2 - mezzo, a2 = -Math.PI / 2 + mezzo, rc = (re - ri) / 2, big = 2 * mezzo > Math.PI ? 1 : 0;
+        nastro = `M${P(ri, a1)}A${f1(ri)} ${f1(ri)} 0 ${big} 1 ${P(ri, a2)}A${f1(rc)} ${f1(rc)} 0 0 0 ${P(re, a2)}A${f1(re)} ${f1(re)} 0 ${big} 0 ${P(re, a1)}A${f1(rc)} ${f1(rc)} 0 0 0 ${P(ri, a1)}Z`;
+      }
+    }
+    $('bucoNome').setAttribute('d', nastro);
+    html = `<path fill="none" stroke-width="${f1(bordo)}" fill-rule="evenodd" d="${nastro}"/>` + html;
+    L.innerHTML = html;
+  }
+  function mostraNome() {
+    const N = S.nome || NOME_BASE;
+    if (document.activeElement !== $('nomeTesto')) $('nomeTesto').value = N.t;
+    document.querySelectorAll('#nomeDove button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.dove === N.dove)));
+    document.querySelectorAll('#nomeStile button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.stile === N.stile)));
+    $('nomeGrandezza').value = N.g; $('nomeDistanza').value = N.r;
+    $('nomeDistanza').disabled = N.dove === 'centro';
+    $('togliNome').disabled = !S.nome;
+  }
+  // un solo passo di Annulla per ogni modifica continua (scrittura, cursore)
+  function cambiaNome(nuovo, continua) {
+    if (!continua || !inModificaNome) salvaStoria();
+    inModificaNome = !!continua;
+    S.nome = { ...(S.nome || NOME_BASE), ...nuovo };
+    if (!S.nome.t.trim() && !continua) S.nome = null;
+    disegnaNome(); mostraNome();
+    if (!continua) { rasterizza(); aggiorna(); }
+  }
+  function fineModificaNome() {
+    if (!inModificaNome) return;
+    inModificaNome = false;
+    if (S.nome && !S.nome.t.trim()) { S.nome = null; disegnaNome(); }
+    mostraNome(); rasterizza(); aggiorna();
+  }
+  $('nomeTesto').addEventListener('input', e => cambiaNome({ t: e.target.value }, true));
+  $('nomeTesto').addEventListener('change', fineModificaNome);
+  $('nomeTesto').addEventListener('blur', fineModificaNome);
+  $('nomeTesto').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
+  document.querySelectorAll('#nomeDove button').forEach(b => b.addEventListener('click', () => cambiaNome({ dove: b.dataset.dove })));
+  document.querySelectorAll('#nomeStile button').forEach(b => b.addEventListener('click', () => cambiaNome({ stile: b.dataset.stile })));
+  $('nomeGrandezza').addEventListener('input', e => cambiaNome({ g: +e.target.value }, true));
+  $('nomeDistanza').addEventListener('input', e => cambiaNome({ r: +e.target.value }, true));
+  $('nomeGrandezza').addEventListener('change', fineModificaNome);
+  $('nomeDistanza').addEventListener('change', fineModificaNome);
+  $('togliNome').addEventListener('click', () => { if (!S.nome) return; salvaStoria(); S.nome = null; disegnaNome(); mostraNome(); rasterizza(); aggiorna(); });
   // i cursori cambiano la forma scelta; un solo passo di Annulla per ogni spostamento del cursore
   for (const [id, campo] of [['grandezza', 's'], ['distanza', 'r']]) {
     $(id).addEventListener('input', e => {
@@ -673,7 +816,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
     salvaStoria(); S.tratti = S.tratti.filter((_, k) => k !== selezionato); selezionato = -1; ridisegna(); mostraSelezione();
   });
 
-  function ripristina(stato) { S = stato; selezionato = -1; ridisegna(); mostraSelezione(); }
+  function ripristina(stato) { S = stato; selezionato = -1; ridisegna(); mostraSelezione(); if (modo === 'nome') mostraNome(); }
   function annulla() { const s = indietro.pop(); if (!s) return; avanti.push(copia()); ripristina(s); }
   function rifai() { const s = avanti.pop(); if (!s) return; indietro.push(copia()); ripristina(s); }
   $('annulla').addEventListener('click', annulla);
@@ -687,7 +830,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
   // Da capo senza finestre di conferma: si torna indietro con Annulla
   $('cancella').addEventListener('click', () => {
     if (!S.tratti.length && !S.colori.length) return;
-    salvaStoria(); S = { n: S.n, specchio: S.specchio, tratti: [], colori: [] }; ridisegna();
+    salvaStoria(); S = { n: S.n, specchio: S.specchio, tratti: [], colori: [], nome: S.nome }; ridisegna();
   });
 
   // ---------- Sorpresa: mandala casuale, con zone grandi da colorare ----------
@@ -820,7 +963,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
     // bordo: petali o archi fino al cerchio
     fascia(scegli(['bordoPetali', 'bordoArchi']), r, 474, quanti(r, 474));
 
-    S = { n, specchio: true, tratti: T, colori: [] }; selezionato = -1; mostraSelezione();
+    S = { n, specchio: true, tratti: T, colori: [], nome: S.nome }; selezionato = -1; mostraSelezione();
     ridisegna();
   }
   $('sorpresa').addEventListener('click', sorpresa);
@@ -831,7 +974,8 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
     if (s && SPICCHI.includes(s.n) && Array.isArray(s.tratti)) {
       S = { n: s.n, specchio: s.specchio !== false,
             tratti: s.tratti.filter(t => t && (typeof t.d === 'string' || (typeof t.timbro === 'string' && isFinite(t.r) && isFinite(t.a) && +t.s > 0)) && +t.w > 0),
-            colori: Array.isArray(s.colori) ? s.colori.filter(c => c && isFinite(c.x) && isFinite(c.y)) : [] };
+            colori: Array.isArray(s.colori) ? s.colori.filter(c => c && isFinite(c.x) && isFinite(c.y)) : [],
+            nome: (s.nome && typeof s.nome.t === 'string' && ['centro', 'cima', 'giro'].includes(s.nome.dove) && +s.nome.g > 0 && +s.nome.r > 0) ? s.nome : null };
       if ([4, 7, 11].includes(s.spessore)) spessore = s.spessore;
     }
   } catch (e) {}
