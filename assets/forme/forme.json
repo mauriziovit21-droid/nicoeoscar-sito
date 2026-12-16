@@ -1,0 +1,33 @@
+{
+ "_nota": "Elenco dei timbri del mandala: per aggiungerne uno basta mettere il file .svg in questa cartella e aggiungere una riga qui.",
+ "forme": [
+  {
+   "file": "cuore.svg",
+   "nome": "Cuore"
+  },
+  {
+   "file": "stella.svg",
+   "nome": "Stella"
+  },
+  {
+   "file": "fiore.svg",
+   "nome": "Fiore"
+  },
+  {
+   "file": "foglia.svg",
+   "nome": "Foglia"
+  },
+  {
+   "file": "goccia.svg",
+   "nome": "Goccia"
+  },
+  {
+   "file": "cerchio.svg",
+   "nome": "Cerchio"
+  },
+  {
+   "file": "rombo.svg",
+   "nome": "Rombo"
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100" fill="none" stroke="#141414" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- forma per i timbri del mandala: centrata in 0,0, la punta verso l'alto va verso il bordo -->
+  <path d="M0-46C24-25 24 20 0 46C-24 20-24-25 0-46Z"/>
+  <path d="M0-32V38"/>
+</svg>
