@@ -45,8 +45,8 @@ body.gomma #tavola{cursor:cell}
 
 /* pannello strumenti */
 .pannello{background:#fff;border-radius:22px;box-shadow:var(--ombra);padding:10px 12px;display:flex;flex-direction:column;gap:10px}
-.schede{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
-.scheda{font-family:var(--disp);font-weight:800;font-size:.95rem;min-width:0;padding:4px 2px;flex-direction:column;line-height:1;border:3px solid var(--nero);border-radius:16px;background:#fff;color:var(--nero);
+.schede{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.scheda{font-family:var(--disp);font-weight:800;font-size:.82rem;min-width:0;padding:4px 2px;flex-direction:column;line-height:1;border:3px solid var(--nero);border-radius:16px;background:#fff;color:var(--nero);
   min-height:58px;display:flex;align-items:center;justify-content:center;gap:3px;cursor:pointer;touch-action:manipulation}
 .scheda svg{width:22px;height:22px;flex:none}
 .scheda[aria-selected="true"]{background:var(--nero);color:#fff}
@@ -95,6 +95,17 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;heigh
 input[type=range]::-moz-range-track{height:8px;border-radius:10px;background:#ececec;border:2px solid var(--nero)}
 input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--giallo);border:3px solid var(--nero)}
 .tasto.riga-intera{flex-direction:row;gap:8px;width:100%}
+
+/* libretto */
+.miniature{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.miniature:empty{display:none}
+.mini{position:relative;aspect-ratio:1;border:2.5px solid var(--nero);border-radius:12px;background:#fff;padding:0;cursor:pointer;overflow:visible}
+.mini img{width:100%;height:100%;display:block;border-radius:9px}
+.mini .via{position:absolute;top:-8px;right:-8px;width:26px;height:26px;border-radius:50%;background:var(--rosso);color:#fff;border:2px solid #fff;display:grid;place-items:center;font-weight:900;font-size:15px;line-height:1}
+.mini .num{position:absolute;bottom:2px;left:5px;font-family:var(--disp);font-weight:800;font-size:.8rem}
+.piccolo-campo{font-size:1.05rem;padding:8px 12px;font-family:var(--body);font-weight:700;resize:none}
+a.tasto{text-decoration:none}
+#libPronto a.tasto{background:var(--verde);color:#fff;border-color:var(--verde)}
 
 /* scarica PDF (in testata) */
 .scarica{flex:none;display:inline-flex;align-items:center;gap:7px;font-family:var(--disp);font-weight:800;font-size:1.05rem;color:#fff;background:var(--nero);border:0;border-radius:999px;
@@ -146,7 +157,8 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
   .tasto{min-width:44px;min-height:46px;padding:3px 7px}
   .etichetta{min-width:0;width:100%;margin-bottom:-4px;font-size:.8rem}
   .pannello{padding:8px;gap:8px}
-  .scheda{font-size:.85rem;min-height:52px} .scheda svg{width:21px;height:21px}
+  .scheda{font-size:.74rem;min-height:52px;border-width:2.5px;border-radius:13px} .scheda svg{width:21px;height:21px}
+  .pannello{max-height:58dvh;overflow-y:auto}
   #pNome{gap:6px!important;flex-direction:row!important;flex-wrap:wrap;justify-content:space-between}
   #pNome .etichetta{display:none}
   #pNome .campo,#pNome .cursori,#pNome .riga-intera{width:100%}
@@ -216,6 +228,8 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19 8 5l5 14M4.8 14h6.4"/><path d="M15 10.5a3.2 3.2 0 1 1 0 6.4 3.2 3.2 0 0 1 0-6.4zM18.2 10v9"/></svg>Nome</button>
       <button class="scheda" role="tab" id="tabColora" aria-selected="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M12 3c-5 0-9 3.6-9 8.3 0 3 2.3 4.7 4.6 4.7 1.4 0 2 .8 2 1.9 0 1.6 1 3.1 2.9 3.1 5 0 8.5-4 8.5-9.2C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg>Colora</button>
+      <button class="scheda" role="tab" id="tabLibretto" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/></svg>Libretto</button>
     </div>
 
     <!-- strumenti DISEGNA -->
@@ -271,6 +285,26 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
       <p class="consiglio">Scegli un pastello e tocca una zona del mandala.</p>
       <div class="pastelli" id="pastelli"></div>
       <label class="interruttore" style="margin-top:12px"><input type="checkbox" id="tuttiUguali" checked> Uguale in tutti gli spicchi</label>
+    </div>
+
+    <!-- strumenti LIBRETTO: 16 o 20 pagine 8,5×8,5" per la stampa (specifiche Lulu) -->
+    <div id="pLibretto" hidden style="display:flex;flex-direction:column;gap:10px">
+      <p class="consiglio">Metti i tuoi mandala nel libretto: quelli che mancano li disegno io a sorpresa.</p>
+      <button class="tasto riga-intera" id="libAggiungi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Metti questo mandala nel libretto</button>
+      <div class="miniature" id="libMini"></div>
+      <div class="riga"><span class="etichetta">Pagine</span><span class="riga" id="libPagine">
+        <button class="tasto" data-p="16">16</button><button class="tasto" data-p="20">20</button>
+      </span></div>
+      <label class="interruttore"><input type="checkbox" id="libDestra" checked> Dietro ai disegni pagina bianca</label>
+      <input class="campo piccolo-campo" id="libTitolo" type="text" maxlength="14" placeholder="Nome in copertina" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Nome in copertina">
+      <textarea class="campo piccolo-campo" id="libDedica" maxlength="110" rows="2" placeholder="Dedica (se resta vuota: righe da scrivere a mano)" aria-label="Dedica"></textarea>
+      <p class="consiglio" id="libConto"></p>
+      <button class="tasto grande riga-intera" id="libCrea"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/></svg><span id="libCreaTesto">Crea il libretto</span></button>
+      <div id="libPronto" hidden style="display:flex;flex-direction:column;gap:8px">
+        <a class="tasto riga-intera" id="libInterno" href="#" target="_blank" rel="noopener">Scarica le pagine</a>
+        <a class="tasto riga-intera" id="libCopertina" href="#" target="_blank" rel="noopener">Scarica la copertina</a>
+        <p class="consiglio" style="font-size:.8rem">File pronti per la stampa: quadrato 21,6 × 21,6 cm, punto metallico, abbondanza 3 mm.</p>
+      </div>
     </div>
 
     <div class="riga">
@@ -493,7 +527,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 
   function aggiorna() {
     $('suggerimento').style.display = S.tratti.length ? 'none' : '';
-    $('aiuti').style.display = (modo === 'colora' || modo === 'nome') ? 'none' : '';
+    $('aiuti').style.display = (modo === 'colora' || modo === 'nome' || modo === 'libretto') ? 'none' : '';
     $('testoSuggerimento').textContent = modo === 'timbri' ? 'Tocca qui!' : 'Disegna qui!';
     $('aiuti').style.opacity = S.tratti.length ? '.35' : '1';   // con il disegno già fatto, lo spicchio guida resta appena accennato
     $('annulla').disabled = !indietro.length;
@@ -542,6 +576,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     e.preventDefault();
     const q = puntoSvg(e);
+    if (modo === 'libretto') return;                   // nel libretto il foglio si guarda soltanto
     if (modo === 'colora') { colora(q); return; }
     if (modo === 'timbri') {
       const preso = timbroSotto(q);
@@ -753,6 +788,9 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
     $('tabNome').setAttribute('aria-selected', String(m === 'nome'));
     if (m === 'nome') mostraNome();
     $('tabTimbri').setAttribute('aria-selected', String(m === 'timbri'));
+    $('tabLibretto').setAttribute('aria-selected', String(m === 'libretto'));
+    $('pLibretto').hidden = m !== 'libretto';
+    if (m === 'libretto') mostraLibretto();
     mostraSelezione();
     aggiorna();
   }
@@ -760,6 +798,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
   $('tabColora').addEventListener('click', () => cambiaModo('colora'));
   $('tabTimbri').addEventListener('click', () => cambiaModo('timbri'));
   $('tabNome').addEventListener('click', () => cambiaModo('nome'));
+  $('tabLibretto').addEventListener('click', () => cambiaModo('libretto'));
 
   // ---------- nome del bambino ----------
   // S.nome = { t: testo, dove: 'centro' | 'cima' | 'giro', stile: 'contorno' | 'pieno', g: grandezza, r: raggio della riga di base }
@@ -900,8 +939,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
   const rnd = (a, b) => a + Math.random() * (b - a);
   const scegli = arr => arr[Math.floor(Math.random() * arr.length)];
 
-  function sorpresa() {
-    salvaStoria();
+  function creaSorpresa() {
     const n = scegli([6, 8, 8, 12, 12]);
     const H = Math.PI / n;                    // mezzo spicchio vero: il resto lo fa la simmetria
     const W = 7, w = 5;                       // anelli e contorni / dettagli
@@ -1026,7 +1064,12 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
     // bordo: petali o archi fino al cerchio
     fascia(scegli(['bordoPetali', 'bordoArchi']), r, 474, quanti(r, 474));
 
-    S = { n, specchio: true, tratti: T, colori: [], nome: S.nome }; selezionato = -1; mostraSelezione();
+    return { n, tratti: T };
+  }
+  function sorpresa() {
+    salvaStoria();
+    const { n, tratti } = creaSorpresa();
+    S = { n, specchio: true, tratti, colori: [], nome: S.nome }; selezionato = -1; mostraSelezione();
     ridisegna();
   }
   $('sorpresa').addEventListener('click', sorpresa);
@@ -1037,12 +1080,13 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
   let librerie = null, logoDati = null, ultimoPdf = '';
   const ISCRITTO = 'nicoeoscar-iscritto';
 
-  // la pagina intera in millimetri: mandala largo 186 mm, in fondo logo + "Nico e Oscar • nicoeoscar.it"
-  function svgStampa() {
-    const D = 186, cx = 105, cy = 138, k = D / 966;                 // 966 = cerchio r 480 + bordo
+  // il mandala sul foglio come vettori veri (niente <use>, niente maschere), centrato in (cx, cy), largo D mm
+  let nClip = 0;
+  function mandalaSvg(cx, cy, D) {
+    const k = D / 966, id = 'stTaglio' + (++nClip);                // 966 = cerchio r 480 + bordo
     const nero = 'fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round"';
     let copieS = '';
-    for (const t of trasformazioni()) {                             // le copie diventano gruppi veri (niente <use>)
+    for (const t of trasformazioni()) {
       const r = `rotate(${f1(t.a * 180 / Math.PI)})`;
       if (modello.childElementCount) copieS += `<g transform="${r}${t.m ? ' scale(1,-1)' : ''}">${modello.innerHTML}</g>`;
       if (!t.m && modelloR.childElementCount) copieS += `<g transform="${r}">${modelloR.innerHTML}</g>`;
@@ -1051,52 +1095,76 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
     // al posto della maschera: il nastro del nome è bianco e copre le linee
     const nome = L.childElementCount ? (buco ? `<path fill="#fff" stroke="none" fill-rule="evenodd" d="${buco}"/>` : '') +
       `<g fill="${L.getAttribute('fill') || 'none'}" stroke="#000" stroke-linejoin="round" stroke-linecap="round">${L.innerHTML}</g>` : '';
-    let piede = '';
-    const yb = 284, lato = 13;
-    if (FONT) {
-      const { glifi, w } = glifiDi('Nico e Oscar • nicoeoscar.it'), h = 3.6 / FONT.cap, tw = w * h;
-      const x0 = cx - (lato + 3 + tw) / 2;
-      if (logoDati) piede += `<image href="${logoDati}" xlink:href="${logoDati}" x="${f1(x0)}" y="${yb - lato + 1.5}" width="${lato}" height="${lato}"/>`;
-      piede += `<g fill="#000" transform="translate(${(x0 + lato + 3).toFixed(2)} ${yb - 3.3}) scale(${h.toFixed(5)})">` + glifi.map(g => `<path transform="translate(${g.x} 0)" d="${g.d}"/>`).join('') + '</g>';
-    }
-    return (`<svg xmlns="${NS}" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 210 297" width="210" height="297">` +
-      `<defs><clipPath id="stTaglio"><circle r="480"/></clipPath></defs>` +
-      `<g transform="translate(${cx} ${cy}) scale(${k.toFixed(5)})">` +
-      `<g clip-path="url(#stTaglio)"><g ${nero}>${copieS}</g></g><g ${nero}>${$('alCentro').innerHTML}</g>${nome}` +
-      `<circle r="480" fill="none" stroke="#000" stroke-width="6"/></g>${piede}</svg>`).replace(/#141414/g, '#000');
+    return `<defs><clipPath id="${id}"><circle r="480"/></clipPath></defs>` +
+      `<g transform="translate(${f1(cx)} ${f1(cy)}) scale(${k.toFixed(5)})">` +
+      `<g clip-path="url(#${id})"><g ${nero}>${copieS}</g></g><g ${nero}>${$('alCentro').innerHTML}</g>${nome}` +
+      `<circle r="480" fill="none" stroke="#000" stroke-width="6"/></g>`;
   }
+  // scritte in lettere Fredoka (tracciati, nessun font da incorporare): y = linea di base, alt = altezza maiuscole in mm
+  const largoTesto = (txt, alt) => FONT ? glifiDi(txt).w * alt / FONT.cap : 0;
+  function testoSvg(txt, x, y, alt, colore = '#000', ancora = 'centro') {
+    if (!FONT) return '';
+    const { glifi, w } = glifiDi(txt), h = alt / FONT.cap, x0 = ancora === 'centro' ? x - w * h / 2 : x;
+    return `<g fill="${colore}" transform="translate(${x0.toFixed(2)} ${y.toFixed(2)}) scale(${h.toFixed(5)})">` + glifi.map(g => `<path transform="translate(${g.x} 0)" d="${g.d}"/>`).join('') + '</g>';
+  }
+  function aCapo(txt, alt, max) {                                  // divide la dedica in righe larghe al massimo max mm
+    const righe = []; let r = '';
+    for (const p of txt.split(/\s+/).filter(Boolean)) {
+      const prova = r ? r + ' ' + p : p;
+      if (r && largoTesto(prova, alt) > max) { righe.push(r); r = p; } else r = prova;
+    }
+    if (r) righe.push(r);
+    return righe;
+  }
+  const immagine = (dati, x, y, lato) => dati ? `<image href="${dati}" xlink:href="${dati}" x="${f1(x)}" y="${f1(y)}" width="${lato}" height="${lato}"/>` : '';
+  function piedeSvg(cx, yb, alt, lato) {                           // logo + "Nico e Oscar • nicoeoscar.it"
+    const txt = 'Nico e Oscar • nicoeoscar.it', x0 = cx - (lato + 3 + largoTesto(txt, alt)) / 2;
+    return immagine(logoDati, x0, yb - alt / 2 - lato / 2, lato) + testoSvg(txt, x0 + lato + 3, yb, alt, '#000', 'sinistra');
+  }
+  const paginaSvg = (W, H, dentro) => `<svg xmlns="${NS}" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${dentro}</svg>`.replace(/#141414/g, '#000');
+  // la pagina A4: mandala largo 186 mm, in fondo il piede
+  const svgStampa = () => paginaSvg(210, 297, mandalaSvg(105, 138, 186) + piedeSvg(105, 280.7, 3.6, 13));
+
+  async function preparaLibrerie() {
+    librerie = librerie || caricaJs('../assets/js/jspdf.umd.min.js').then(() => caricaJs('../assets/js/svg2pdf.umd.min.js'));
+    try { await librerie; } catch (e) { librerie = null; throw e; }
+    if (!logoDati) logoDati = await fetch('logo_pdf.jpg').then(r => r.blob()).then(leggiDati).catch(() => null);
+  }
+  const leggiDati = bl => new Promise(ok => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.onerror = () => ok(null); fr.readAsDataURL(bl); });
+  // disegna una pagina SVG (stringa) sulla pagina corrente del PDF
+  async function svgSuPdf(doc, s, W, H) {
+    const box = document.createElement('div');
+    box.style.cssText = `position:fixed;left:-4000px;top:0;width:${W}px;height:${H}px;overflow:hidden;pointer-events:none`;
+    box.innerHTML = s; document.body.appendChild(box);
+    try {
+      const el = box.firstElementChild;
+      el.querySelectorAll('[display="none"]').forEach(n => n.remove());   // timbri al centro: già in #alCentro
+      await doc.svg(el, { x: 0, y: 0, width: W, height: H });
+    } finally { box.remove(); }
+  }
+  const nomeFile = t => (t || '').trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
   async function scaricaPdf() {
     const b = $('scarica'), et = b.querySelector('.etic'), prima = et.innerHTML;
     if (b.disabled) return;
     b.disabled = true; et.textContent = 'Preparo…';
-    let box = null;
     try {
-      librerie = librerie || caricaJs('../assets/js/jspdf.umd.min.js').then(() => caricaJs('../assets/js/svg2pdf.umd.min.js'));
-      await librerie;
-      if (!logoDati) logoDati = await fetch('logo_pdf.jpg').then(r => r.blob()).then(bl => new Promise(ok => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.onerror = () => ok(null); fr.readAsDataURL(bl); })).catch(() => null);
-      box = document.createElement('div');
-      box.style.cssText = 'position:fixed;left:-3000px;top:0;width:210px;height:297px;overflow:hidden;pointer-events:none';
-      box.innerHTML = svgStampa();
-      document.body.appendChild(box);
-      const el = box.firstElementChild;
-      el.querySelectorAll('[display="none"]').forEach(n => n.remove());   // timbri al centro: già in #alCentro
+      await preparaLibrerie();
       const doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait', compress: true });
       doc.setProperties({ title: 'Il mio mandala da colorare', author: 'Nico e Oscar · nicoeoscar.it', creator: 'nicoeoscar.it/mandala' });
-      await doc.svg(el, { x: 0, y: 0, width: 210, height: 297 });
+      await svgSuPdf(doc, svgStampa(), 210, 297);
       if (ultimoPdf) URL.revokeObjectURL(ultimoPdf);
       ultimoPdf = URL.createObjectURL(doc.output('blob'));
-      const chi = S.nome && S.nome.t.trim() ? S.nome.t.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') : '';
+      const chi = nomeFile(S.nome && S.nome.t);
       const file = `mandala${chi ? '-' + chi : ''}-nico-e-oscar.pdf`;
       const a = document.createElement('a'); a.href = ultimoPdf; a.download = file; document.body.appendChild(a); a.click(); a.remove();
       $('riscarica').href = ultimoPdf; $('riscarica').download = file;
       apriFinestra();
       et.innerHTML = prima;
     } catch (e) {
-      librerie = null; et.textContent = 'Riprova';
+      et.textContent = 'Riprova';
       setTimeout(() => { et.innerHTML = prima; }, 2500);
     } finally {
-      if (box) box.remove();
       b.disabled = false;
     }
   }
@@ -1127,6 +1195,175 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
     try { localStorage.setItem(ISCRITTO, '1'); } catch (e) {}
     $('formEmail').hidden = true; $('grazie').hidden = false;
   });
+
+  // ---------- passo 6: libretto quadrato a punto metallico, per la stampa Lulu ----------
+  // Misure dalla Lulu File Setup Guide (assets.lulu.com/media/guides/en/lulu-file-setup-guide.pdf):
+  //   Square 8,5 × 8,5 in, file con abbondanza 8,75 × 8,75 in; abbondanza 0,125 in / 3,175 mm su ogni lato;
+  //   margine di sicurezza 0,5 in / 12,7 mm; punto metallico: niente dorso e niente gutter.
+  //   Copertina = un solo foglio retro + fronte (senza dorso) con la stessa abbondanza.
+  const POLLICE = 25.4, ABB = 3.175, SICURO = 12.7, RIFILO = 8.5 * POLLICE;
+  const LATO = RIFILO + 2 * ABB;                                    // 222,25 mm
+  const COP_W = 2 * RIFILO + 2 * ABB, COP_H = LATO;                 // 438,15 × 222,25 mm
+  const C = LATO / 2, IN = ABB + SICURO;                            // centro pagina, inizio zona sicura
+  const CHIAVE_LIB = 'nicoeoscar-mandala-libretto';
+  let LIB = { pagine: 16, destra: true, titolo: '', dedica: '', mandala: [] };
+  try {
+    const l = JSON.parse(localStorage.getItem(CHIAVE_LIB) || 'null');
+    if (l && Array.isArray(l.mandala)) LIB = { pagine: l.pagine === 20 ? 20 : 16, destra: l.destra !== false, titolo: String(l.titolo || ''), dedica: String(l.dedica || ''),
+      mandala: l.mandala.filter(m => m && SPICCHI.includes(m.n) && Array.isArray(m.tratti)) };
+  } catch (e) {}
+  const salvaLib = () => { try { localStorage.setItem(CHIAVE_LIB, JSON.stringify(LIB)); return true; } catch (e) { return false; } };
+  // pagina 1 titolo, 2 dedica, ultima "Fine"; in mezzo i mandala (solo sulle dispari se dietro resta bianco)
+  const posti = () => LIB.destra ? (LIB.pagine - 2) / 2 : LIB.pagine - 3;
+  const titoloLib = () => (LIB.titolo || (S.nome && S.nome.t) || '').trim();
+
+  function mostraLibretto() {
+    $('libMini').innerHTML = LIB.mandala.map((m, i) => `<button class="mini" data-i="${i}" aria-label="Mandala ${i + 1}: tocca per riaprirlo"><img src="${m.mini || ''}" alt=""><span class="num">${i + 1}</span><span class="via" data-via="${i}" aria-label="Togli dal libretto">×</span></button>`).join('');
+    document.querySelectorAll('#libPagine button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.p === LIB.pagine)));
+    $('libDestra').checked = LIB.destra;
+    if (document.activeElement !== $('libTitolo')) $('libTitolo').value = LIB.titolo;
+    $('libTitolo').placeholder = (S.nome && S.nome.t.trim()) ? `Nome in copertina: ${S.nome.t.trim()}` : 'Nome in copertina';
+    if (document.activeElement !== $('libDedica')) $('libDedica').value = LIB.dedica;
+    const p = posti(), miei = Math.min(LIB.mandala.length || (S.tratti.length ? 1 : 0), p), sorpresa = p - miei;
+    $('libConto').textContent = `${LIB.pagine} pagine, ${p} mandala: ` + (miei ? `${miei} ${miei === 1 ? 'tuo' : 'tuoi'}` : 'nessuno tuo') +
+      (sorpresa ? ` e ${sorpresa} a sorpresa` : '') + (LIB.mandala.length > p ? `. Ne entrano ${p}: gli ultimi restano fuori.` : '.');
+    $('libAggiungi').disabled = !S.tratti.length;
+  }
+  const cambiato = () => { salvaLib(); $('libPronto').hidden = true; mostraLibretto(); };
+
+  async function miniatura() {
+    const url = URL.createObjectURL(new Blob([svgLinee()], { type: 'image/svg+xml' }));
+    try {
+      const im = new Image(); im.src = url; await im.decode();
+      const c = document.createElement('canvas'); c.width = c.height = 140;
+      const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 140, 140); x.drawImage(im, 0, 0, 140, 140);
+      return c.toDataURL('image/jpeg', .75);
+    } catch (e) { return ''; } finally { URL.revokeObjectURL(url); }
+  }
+  $('libAggiungi').addEventListener('click', async () => {
+    if (!S.tratti.length) return;
+    LIB.mandala.push({ n: S.n, specchio: S.specchio, tratti: S.tratti.slice(), nome: S.nome, mini: await miniatura() });
+    if (!salvaLib()) { LIB.mandala.pop(); $('libConto').textContent = 'La memoria del tablet è piena: togli qualche mandala.'; return; }
+    cambiato();
+  });
+  $('libMini').addEventListener('click', e => {
+    const via = e.target.closest('[data-via]');
+    if (via) { LIB.mandala.splice(+via.dataset.via, 1); cambiato(); return; }
+    const b = e.target.closest('.mini'); if (!b) return;
+    const m = LIB.mandala[+b.dataset.i];                            // riapre il mandala per cambiarlo (con Annulla si torna indietro)
+    salvaStoria();
+    S = { n: m.n, specchio: m.specchio !== false, tratti: m.tratti.slice(), colori: [], nome: m.nome || null }; selezionato = -1;
+    ridisegna(); cambiaModo('disegna');
+  });
+  document.querySelectorAll('#libPagine button').forEach(b => b.addEventListener('click', () => { LIB.pagine = +b.dataset.p; cambiato(); }));
+  $('libDestra').addEventListener('change', e => { LIB.destra = e.target.checked; cambiato(); });
+  $('libTitolo').addEventListener('input', e => { LIB.titolo = e.target.value; salvaLib(); $('libPronto').hidden = true; });
+  $('libDedica').addEventListener('input', e => { LIB.dedica = e.target.value; salvaLib(); $('libPronto').hidden = true; });
+
+  // disegna un mandala salvato (o a sorpresa) con gli stessi strumenti della tavola, poi rimette quello in corso
+  function conStato(st, fn) {
+    const vero = S;
+    const rifai = () => { modello.replaceChildren(); modelloR.replaceChildren(); elementi = S.tratti.map(nuovoPath); aggiornaCentro(); disegnaNome(); };
+    S = { n: st.n, specchio: st.specchio !== false, tratti: st.tratti, colori: [], nome: st.nome || null };
+    try { rifai(); return fn(); } finally { S = vero; rifai(); }
+  }
+
+  // ----- le pagine (in mm, con l'abbondanza; tutto il testo resta dentro la zona sicura) -----
+  const stelline = (cx, cy, quante, passo, r, colore = '#000') => {
+    let d = ''; for (let i = 0; i < quante; i++) d += stella(cx + (i - (quante - 1) / 2) * passo, cy, r, 0);
+    return `<path d="${d}" fill="${colore}"/>`;
+  };
+  const altPer = (txt, alt, max) => Math.min(alt, alt * max / Math.max(1, largoTesto(txt, alt)));   // rimpicciolisce i nomi lunghi
+  const cornice = () => `<rect x="${IN + 2}" y="${IN + 2}" width="${f1(LATO - 2 * IN - 4)}" height="${f1(LATO - 2 * IN - 4)}" rx="9" fill="none" stroke="#000" stroke-width="1.1"/>`;
+  function paginaTitolo(t) {
+    let s = cornice() + stelline(C, 52, 3, 16, 4.5);
+    if (t) s += testoSvg('I mandala di', C, 92, 11) + testoSvg(t, C, 132, altPer(t, 26, 150));
+    else s += testoSvg('I miei', C, 96, 14) + testoSvg('mandala', C, 128, 20);
+    return s + stelline(C, 152, 5, 14, 3) + piedeSvg(C, 186, 4, 18);
+  }
+  function paginaDedica(t) {
+    let s = testoSvg('Dedica', C, 52, 10) + stelline(C, 66, 3, 12, 2.6);
+    const righe = aCapo(LIB.dedica.trim(), 7.5, 160).slice(0, 6);
+    if (righe.length) { const y0 = 112 - (righe.length - 1) * 7.5; righe.forEach((r, i) => s += testoSvg(r, C, y0 + i * 15, 7.5)); }
+    else for (const y of [95, 115, 135]) s += `<path d="M${C - 75} ${y}H${C + 75}" stroke="#000" stroke-width=".6" stroke-linecap="round"/>`;
+    s += testoSvg('Questo libro è di', C, 168, 6);
+    s += t ? testoSvg(t, C, 186, altPer(t, 9, 150)) : `<path d="M${C - 55} 188H${C + 55}" stroke="#000" stroke-width=".6" stroke-linecap="round"/>`;
+    return s;
+  }
+  function paginaFine() {
+    return stelline(C, 66, 3, 16, 4.5) + testoSvg('Fine!', C, 102, 18) +
+      testoSvg('Vuoi altri mandala? Creali su', C, 128, 5.5) + testoSvg('nicoeoscar.it/mandala', C, 141, 6.5) + piedeSvg(C, 186, 4, 18);
+  }
+  function copertinaSvg(t, mandalaFronte) {
+    const fx = ABB + RIFILO + RIFILO / 2, bx = ABB + RIFILO / 2;     // centri di fronte e retro (piega a metà, niente dorso)
+    let s = `<rect x="0" y="0" width="${COP_W.toFixed(3)}" height="${COP_H.toFixed(3)}" fill="#FFC400"/>`;
+    // fronte: titolo e il primo mandala sul foglio con lo scotch
+    if (t) s += testoSvg('I mandala di', fx, 40, 10) + testoSvg(t, fx, 69, altPer(t, 20, 170));
+    else s += testoSvg('I miei mandala', fx, 60, 15);
+    s += `<rect x="${f1(fx - 60)}" y="83" width="124" height="124" rx="3" fill="#D9A600"/><rect x="${f1(fx - 62)}" y="81" width="124" height="124" rx="3" fill="#fff"/>` + mandalaFronte +
+      `<rect x="${f1(fx - 66)}" y="77" width="30" height="9" fill="#F0E8D6" transform="rotate(-8 ${f1(fx - 51)} 81.5)"/>` +
+      `<rect x="${f1(fx + 36)}" y="77" width="30" height="9" fill="#F0E8D6" transform="rotate(7 ${f1(fx + 51)} 81.5)"/>`;
+    // retro: logo e due righe; l'angolo in basso a destra resta libero per il codice a barre
+    s += immagine(logoCop, bx - 13, 42, 26) + testoSvg('Un libro di mandala da colorare', bx, 92, 6.2);
+    if (t) s += testoSvg('creato da ' + t, bx, 106, altPer('creato da ' + t, 6.2, 160));
+    s += testoSvg('con Nico e Oscar', bx, t ? 120 : 106, 6.2) + testoSvg('nicoeoscar.it', bx, t ? 140 : 126, 7);
+    return s;
+  }
+  let logoCop = null;
+  async function logoGiallo() {                                     // logo a colori su fondo giallo, senza trasparenze
+    const im = new Image(); im.src = '../img/logo.png'; await im.decode();
+    const c = document.createElement('canvas'); c.width = c.height = 320;
+    const x = c.getContext('2d'); x.fillStyle = '#FFC400'; x.fillRect(0, 0, 320, 320); x.drawImage(im, 0, 0, 320, 320);
+    return c.toDataURL('image/jpeg', .92);
+  }
+
+  const pdfLib = [];
+  async function creaLibretto() {
+    const b = $('libCrea'), et = $('libCreaTesto');
+    if (b.disabled) return;
+    b.disabled = true; $('libPronto').hidden = true; et.textContent = 'Preparo…';
+    try {
+      await preparaLibrerie();
+      if (!logoCop) logoCop = await logoGiallo().catch(() => null);
+      const p = posti(), t = titoloLib();
+      const elenco = LIB.mandala.slice(0, p);
+      if (!elenco.length && S.tratti.length) elenco.push({ n: S.n, specchio: S.specchio, tratti: S.tratti, nome: S.nome });
+      while (elenco.length < p) { const z = creaSorpresa(); elenco.push({ n: z.n, specchio: true, tratti: z.tratti, nome: null }); }
+      const disegni = elenco.map(m => conStato(m, () => mandalaSvg(C, C, 184)));
+      const fronte = conStato(elenco[0], () => mandalaSvg(ABB + RIFILO * 1.5, 143, 114));
+      const pagine = [paginaTitolo(t), paginaDedica(t)];
+      let j = 0;
+      for (let k = 3; k < LIB.pagine; k++) pagine.push(LIB.destra && k % 2 === 0 ? '' : disegni[j++]);
+      pagine.push(paginaFine());
+      const prop = { title: t ? `I mandala di ${t}` : 'I miei mandala', author: 'Nico e Oscar · nicoeoscar.it', creator: 'nicoeoscar.it/mandala' };
+      const doc = new window.jspdf.jsPDF({ unit: 'mm', format: [LATO, LATO], orientation: 'portrait', compress: true });
+      doc.setProperties(prop);
+      for (let i = 0; i < pagine.length; i++) {
+        if (i) doc.addPage([LATO, LATO], 'portrait');
+        et.textContent = `Pagina ${i + 1} di ${pagine.length}…`;
+        if (pagine[i]) await svgSuPdf(doc, paginaSvg(LATO.toFixed(3), LATO.toFixed(3), pagine[i]), LATO, LATO);
+        await new Promise(r => setTimeout(r, 0));
+      }
+      et.textContent = 'Copertina…';
+      const cop = new window.jspdf.jsPDF({ unit: 'mm', format: [COP_W, COP_H], orientation: 'landscape', compress: true });
+      cop.setProperties({ ...prop, subject: 'Copertina' });
+      await svgSuPdf(cop, paginaSvg(COP_W.toFixed(3), COP_H.toFixed(3), copertinaSvg(t, fronte)), COP_W, COP_H);
+      pdfLib.forEach(u => URL.revokeObjectURL(u)); pdfLib.length = 0;
+      const chi = nomeFile(t) || 'nico-e-oscar';
+      for (const [id, d, file] of [['libInterno', doc, `libretto-mandala-${chi}-pagine.pdf`], ['libCopertina', cop, `libretto-mandala-${chi}-copertina.pdf`]]) {
+        const u = URL.createObjectURL(d.output('blob')); pdfLib.push(u);
+        $(id).href = u; $(id).download = file;
+      }
+      $('libInterno').textContent = `Scarica le pagine (${pagine.length})`;
+      $('libPronto').hidden = false;
+      et.textContent = 'Crea di nuovo';
+    } catch (e) {
+      et.textContent = 'Non riuscito: riprova';
+    } finally {
+      b.disabled = false;
+    }
+  }
+  $('libCrea').addEventListener('click', creaLibretto);
 
   // ---------- avvio: riprende l'ultimo mandala ----------
   try {
