@@ -1,0 +1,29 @@
+{
+ "_nota": "Elenco dei personaggi-timbro del mandala. File SVG a solo contorno, testa in alto, centrati in -50..50. Rigenerabili con strumenti/personaggi_svg.py.",
+ "forme": [
+  {
+   "file": "nico.svg",
+   "nome": "Nico"
+  },
+  {
+   "file": "oscar.svg",
+   "nome": "Oscar"
+  },
+  {
+   "file": "oscar_corre.svg",
+   "nome": "Oscar corre"
+  },
+  {
+   "file": "rebecca.svg",
+   "nome": "Rebecca"
+  },
+  {
+   "file": "pinocchio.svg",
+   "nome": "Pinocchio"
+  },
+  {
+   "file": "geppetto.svg",
+   "nome": "Geppetto"
+  }
+ ]
+}

@@ -130,6 +130,8 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
             <clipPath id="taglio"><circle r="480"/></clipPath>
             <!-- lo spicchio "modello": ogni linea sta qui e viene ripetuta con <use> -->
             <g id="modello" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round"></g>
+            <!-- personaggi: solo ruotati, mai specchiati (la macchia di Oscar resta sull'occhio giusto) -->
+            <g id="modelloR" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round"></g>
           </defs>
           <g id="aiuti">
             <path id="spicchioGuida" fill="#FFF1B8"/>
@@ -180,6 +182,8 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
     <div id="pTimbri" hidden style="display:flex;flex-direction:column;gap:10px">
       <p class="consiglio">Scegli una forma e tocca il foglio. Puoi spostarla col dito.</p>
       <div class="forme" id="forme"></div>
+      <span class="etichetta" style="margin-top:2px">Personaggi</span>
+      <div class="forme" id="personaggi"></div>
       <div class="cursori">
         <span>Grandezza</span><input type="range" id="grandezza" min="30" max="260" value="100" aria-label="Grandezza della forma">
         <span>Distanza</span><input type="range" id="distanza" min="0" max="440" value="250" aria-label="Distanza dal centro">
@@ -247,6 +251,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
       u.setAttribute('href', '#modello');
       u.setAttribute('transform', `rotate(${f1(t.a * 180 / Math.PI)})` + (t.m ? ' scale(1,-1)' : ''));
       copie.appendChild(u);
+      if (!t.m) { const r = u.cloneNode(); r.setAttribute('href', '#modelloR'); copie.appendChild(r); }
     }
     // assi degli spicchi
     guide.replaceChildren();
@@ -265,7 +270,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
   }
 
   function nuovoPath(t) {
-    if (t.timbro) { const g = document.createElementNS(NS, 'g'); impostaTimbro(g, t); modello.appendChild(g); return g; }
+    if (t.timbro) { const g = document.createElementNS(NS, 'g'); impostaTimbro(g, t); genitore(t).appendChild(g); return g; }
     const p = document.createElementNS(NS, 'path');
     p.setAttribute('d', t.d); p.setAttribute('stroke-width', t.w);
     modello.appendChild(p);
@@ -276,6 +281,13 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
   // un timbro è { timbro: 'cuore', r: distanza dal centro, a: angolo, s: grandezza, w: spessore linea }
   const FORME = {};                   // nome → { nome, markup }
   let elencoForme = [], formaScelta = null, grandezzaNuova = 100, selezionato = -1, trascina = null, inModifica = false;
+  const modelloR = $('modelloR');
+  let elementi = [];                  // elementi SVG nello stesso ordine di S.tratti
+  function sullAsse(a) { const q = a / (Math.PI / S.n); return Math.abs(q - Math.round(q)) < 1e-3; }
+  function genitore(t) {
+    // i personaggi non si specchiano mai: Oscar deve avere sempre la macchia sull'occhio giusto
+    return (t.timbro && FORME[t.timbro] && FORME[t.timbro].gruppo === 'personaggi') ? modelloR : modello;
+  }
   function impostaTimbro(g, t) {
     const k = t.s / 100;              // le forme sono disegnate in un quadrato di 100
     g.setAttribute('transform', `rotate(${f1(t.a * 180 / Math.PI)}) translate(${f1(t.r)} 0) rotate(90) scale(${k.toFixed(3)})`);
@@ -289,29 +301,47 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
       const g = document.createElementNS(NS, 'g'); impostaTimbro(g, t); g.removeAttribute('display'); c.appendChild(g);
     }
   }
-  async function caricaForme() {
-    try {
-      const base = '../assets/forme/';
-      const elenco = await (await fetch(base + 'forme.json', { cache: 'no-cache' })).json();
-      const lette = await Promise.all(elenco.forme.map(async x => {
-        const testo = await (await fetch(base + x.file)).text();
-        const doc = new DOMParser().parseFromString(testo, 'image/svg+xml');
-        const rad = doc.documentElement;
+  // due raccolte: le forme semplici e i personaggi (stesso formato: elenco JSON + un file SVG per timbro)
+  const RACCOLTE = { forme: { base: '../assets/forme/', elenco: 'forme.json', grandezza: 100 },
+                     personaggi: { base: '../assets/personaggi/', elenco: 'personaggi.json', grandezza: 160 } };
+  async function leggiRaccolta(gruppo) {
+    const R = RACCOLTE[gruppo];
+    const elenco = await (await fetch(R.base + R.elenco, { cache: 'no-cache' })).json();
+    const lette = await Promise.all(elenco.forme.map(async x => {
+      try {
+        const testo = await (await fetch(R.base + x.file)).text();
+        const rad = new DOMParser().parseFromString(testo, 'image/svg+xml').documentElement;
         if (rad.nodeName !== 'svg') return null;
         const ser = new XMLSerializer();
         const markup = [...rad.childNodes].filter(c => c.nodeType === 1).map(c => ser.serializeToString(c).replace(/ xmlns="[^"]*"/g, '')).join('');
-        return { nome: x.file.replace(/\.svg$/i, ''), titolo: x.nome || x.file, markup };
-      }));
-      elencoForme = lette.filter(Boolean);
-      elencoForme.forEach(x => FORME[x.nome] = x);
-      formaScelta = formaScelta || (elencoForme[0] && elencoForme[0].nome);
-      disegnaForme();
-      ridisegna();
-    } catch (e) { $('forme').textContent = 'Le forme non si sono caricate.'; }
+        return { nome: x.file.replace(/\.svg$/i, ''), titolo: x.nome || x.file, markup, gruppo };
+      } catch (e) { return null; }
+    }));
+    return lette.filter(Boolean);
+  }
+  async function caricaForme() {
+    for (const gruppo of Object.keys(RACCOLTE)) {
+      try {
+        const lette = await leggiRaccolta(gruppo);
+        lette.forEach(x => FORME[x.nome] = x);
+        elencoForme = elencoForme.concat(lette);
+      } catch (e) { $(gruppo).textContent = 'Non si sono caricati.'; }
+    }
+    formaScelta = formaScelta || (elencoForme[0] && elencoForme[0].nome);
+    disegnaForme();
+    ridisegna();
   }
   function disegnaForme() {
-    $('forme').innerHTML = elencoForme.map(x => `<button class="tasto" data-forma="${x.nome}" aria-pressed="${x.nome === formaScelta}" aria-label="${x.titolo}" title="${x.titolo}"><svg viewBox="-52 -52 104 104" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">${x.markup}</svg></button>`).join('');
-    $('forme').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { formaScelta = b.dataset.forma; disegnaForme(); }));
+    for (const gruppo of Object.keys(RACCOLTE)) {
+      const box = $(gruppo);
+      box.innerHTML = elencoForme.filter(x => x.gruppo === gruppo).map(x => `<button class="tasto" data-forma="${x.nome}" aria-pressed="${x.nome === formaScelta}" aria-label="${x.titolo}" title="${x.titolo}"><svg viewBox="-52 -52 104 104" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">${x.markup}</svg></button>`).join('');
+      box.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+        formaScelta = b.dataset.forma;
+        selezionato = -1; mostraSelezione();
+        grandezzaNuova = RACCOLTE[FORME[formaScelta].gruppo].grandezza; $('grandezza').value = grandezzaNuova;
+        disegnaForme();
+      }));
+    }
   }
   const centroTimbro = t => [t.r * Math.cos(t.a), t.r * Math.sin(t.a)];
   function timbroSotto(q) {           // il timbro toccato, in qualunque spicchio
@@ -333,7 +363,9 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
   }
   function cambiaTimbro(i, nuovo) {
     S.tratti = S.tratti.slice(); S.tratti[i] = { ...S.tratti[i], ...nuovo };
-    impostaTimbro(modello.children[i], S.tratti[i]);
+    const el = elementi[i], p = genitore(S.tratti[i]);
+    impostaTimbro(el, S.tratti[i]);
+    if (el.parentNode !== p) p.appendChild(el);
     aggiornaCentro();
     mostraSelezione();
   }
@@ -352,8 +384,8 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
   }
 
   function ridisegna() {
-    modello.replaceChildren();
-    S.tratti.forEach(nuovoPath);
+    modello.replaceChildren(); modelloR.replaceChildren();
+    elementi = S.tratti.map(nuovoPath);
     aggiornaCentro();
     creaCopie();
     rasterizza();
@@ -418,7 +450,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
       else if (formaScelta && FORME[formaScelta]) {
         salvaStoria();
         const t = { timbro: formaScelta, ...polare(q[0], q[1]), s: grandezzaNuova, w: spessore };
-        S.tratti = S.tratti.concat([t]); nuovoPath(t);
+        S.tratti = S.tratti.concat([t]); elementi.push(nuovoPath(t));
         seleziona(S.tratti.length - 1); trascina = { i: S.tratti.length - 1, tr: { a: 0, m: false } };
       } else return;
       attivo = e.pointerId; svg.setPointerCapture(e.pointerId);
@@ -452,7 +484,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
     if (trascina) { trascina = null; rasterizza(); aggiorna(); return; }
     if (gommaAttiva) { if (!cancellati) indietro.pop(); aggiorna(); return; }
     const t = { d: curva(semplifica(punti, 1.2)), w: spessore };
-    pathCorrente.setAttribute('d', t.d); pathCorrente = null;
+    pathCorrente.setAttribute('d', t.d); elementi.push(pathCorrente); pathCorrente = null;
     salvaStoria(); S.tratti.push(t);
     rasterizza(); aggiorna();
   }
@@ -478,7 +510,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
         for (let j = 0; j < c.length; j += 2) {
           if ((c[j] - x) ** 2 + (c[j + 1] - y) ** 2 < lim) {
             S.tratti = S.tratti.filter((_, k) => k !== i); cancellati++;
-            modello.children[i].remove(); aggiornaCentro(); rasterizza(); aggiorna(); return;
+            elementi[i].remove(); elementi.splice(i, 1); aggiornaCentro(); rasterizza(); aggiorna(); return;
           }
         }
       }
@@ -492,9 +524,12 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 
   function svgLinee() {
     let uses = '';
-    for (const t of trasformazioni()) uses += `<use href="#m" xlink:href="#m" transform="rotate(${f1(t.a * 180 / Math.PI)})${t.m ? ' scale(1,-1)' : ''}"/>`;
+    for (const t of trasformazioni()) {
+      uses += `<use href="#m" xlink:href="#m" transform="rotate(${f1(t.a * 180 / Math.PI)})${t.m ? ' scale(1,-1)' : ''}"/>`;
+      if (!t.m) uses += `<use href="#mr" xlink:href="#mr" transform="rotate(${f1(t.a * 180 / Math.PI)})"/>`;
+    }
     return `<svg xmlns="${NS}" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-500 -500 1000 1000" width="${N}" height="${N}">` +
-      `<defs><clipPath id="c"><circle r="480"/></clipPath><g id="m" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">${modello.innerHTML}</g></defs>` +
+      `<defs><clipPath id="c"><circle r="480"/></clipPath><g id="m" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">${modello.innerHTML}</g><g id="mr" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">${modelloR.innerHTML}</g></defs>` +
       `<g clip-path="url(#c)">${uses}</g><g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">${$('alCentro').innerHTML}</g><circle r="480" fill="none" stroke="#000" stroke-width="6"/></svg>`;
   }
 
@@ -579,9 +614,9 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
   }).join('');
   document.querySelectorAll('#spicchi button').forEach(b => b.addEventListener('click', () => {
     if (+b.dataset.n === S.n) return;
-    salvaStoria(); S.n = +b.dataset.n; creaCopie(); rasterizza(); aggiorna();
+    salvaStoria(); S.n = +b.dataset.n; ridisegna();
   }));
-  $('specchio').addEventListener('change', e => { salvaStoria(); S.specchio = e.target.checked; creaCopie(); rasterizza(); aggiorna(); });
+  $('specchio').addEventListener('change', e => { salvaStoria(); S.specchio = e.target.checked; ridisegna(); });
 
   function impostaSpessore(w) {
     spessore = w; gommaAttiva = false;
@@ -625,7 +660,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
   for (const [id, campo] of [['grandezza', 's'], ['distanza', 'r']]) {
     $(id).addEventListener('input', e => {
       const v = +e.target.value;
-      if (campo === 's') grandezzaNuova = v;
+      if (campo === 's') { grandezzaNuova = v; if (FORME[formaScelta]) RACCOLTE[FORME[formaScelta].gruppo].grandezza = v; }
       const t = S.tratti[selezionato];
       if (!t || !t.timbro) return;
       if (!inModifica) { salvaStoria(); inModifica = true; }
