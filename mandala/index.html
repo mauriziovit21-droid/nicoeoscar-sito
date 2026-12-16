@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crea il tuo mandala da colorare · Nico e Oscar</title>
+<meta name="description" content="Crea il tuo mandala: disegna con il dito in uno spicchio e il disegno si ripete in tutto il cerchio, poi coloralo. Gratis, per bambini, su tablet e telefono.">
+<!-- FASE 1 / PASSO 1: pagina di prova, non ancora collegata al sito. Togliere noindex quando si pubblica. -->
+<meta name="robots" content="noindex">
+<link rel="icon" href="../img/logo.png">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{
+  --giallo:#FFC400; --blu:#1E5BFF; --rosso:#F0412A; --verde:#19A55A; --nero:#141414; --carta:#fff;
+  --disp:"Baloo 2","Nunito",system-ui,sans-serif; --body:"Nunito",system-ui,sans-serif;
+  --ombra:0 14px 22px -12px rgb(20 20 20 / .45),0 2px 4px rgb(20 20 20 / .12);
+  --esci:cubic-bezier(.16,1,.3,1); --crayon:#1E5BFF;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--body);color:var(--nero);background:var(--giallo);display:flex;flex-direction:column;height:100dvh;overflow:hidden;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* testata */
+.testa{display:flex;align-items:center;gap:14px;padding:8px clamp(10px,2.5vw,24px)}
+.marchio{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--nero);font-family:var(--disp);font-weight:800;font-size:1.1rem;flex:none}
+.marchio img{width:40px;height:40px;border-radius:50%}
+.testa h1{margin:0;font-family:var(--disp);font-weight:800;font-size:clamp(1.25rem,3.2vw,1.9rem);line-height:1;flex:1;text-align:center}
+.testa h1 span{background:linear-gradient(transparent 62%,rgb(30 91 255 / .9) 62%,rgb(30 91 255 / .9) 88%,transparent 88%);padding:0 4px}
+
+main{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px;padding:0 10px calc(8px + env(safe-area-inset-bottom))}
+
+/* il foglio con lo scotch */
+.palco{flex:1;min-height:0;min-width:0;display:grid;place-items:center;container-type:size;padding:14px 4px 4px}
+.foglio{position:relative;width:calc(min(100cqw,100cqh) - 18px);aspect-ratio:1;background:var(--carta);box-shadow:var(--ombra);border-radius:4px;padding:1.6%}
+.foglio::before,.foglio::after{content:"";position:absolute;width:86px;height:26px;background:rgb(240 232 214 / .86);box-shadow:0 1px 2px rgb(0 0 0 / .12);top:-12px;z-index:3}
+.foglio::before{left:18px;transform:rotate(-7deg)} .foglio::after{right:18px;transform:rotate(6deg)}
+.area{position:relative;width:100%;height:100%}
+#colori,#tavola{position:absolute;inset:0;width:100%;height:100%;display:block}
+#tavola{touch-action:none;cursor:crosshair}
+body.colora #tavola{cursor:pointer}
+body.gomma #tavola{cursor:cell}
+.firma{position:absolute;bottom:3px;right:10px;font-size:.72rem;font-weight:700;color:#8a8a8a;pointer-events:none}
+
+/* pannello strumenti */
+.pannello{background:#fff;border-radius:22px;box-shadow:var(--ombra);padding:10px 12px;display:flex;flex-direction:column;gap:10px}
+.schede{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.scheda{font-family:var(--disp);font-weight:800;font-size:1.15rem;border:3px solid var(--nero);border-radius:16px;background:#fff;color:var(--nero);
+  min-height:52px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;touch-action:manipulation}
+.scheda svg{width:26px;height:26px}
+.scheda[aria-selected="true"]{background:var(--nero);color:#fff}
+.riga{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.etichetta{font-family:var(--disp);font-weight:800;font-size:.9rem;color:#555;min-width:58px}
+.tasto{font-family:var(--disp);font-weight:800;font-size:1rem;color:var(--nero);background:#fff;border:2.5px solid var(--nero);border-radius:14px;
+  min-width:50px;min-height:50px;padding:4px 10px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  cursor:pointer;touch-action:manipulation;line-height:1;transition:transform 120ms}
+.tasto:active{transform:scale(.94)}
+.tasto svg{width:26px;height:26px;flex:none}
+.tasto small{font-size:.72rem;font-weight:800}
+.tasto[aria-pressed="true"]{background:var(--giallo)}
+.tasto:disabled{opacity:.3;cursor:default;transform:none}
+.punto{display:block;border-radius:50%;background:var(--nero)}
+.grande{background:var(--blu);color:#fff;border-color:var(--blu);padding:6px 16px;flex-direction:row;gap:8px;font-size:1.1rem;box-shadow:0 4px 0 #0f3bb5}
+.grande:active{transform:translateY(3px);box-shadow:0 1px 0 #0f3bb5}
+.vuoto{flex:1}
+.interruttore{display:flex;align-items:center;gap:8px;font-family:var(--disp);font-weight:800;font-size:.95rem;cursor:pointer;touch-action:manipulation}
+.interruttore input{appearance:none;width:52px;height:30px;border-radius:30px;background:#ccc;position:relative;margin:0;cursor:pointer;transition:background 160ms;flex:none}
+.interruttore input::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0 / .3);transition:transform 200ms var(--esci)}
+.interruttore input:checked{background:var(--verde)}
+.interruttore input:checked::after{transform:translateX(22px)}
+[hidden]{display:none!important}
+
+/* pastelli (come nella home) */
+.pastelli{display:flex;align-items:flex-end;gap:3px;overflow-x:auto;padding:4px 2px 0;scrollbar-width:none;margin-bottom:-10px}
+.pastelli::-webkit-scrollbar{display:none}
+.pastello{flex:none;width:34px;height:96px;border:0;padding:0;background:transparent;cursor:pointer;color:var(--c);transform:translateY(18px);transition:transform 260ms var(--esci);touch-action:manipulation}
+.pastello[aria-pressed="true"]{transform:translateY(-2px)}
+.pastello svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 3px rgb(0 0 0 / .25))}
+.consiglio{margin:0;font-weight:700;font-size:.95rem;color:#444}
+
+/* orizzontale (tablet, PC): foglio a sinistra, pannello a destra */
+@media (orientation:landscape) and (min-width:700px){
+  main{flex-direction:row;align-items:stretch;gap:14px;padding:0 14px calc(12px + env(safe-area-inset-bottom))}
+  .pannello{width:330px;flex:none;align-self:center;max-height:100%;overflow-y:auto;padding:14px}
+  .pastelli{flex-wrap:wrap;justify-content:center;overflow:visible;row-gap:0}
+}
+@media (max-width:440px){
+  .marchio span{display:none}
+  .tasto{min-width:44px;min-height:46px;padding:3px 7px}
+  .etichetta{min-width:0;width:100%;margin-bottom:-4px;font-size:.8rem}
+  .pannello{padding:8px;gap:8px}
+}
+</style>
+</head>
+<body>
+<header class="testa">
+  <a class="marchio" href="/"><img src="../img/logo.png" alt=""><span>Nico e Oscar</span></a>
+  <h1>Crea il tuo <span>mandala</span></h1>
+</header>
+
+<main>
+  <div class="palco">
+    <div class="foglio">
+      <div class="area">
+        <canvas id="colori" width="1000" height="1000"></canvas>
+        <svg id="tavola" viewBox="-500 -500 1000 1000" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Il tuo mandala">
+          <defs>
+            <clipPath id="taglio"><circle r="480"/></clipPath>
+            <!-- lo spicchio "modello": ogni linea sta qui e viene ripetuta con <use> -->
+            <g id="modello" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round"></g>
+          </defs>
+          <g id="aiuti">
+            <path id="spicchioGuida" fill="#FFF1B8"/>
+            <g id="guide" stroke="#d6e4f2" stroke-width="2"></g>
+            <g id="suggerimento" fill="#c99700" font-family="Baloo 2, sans-serif" font-weight="800" text-anchor="middle">
+              <text y="-300" font-size="46">Disegna qui!</text>
+              <path d="M0 -268 v70 m-22 -24 l22 26 l22 -26" fill="none" stroke="#c99700" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </g>
+          <g id="copie" clip-path="url(#taglio)"></g>
+          <circle r="480" fill="none" stroke="#141414" stroke-width="6"/>
+          <path id="misura" d="M0 0" fill="none" stroke="none" opacity="0" pointer-events="none"/>
+        </svg>
+        <span class="firma">nicoeoscar.it</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="pannello" aria-label="Strumenti">
+    <div class="schede" role="tablist">
+      <button class="scheda" role="tab" id="tabDisegna" aria-selected="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M13.5 6.5l4 4"/></svg>Disegna</button>
+      <button class="scheda" role="tab" id="tabColora" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M12 3c-5 0-9 3.6-9 8.3 0 3 2.3 4.7 4.6 4.7 1.4 0 2 .8 2 1.9 0 1.6 1 3.1 2.9 3.1 5 0 8.5-4 8.5-9.2C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg>Colora</button>
+    </div>
+
+    <!-- strumenti DISEGNA -->
+    <div id="pDisegna" class="riga" style="flex-direction:column;align-items:stretch;gap:10px">
+      <div class="riga"><span class="etichetta">Spicchi</span><span id="spicchi" class="riga"></span></div>
+      <div class="riga">
+        <span class="etichetta">Linea</span>
+        <span id="spessori" class="riga">
+          <button class="tasto" data-w="4" aria-label="Linea sottile"><span class="punto" style="width:6px;height:6px"></span></button>
+          <button class="tasto" data-w="7" aria-label="Linea media"><span class="punto" style="width:12px;height:12px"></span></button>
+          <button class="tasto" data-w="11" aria-label="Linea spessa"><span class="punto" style="width:19px;height:19px"></span></button>
+        </span>
+        <button class="tasto" id="gomma" aria-pressed="false" aria-label="Gomma: tocca una linea per toglierla">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M8 20h12"/><path d="M4.5 15.5l9-9a2 2 0 0 1 2.8 0l2.2 2.2a2 2 0 0 1 0 2.8L11 19H8z"/><path d="M9 11l5 5"/></svg><small>Gomma</small></button>
+      </div>
+      <label class="interruttore"><input type="checkbox" id="specchio" checked> Specchio</label>
+    </div>
+
+    <!-- strumenti COLORA -->
+    <div id="pColora" hidden style="display:flex;flex-direction:column;gap:8px">
+      <p class="consiglio">Scegli un pastello e tocca una zona del mandala.</p>
+      <div class="pastelli" id="pastelli"></div>
+      <label class="interruttore" style="margin-top:12px"><input type="checkbox" id="tuttiUguali" checked> Uguale in tutti gli spicchi</label>
+    </div>
+
+    <div class="riga">
+      <button class="tasto" id="annulla" aria-label="Annulla"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><small>Annulla</small></button>
+      <button class="tasto" id="rifai" aria-label="Rifai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg><small>Rifai</small></button>
+      <button class="tasto" id="cancella" aria-label="Ricomincia da capo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><small>Da capo</small></button>
+      <span class="vuoto"></span>
+      <button class="tasto grande" id="sorpresa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.8 6.2 20l1.4-6.4L2.7 9.2l6.5-.7z"/></svg>Sorpresa!</button>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const $ = id => document.getElementById(id);
+  const svg = $('tavola'), modello = $('modello'), copie = $('copie'), guide = $('guide');
+  const CHIAVE = 'nicoeoscar-mandala-v2';
+  const SPICCHI = [4, 6, 8, 12];
+  const PASTELLI = [
+    {c:'#1E5BFF',n:'Blu'},{c:'#FFC400',n:'Giallo'},{c:'#F0412A',n:'Rosso'},{c:'#19A55A',n:'Verde'},{c:'#FF7A1A',n:'Arancio'},
+    {c:'#3EC6FF',n:'Azzurro'},{c:'#FF6FB5',n:'Rosa'},{c:'#8A4DFF',n:'Viola'},{c:'#8B5A2B',n:'Marrone'},{c:'#9AA0A6',n:'Grigio'},
+    {c:'#141414',n:'Nero'},{c:'#FFFFFF',n:'Gomma',gomma:true}
+  ];
+
+  // ---------- stato ----------
+  // tratti: linee nello spicchio "modello"  ·  colori: tocchi del pastello, rifatti ogni volta che cambiano le linee
+  let S = { n: 8, specchio: true, tratti: [], colori: [] };
+  let spessore = 11, modo = 'disegna', gommaAttiva = false, pastello = PASTELLI[0], tuttiUguali = true;
+  const indietro = [], avanti = [];
+  const f1 = v => Math.round(v * 10) / 10;
+
+  const copia = () => ({ n: S.n, specchio: S.specchio, tratti: S.tratti.slice(), colori: S.colori.slice() });
+  function salvaStoria() { indietro.push(copia()); if (indietro.length > 150) indietro.shift(); avanti.length = 0; }
+
+  // tutte le trasformazioni della simmetria: rotazioni (+ specchio)
+  function trasformazioni() {
+    const T = [];
+    for (let k = 0; k < S.n; k++) {
+      T.push({ a: k * 2 * Math.PI / S.n, m: false });
+      if (S.specchio) T.push({ a: k * 2 * Math.PI / S.n, m: true });
+    }
+    return T;
+  }
+  const applica = (t, x, y) => { if (t.m) y = -y; const c = Math.cos(t.a), s = Math.sin(t.a); return [x * c - y * s, x * s + y * c]; };
+  const inversa = (t, x, y) => { const c = Math.cos(-t.a), s = Math.sin(-t.a); let X = x * c - y * s, Y = x * s + y * c; if (t.m) Y = -Y; return [X, Y]; };
+
+  // ---------- disegno della tavola ----------
+  function creaCopie() {
+    copie.replaceChildren();
+    for (const t of trasformazioni()) {
+      const u = document.createElementNS(NS, 'use');
+      u.setAttribute('href', '#modello');
+      u.setAttribute('transform', `rotate(${f1(t.a * 180 / Math.PI)})` + (t.m ? ' scale(1,-1)' : ''));
+      copie.appendChild(u);
+    }
+    // assi degli spicchi
+    guide.replaceChildren();
+    const passi = S.specchio ? 2 * S.n : S.n;
+    for (let k = 0; k < passi; k++) {
+      const a = -Math.PI / 2 + Math.PI / S.n + k * 2 * Math.PI / passi;
+      const l = document.createElementNS(NS, 'line');
+      l.setAttribute('x2', f1(480 * Math.cos(a))); l.setAttribute('y2', f1(480 * Math.sin(a)));
+      guide.appendChild(l);
+    }
+    // lo spicchio in alto, colorato, dove disegnare
+    const h = Math.PI / S.n, a1 = -Math.PI / 2 - h, a2 = -Math.PI / 2 + h;
+    $('spicchioGuida').setAttribute('d', `M0 0L${f1(480 * Math.cos(a1))} ${f1(480 * Math.sin(a1))}A480 480 0 0 1 ${f1(480 * Math.cos(a2))} ${f1(480 * Math.sin(a2))}Z`);
+    document.querySelectorAll('#spicchi button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.n === S.n)));
+    $('specchio').checked = S.specchio;
+  }
+
+  function nuovoPath(t) {
+    const p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', t.d); p.setAttribute('stroke-width', t.w);
+    modello.appendChild(p);
+    return p;
+  }
+
+  function ridisegna() {
+    modello.replaceChildren();
+    S.tratti.forEach(nuovoPath);
+    creaCopie();
+    rasterizza();
+    aggiorna();
+  }
+
+  function aggiorna() {
+    $('suggerimento').style.display = S.tratti.length ? 'none' : '';
+    $('aiuti').style.display = modo === 'disegna' ? '' : 'none';
+    $('aiuti').style.opacity = S.tratti.length ? '.35' : '1';   // con il disegno già fatto, lo spicchio guida resta appena accennato
+    $('annulla').disabled = !indietro.length;
+    $('rifai').disabled = !avanti.length;
+    try { localStorage.setItem(CHIAVE, JSON.stringify({ ...S, spessore })); } catch (e) {}
+  }
+
+  // ---------- linea morbida ----------
+  function semplifica(p, tol) {               // Ramer-Douglas-Peucker: toglie il tremolio
+    if (p.length < 3) return p;
+    const tieni = new Uint8Array(p.length); tieni[0] = tieni[p.length - 1] = 1;
+    const pila = [[0, p.length - 1]];
+    while (pila.length) {
+      const [i, j] = pila.pop(); let max = 0, idx = -1;
+      const [ax, ay] = p[i], [bx, by] = p[j], dx = bx - ax, dy = by - ay, L = Math.hypot(dx, dy) || 1;
+      for (let k = i + 1; k < j; k++) {
+        const d = Math.abs(dy * p[k][0] - dx * p[k][1] + bx * ay - by * ax) / L;
+        if (d > max) { max = d; idx = k; }
+      }
+      if (max > tol) { tieni[idx] = 1; pila.push([i, idx], [idx, j]); }
+    }
+    return p.filter((_, k) => tieni[k]);
+  }
+  function curva(p) {                         // Catmull-Rom → curve di Bézier
+    const s = q => f1(q[0]) + ' ' + f1(q[1]);
+    if (p.length === 1) return `M${s(p[0])}l0.1 0`;
+    if (p.length === 2) return `M${s(p[0])}L${s(p[1])}`;
+    let d = `M${s(p[0])}`;
+    for (let i = 0; i < p.length - 1; i++) {
+      const p0 = p[i - 1] || p[i], p1 = p[i], p2 = p[i + 1], p3 = p[i + 2] || p2;
+      d += `C${s([p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6])} ${s([p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6])} ${s(p2)}`;
+    }
+    return d;
+  }
+
+  // ---------- puntatore: dito, penna, mouse ----------
+  let attivo = null, punti = [], liscio = null, pathCorrente = null, attesa = false, cancellati = 0;
+  function puntoSvg(e) {
+    const m = svg.getScreenCTM().inverse();
+    return [e.clientX * m.a + e.clientY * m.c + m.e, e.clientX * m.b + e.clientY * m.d + m.f];
+  }
+
+  svg.addEventListener('pointerdown', e => {
+    if (attivo !== null) return;                       // secondo dito: ignorato
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault();
+    const q = puntoSvg(e);
+    if (modo === 'colora') { colora(q); return; }
+    attivo = e.pointerId; svg.setPointerCapture(e.pointerId);
+    if (gommaAttiva) { salvaStoria(); cancellati = 0; cancellaSotto(q); return; }
+    punti = [q]; liscio = q;
+    pathCorrente = nuovoPath({ d: curva(punti), w: spessore });
+    $('suggerimento').style.display = 'none';
+  });
+
+  svg.addEventListener('pointermove', e => {
+    if (e.pointerId !== attivo) return;
+    const eventi = (e.getCoalescedEvents && e.getCoalescedEvents().length) ? e.getCoalescedEvents() : [e];
+    if (gommaAttiva) { cancellaSotto(puntoSvg(e)); return; }
+    for (const ev of eventi) {
+      const q = puntoSvg(ev);
+      liscio = [liscio[0] + (q[0] - liscio[0]) * 0.45, liscio[1] + (q[1] - liscio[1]) * 0.45];  // stabilizzatore
+      const u = punti[punti.length - 1];
+      if (Math.hypot(liscio[0] - u[0], liscio[1] - u[1]) >= 2.5) punti.push(liscio);
+    }
+    if (!attesa) { attesa = true; requestAnimationFrame(() => { attesa = false; if (pathCorrente) pathCorrente.setAttribute('d', curva(punti)); }); }
+  });
+
+  function fine(e) {
+    if (e.pointerId !== attivo) return;
+    attivo = null;
+    if (gommaAttiva) { if (!cancellati) indietro.pop(); aggiorna(); return; }
+    const t = { d: curva(semplifica(punti, 1.2)), w: spessore };
+    pathCorrente.setAttribute('d', t.d); pathCorrente = null;
+    salvaStoria(); S.tratti.push(t);
+    rasterizza(); aggiorna();
+  }
+  svg.addEventListener('pointerup', fine);
+  svg.addEventListener('pointercancel', fine);
+
+  // ---------- gomma per le linee: tocchi una linea e sparisce (in tutti gli spicchi) ----------
+  const campioni = new WeakMap();
+  function campiona(t) {
+    if (campioni.has(t)) return campioni.get(t);
+    const m = $('misura'); m.setAttribute('d', t.d);
+    const L = m.getTotalLength(), passi = Math.max(1, Math.ceil(L / 4)), out = [];
+    for (let i = 0; i <= passi; i++) { const p = m.getPointAtLength(L * i / passi); out.push(p.x, p.y); }
+    campioni.set(t, out); return out;
+  }
+  function cancellaSotto(q) {
+    const T = trasformazioni();
+    for (let i = S.tratti.length - 1; i >= 0; i--) {
+      const t = S.tratti[i], c = campiona(t), lim = (t.w / 2 + 14) ** 2;
+      for (const tr of T) {
+        const [x, y] = inversa(tr, q[0], q[1]);
+        for (let j = 0; j < c.length; j += 2) {
+          if ((c[j] - x) ** 2 + (c[j + 1] - y) ** 2 < lim) {
+            S.tratti = S.tratti.filter((_, k) => k !== i); cancellati++;
+            modello.children[i].remove(); rasterizza(); aggiorna(); return;
+          }
+        }
+      }
+    }
+  }
+
+  // ---------- colorare: riempimento a secchiello sul canvas sotto le linee ----------
+  const N = 1000, cnv = $('colori'), ctx = cnv.getContext('2d', { willReadFrequently: true });
+  const img = ctx.createImageData(N, N), pix = img.data;
+  let muro = null, visto = new Uint32Array(N * N), giro = 0, versione = 0, timer = 0;
+
+  function svgLinee() {
+    let uses = '';
+    for (const t of trasformazioni()) uses += `<use href="#m" xlink:href="#m" transform="rotate(${f1(t.a * 180 / Math.PI)})${t.m ? ' scale(1,-1)' : ''}"/>`;
+    return `<svg xmlns="${NS}" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-500 -500 1000 1000" width="${N}" height="${N}">` +
+      `<defs><clipPath id="c"><circle r="480"/></clipPath><g id="m" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">${modello.innerHTML}</g></defs>` +
+      `<g clip-path="url(#c)">${uses}</g><circle r="480" fill="none" stroke="#000" stroke-width="6"/></svg>`;
+  }
+
+  function rasterizza() { clearTimeout(timer); timer = setTimeout(rasterizzaOra, 60); }
+  async function rasterizzaOra() {
+    const mia = ++versione;
+    const url = URL.createObjectURL(new Blob([svgLinee()], { type: 'image/svg+xml' }));
+    const im = new Image(); im.src = url;
+    try { await im.decode(); } catch (e) { URL.revokeObjectURL(url); return; }
+    URL.revokeObjectURL(url);
+    if (mia !== versione) return;
+    const c2 = document.createElement('canvas'); c2.width = c2.height = N;
+    const x2 = c2.getContext('2d'); x2.drawImage(im, 0, 0, N, N);
+    const d = x2.getImageData(0, 0, N, N).data, m = new Uint8Array(N * N);
+    for (let p = 0, y = 0; y < N; y++) for (let x = 0; x < N; x++, p++) {
+      const dx = x - N / 2 + .5, dy = y - N / 2 + .5;
+      m[p] = (d[p * 4 + 3] > 100 || dx * dx + dy * dy > 478 * 478) ? 1 : 0;   // fuori dal cerchio = muro
+    }
+    muro = m;
+    ricolora();
+  }
+
+  function ricolora() {
+    pix.fill(0);
+    if (muro) for (const c of S.colori) stendi(c);
+    ctx.putImageData(img, 0, 0);
+  }
+
+  function rgba(hex) { const n = parseInt(hex.slice(1), 16); return [n >> 16, n >> 8 & 255, n & 255]; }
+  function stendi(c) {
+    const semi = c.tutti ? trasformazioni().map(t => applica(t, c.x, c.y)) : [[c.x, c.y]];
+    const col = c.gomma ? null : rgba(c.c);
+    for (const [x, y] of semi) riempi(Math.round(x + N / 2), Math.round(y + N / 2), col);
+  }
+  function dipingi(p, col) {
+    const i = p * 4;
+    if (col) { pix[i] = col[0]; pix[i + 1] = col[1]; pix[i + 2] = col[2]; pix[i + 3] = 255; }
+    else pix[i + 3] = 0;
+  }
+  function riempi(x0, y0, col) {
+    if (x0 < 0 || y0 < 0 || x0 >= N || y0 >= N) return;
+    if (muro[y0 * N + x0]) {                             // tocco sulla linea: cerca il bianco vicino
+      let ok = false;
+      for (let r = 1; r < 9 && !ok; r++) for (let dy = -r; dy <= r && !ok; dy++) for (let dx = -r; dx <= r; dx++) {
+        const x = x0 + dx, y = y0 + dy;
+        if (x >= 0 && y >= 0 && x < N && y < N && !muro[y * N + x]) { x0 = x; y0 = y; ok = true; break; }
+      }
+      if (!ok) return;
+    }
+    const g = ++giro, pila = [x0, y0];
+    if (visto[y0 * N + x0] === g) return;
+    while (pila.length) {
+      const y = pila.pop(), x = pila.pop(), r0 = y * N;
+      if (visto[r0 + x] === g) continue;
+      let l = x; while (l > 0 && !muro[r0 + l - 1] && visto[r0 + l - 1] !== g) l--;
+      let r = x; while (r < N - 1 && !muro[r0 + r + 1] && visto[r0 + r + 1] !== g) r++;
+      let su = false, giu = false;
+      for (let i = l; i <= r; i++) {
+        const p = r0 + i; visto[p] = g; dipingi(p, col);
+        // il colore entra 2 px sotto la linea: niente bordino bianco
+        for (const o of [-1, -2, 1, 2, -N, -2 * N, N, 2 * N]) { const q = p + o; if (q >= 0 && q < N * N && muro[q]) dipingi(q, col); }
+        if (y > 0) { const q = p - N; const libero = !muro[q] && visto[q] !== g; if (libero && !su) { pila.push(i, y - 1); su = true; } else if (!libero) su = false; }
+        if (y < N - 1) { const q = p + N; const libero = !muro[q] && visto[q] !== g; if (libero && !giu) { pila.push(i, y + 1); giu = true; } else if (!libero) giu = false; }
+      }
+    }
+  }
+
+  function colora(q) {
+    if (!muro || Math.hypot(q[0], q[1]) > 478) return;
+    const c = { x: f1(q[0]), y: f1(q[1]), c: pastello.c, tutti: tuttiUguali };
+    if (pastello.gomma) c.gomma = true;
+    salvaStoria(); S.colori.push(c);
+    stendi(c); ctx.putImageData(img, 0, 0);
+    aggiorna();
+  }
+
+  // ---------- pannello ----------
+  $('spicchi').innerHTML = SPICCHI.map(n => {
+    let raggi = '';
+    for (let k = 0; k < n; k++) { const a = k * 2 * Math.PI / n - Math.PI / 2; raggi += `M12 12L${f1(12 + 9 * Math.cos(a))} ${f1(12 + 9 * Math.sin(a))}`; }
+    return `<button class="tasto" data-n="${n}" aria-label="${n} spicchi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.5" stroke-width="2"/><path d="${raggi}"/></svg><small>${n}</small></button>`;
+  }).join('');
+  document.querySelectorAll('#spicchi button').forEach(b => b.addEventListener('click', () => {
+    if (+b.dataset.n === S.n) return;
+    salvaStoria(); S.n = +b.dataset.n; creaCopie(); rasterizza(); aggiorna();
+  }));
+  $('specchio').addEventListener('change', e => { salvaStoria(); S.specchio = e.target.checked; creaCopie(); rasterizza(); aggiorna(); });
+
+  function impostaSpessore(w) {
+    spessore = w; gommaAttiva = false;
+    document.body.classList.remove('gomma'); $('gomma').setAttribute('aria-pressed', 'false');
+    document.querySelectorAll('#spessori button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.w === w)));
+  }
+  document.querySelectorAll('#spessori button').forEach(b => b.addEventListener('click', () => { impostaSpessore(+b.dataset.w); aggiorna(); }));
+  $('gomma').addEventListener('click', () => {
+    gommaAttiva = !gommaAttiva;
+    document.body.classList.toggle('gomma', gommaAttiva);
+    $('gomma').setAttribute('aria-pressed', String(gommaAttiva));
+    document.querySelectorAll('#spessori button').forEach(b => b.setAttribute('aria-pressed', String(!gommaAttiva && +b.dataset.w === spessore)));
+  });
+
+  function svgPastello(p) {
+    if (p.gomma) return `<svg viewBox="0 0 36 112" aria-hidden="true"><rect x="3" y="30" width="30" height="80" rx="6" fill="#FF8FB0"/><rect x="3" y="12" width="30" height="26" rx="6" fill="#fff" stroke="#141414" stroke-width="2"/><rect x="3" y="58" width="30" height="8" fill="#141414" opacity=".2"/></svg>`;
+    return `<svg viewBox="0 0 36 112" aria-hidden="true"><path d="M18 2 L31 30 H5 Z" fill="#F4D7A8"/><path d="M18 2 L23.5 14 H12.5 Z" fill="currentColor"/><rect x="4" y="29" width="28" height="82" rx="4" fill="currentColor"/><rect x="4" y="42" width="28" height="7" fill="#141414" opacity=".22"/><rect x="4" y="94" width="28" height="7" fill="#141414" opacity=".22"/></svg>`;
+  }
+  function disegnaPastelli() {
+    $('pastelli').innerHTML = PASTELLI.map((p, i) => `<button class="pastello" style="--c:${p.c}" data-i="${i}" aria-pressed="${p === pastello}" aria-label="${p.n}">${svgPastello(p)}</button>`).join('');
+    $('pastelli').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { pastello = PASTELLI[+b.dataset.i]; disegnaPastelli(); }));
+  }
+  $('tuttiUguali').addEventListener('change', e => { tuttiUguali = e.target.checked; });
+
+  function cambiaModo(m) {
+    modo = m;
+    document.body.classList.toggle('colora', m === 'colora');
+    $('tabDisegna').setAttribute('aria-selected', String(m === 'disegna'));
+    $('tabColora').setAttribute('aria-selected', String(m === 'colora'));
+    $('pDisegna').hidden = m !== 'disegna';
+    $('pColora').hidden = m !== 'colora';
+    aggiorna();
+  }
+  $('tabDisegna').addEventListener('click', () => cambiaModo('disegna'));
+  $('tabColora').addEventListener('click', () => cambiaModo('colora'));
+
+  function ripristina(stato) { S = stato; ridisegna(); }
+  function annulla() { const s = indietro.pop(); if (!s) return; avanti.push(copia()); ripristina(s); }
+  function rifai() { const s = avanti.pop(); if (!s) return; indietro.push(copia()); ripristina(s); }
+  $('annulla').addEventListener('click', annulla);
+  $('rifai').addEventListener('click', rifai);
+  document.addEventListener('keydown', e => {
+    if (!(e.ctrlKey || e.metaKey)) return;
+    const k = e.key.toLowerCase();
+    if (k === 'z' && !e.shiftKey) { e.preventDefault(); annulla(); }
+    else if (k === 'y' || (k === 'z' && e.shiftKey)) { e.preventDefault(); rifai(); }
+  });
+  // Da capo senza finestre di conferma: si torna indietro con Annulla
+  $('cancella').addEventListener('click', () => {
+    if (!S.tratti.length && !S.colori.length) return;
+    salvaStoria(); S = { n: S.n, specchio: S.specchio, tratti: [], colori: [] }; ridisegna();
+  });
+
+  // ---------- Sorpresa: mandala casuale, con zone grandi da colorare ----------
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const scegli = arr => arr[Math.floor(Math.random() * arr.length)];
+
+  function sorpresa() {
+    salvaStoria();
+    const n = scegli([6, 8, 8, 12, 12]);
+    const H = Math.PI / n;                    // mezzo spicchio vero: il resto lo fa la simmetria
+    const W = 7, w = 5;                       // anelli e contorni / dettagli
+    const T = [];
+    // Ogni fascia ha "m" motivi per mezzo spicchio: più si va fuori, più motivi (come nei mandala veri).
+    // I motivi si disegnano rispetto a un asse locale: rot = angolo dell'asse, verso = +1 o -1 (specchiato), h = mezza larghezza locale.
+    let rot = 0, verso = 1, h = H;
+    const ang = a => rot + verso * a;
+    const XY = (r, a) => [r * Math.cos(ang(a)), r * Math.sin(ang(a))];
+    const P = (r, a) => { const [x, y] = XY(r, a); return f1(x) + ' ' + f1(y); };
+    const forma = (cmd, th, u0, s, ww = w) => {          // u lungo il raggio, v di lato: metà forma, l'altra la fa lo specchio
+      const t = ang(th), L = (u, v) => { const x = u0 + u * s, y = verso * v * s; return f1(x * Math.cos(t) - y * Math.sin(t)) + ' ' + f1(x * Math.sin(t) + y * Math.cos(t)); };
+      let d = '';
+      for (const c of cmd) d += c[0] + (c[0] === 'C' ? `${L(c[1], c[2])} ${L(c[3], c[4])} ${L(c[5], c[6])}` : L(c[1], c[2]));
+      T.push({ d, w: ww });
+    };
+    const FOGLIA = [['M', -1, 0], ['C', -.45, .62, .45, .62, 1, 0]];
+    const VENA = [['M', -.72, 0], ['L', .72, 0]];
+    const CUORE = [['M', -1, 0], ['C', -.35, .55, .3, 1.05, .72, .62], ['C', .95, .38, .85, .05, .5, 0]];
+    const GOCCIA = [['M', -1, 0], ['C', -.4, .3, .1, .65, .55, .6], ['C', .95, .55, 1, .25, 1, 0]];
+    const CERCHIO = [['M', -1, 0], ['C', -1, .55, -.55, 1, 0, 1], ['C', .55, 1, 1, .55, 1, 0]];
+    const anello = (r, ww = W) => T.push({ d: `M${f1(r)} 0A${f1(r)} ${f1(r)} 0 0 1 ${f1(r * Math.cos(H))} ${f1(r * Math.sin(H))}`, w: ww });
+    const largo = (u0, frac) => u0 * Math.sin(h) * frac;          // quanto spazio c'è di lato
+    const onda = (rm, A, fase) => {
+      const p = []; for (let i = 0; i <= 10; i++) { const t = i / 10; p.push(XY(rm + A * Math.cos(Math.PI * t + fase), h * t)); }
+      T.push({ d: curva(p), w });
+    };
+
+    const motivi = {
+      petali(r1, r2) {
+        const k = rnd(.75, 1), dr = r2 - r1;
+        T.push({ d: `M${P(r1, 0)}C${P(r1 + dr * .25, h * k)} ${P(r1 + dr * .85, h * k)} ${P(r2, 0)}`, w: W });
+        if (Math.random() < .5) T.push({ d: `M${P(r1, h)}C${P(r1 + dr * .2, h * (1 - k * .6))} ${P(r1 + dr * .55, h * (1 - k * .6))} ${P(r1 + dr * .66, h)}`, w });
+        else forma(VENA, 0, (r1 + r2) / 2, dr * .5);
+      },
+      festoni(r1, r2) {
+        const dr = r2 - r1;
+        T.push({ d: `M${P(r1, 0)}C${P(r1 + dr * .6, 0)} ${P(r2 - 6, h * .45)} ${P(r2 - 6, h)}`, w: W });
+        T.push({ d: `M${P(r1 + dr * .4, 0)}C${P(r1 + dr * .7, 0)} ${P(r2 - dr * .3, h * .5)} ${P(r2 - dr * .3, h)}`, w });
+      },
+      zigzag(r1, r2) {
+        T.push({ d: `M${P(r1, 0)}L${P(r2, h)}`, w: W });
+        if (Math.random() < .5) T.push({ d: `M${P(r1, h)}L${P(r2, 0)}`, w });
+        else forma(CERCHIO, 0, r1 + (r2 - r1) * .62, Math.min((r2 - r1) * .15, largo(r1 + (r2 - r1) * .62, .28)));
+      },
+      palline(r1, r2) {
+        const m = (r1 + r2) / 2, dr = r2 - r1;
+        forma(CERCHIO, 0, m, Math.min(dr * .36, largo(m, .6)));
+        if (Math.random() < .5) forma(CERCHIO, 0, m, Math.min(dr * .15, largo(m, .25)));
+        forma(CERCHIO, h, m, Math.min(dr * .14, largo(m, .25)));
+      },
+      celle(r1, r2) {
+        T.push({ d: `M${P(r1, h)}L${P(r2, h)}`, w: W });
+        const m = (r1 + r2) / 2;
+        forma(scegli([CUORE, GOCCIA, CERCHIO]), 0, m, Math.min((r2 - r1) * .32, largo(m, .5)));
+      },
+      gocce(r1, r2) {
+        const m = (r1 + r2) / 2, dr = r2 - r1;
+        forma(GOCCIA, h, m, Math.min(dr * .42, largo(m, 1)), W);
+        forma(CERCHIO, 0, r1 + dr * .65, Math.min(dr * .13, largo(r1 + dr * .65, .25)));
+      },
+      foglie(r1, r2) {
+        const m = (r1 + r2) / 2, s = Math.min((r2 - r1) * .45, largo(m, 1.3));
+        forma(FOGLIA, 0, m, s, W); forma(VENA, 0, m, s);
+      },
+      cuori(r1, r2) {
+        const m = (r1 + r2) / 2;
+        forma(CUORE, 0, m, Math.min((r2 - r1) * .42, largo(m, .75)), W);
+        forma(CERCHIO, h, m, Math.min((r2 - r1) * .11, largo(m, .2)));
+      },
+      onde(r1, r2) {
+        const m = (r1 + r2) / 2, A = (r2 - r1) * .28;
+        onda(m, A, 0); onda(m, A, Math.PI);
+      },
+      bordoPetali(r1, r2) {
+        T.push({ d: `M${P(r1, 0)}C${P(r1 + 15, h * .95)} ${P(r2 - 8, h * .5)} ${P(r2, 0)}`, w });
+      },
+      bordoArchi(r1, r2) {
+        T.push({ d: `M${P(r1, h)}C${P(r1 + 8, h * .5)} ${P(r2 - 4, h * .4)} ${P(r2, 0)}`, w });
+      }
+    };
+
+    // ripete un motivo m volte nel mezzo spicchio, ogni copia simmetrica sul suo asse
+    function fascia(nome, r1, r2, m) {
+      h = H / m;
+      for (let j = 0; 2 * j <= m; j++) {
+        rot = 2 * j * h;
+        const versi = rot < 1e-9 ? [1] : Math.abs(rot - H) < 1e-9 ? [-1] : [1, -1];
+        for (const v of versi) { verso = v; motivi[nome](r1, r2); }
+      }
+      rot = 0; verso = 1; h = H;
+    }
+    const quanti = (r1, r2) => Math.max(1, Math.min(4, Math.round(((r1 + r2) / 2) * H / ((r2 - r1) * .62))));
+
+    // centro
+    let r = rnd(95, 125);
+    const centro = scegli(['fiore', 'stella', 'sole']);
+    if (centro === 'fiore') {
+      anello(22, w);
+      const k = rnd(.8, 1.05);
+      T.push({ d: `M${P(22, 0)}C${P(22 + (r - 22) * .25, h * k)} ${P(22 + (r - 22) * .85, h * k)} ${P(r, 0)}`, w });
+    } else if (centro === 'stella') {
+      anello(20, w);
+      T.push({ d: `M${P(r * .42, h)}L${P(r * .96, 0)}`, w });
+    } else {
+      anello(32, w);
+      forma(CERCHIO, 0, (32 + r) / 2, Math.min((r - 32) * .3, largo((32 + r) / 2, .6)));
+    }
+    anello(r);
+
+    // fasce dal centro verso fuori
+    const nomi = ['petali', 'festoni', 'zigzag', 'palline', 'celle', 'gocce', 'foglie', 'cuori', 'onde'];
+    let prima = '';
+    while (r < 395) {
+      let r2 = Math.min(r + rnd(62, 92), 415);
+      if (415 - r2 < 45) r2 = 415;
+      let nome; do { nome = scegli(nomi); } while (nome === prima);
+      fascia(nome, r, r2, quanti(r, r2));
+      anello(r2);
+      prima = nome; r = r2;
+    }
+    // bordo: petali o archi fino al cerchio
+    fascia(scegli(['bordoPetali', 'bordoArchi']), r, 474, quanti(r, 474));
+
+    S = { n, specchio: true, tratti: T, colori: [] };
+    ridisegna();
+  }
+  $('sorpresa').addEventListener('click', sorpresa);
+
+  // ---------- avvio: riprende l'ultimo mandala ----------
+  try {
+    const s = JSON.parse(localStorage.getItem(CHIAVE) || 'null');
+    if (s && SPICCHI.includes(s.n) && Array.isArray(s.tratti)) {
+      S = { n: s.n, specchio: s.specchio !== false,
+            tratti: s.tratti.filter(t => t && typeof t.d === 'string' && +t.w > 0),
+            colori: Array.isArray(s.colori) ? s.colori.filter(c => c && isFinite(c.x) && isFinite(c.y)) : [] };
+      if ([4, 7, 11].includes(s.spessore)) spessore = s.spessore;
+    }
+  } catch (e) {}
+  impostaSpessore(spessore);
+  disegnaPastelli();
+  cambiaModo('disegna');
+  ridisegna();
+})();
+</script>
+</body>
+</html>
