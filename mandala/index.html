@@ -1201,6 +1201,9 @@ a.tasto{text-decoration:none}
   //   Square 8,5 × 8,5 in, file con abbondanza 8,75 × 8,75 in; abbondanza 0,125 in / 3,175 mm su ogni lato;
   //   margine di sicurezza 0,5 in / 12,7 mm; punto metallico: niente dorso e niente gutter.
   //   Copertina = un solo foglio retro + fronte (senza dorso) con la stessa abbondanza.
+  //   Verificato il 16/12/2026 sul calcolatore lulu.com/pricing (Square, 16 pagine, Saddle Stitch disponibile)
+  //   e sul suo "Custom Cover Template": 17,25 × 8,75 in (438,15 × 222,25 mm), "Saddle stitch - No Spine",
+  //   area codice a barre 92 × 32 mm in basso a destra del retro.
   const POLLICE = 25.4, ABB = 3.175, SICURO = 12.7, RIFILO = 8.5 * POLLICE;
   const LATO = RIFILO + 2 * ABB;                                    // 222,25 mm
   const COP_W = 2 * RIFILO + 2 * ABB, COP_H = LATO;                 // 438,15 × 222,25 mm
