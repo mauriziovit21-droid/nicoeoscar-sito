@@ -96,6 +96,41 @@ input[type=range]::-moz-range-track{height:8px;border-radius:10px;background:#ec
 input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--giallo);border:3px solid var(--nero)}
 .tasto.riga-intera{flex-direction:row;gap:8px;width:100%}
 
+/* scarica PDF (in testata) */
+.scarica{flex:none;display:inline-flex;align-items:center;gap:7px;font-family:var(--disp);font-weight:800;font-size:1.05rem;color:#fff;background:var(--nero);border:0;border-radius:999px;
+  padding:8px 18px 8px 14px;min-height:48px;cursor:pointer;box-shadow:0 4px 0 #000;touch-action:manipulation;transition:transform 120ms}
+.scarica svg{width:22px;height:22px;flex:none}
+.scarica:active{transform:translateY(3px);box-shadow:0 1px 0 #000}
+.scarica:disabled{opacity:.7;cursor:progress}
+
+/* finestra dopo lo scarico */
+.finestra{border:0;padding:0;background:transparent;width:min(560px,calc(100vw - 24px));max-width:none;max-height:none;overflow:visible;color:var(--nero)}
+.finestra::backdrop{background:rgb(20 20 20 / .55)}
+.finestra::before,.finestra::after{content:"";position:absolute;width:86px;height:26px;background:rgb(240 232 214 / .92);box-shadow:0 1px 2px rgb(0 0 0 / .12);top:-11px;z-index:2}
+.finestra::before{left:22px;transform:rotate(-6deg)} .finestra::after{right:22px;transform:rotate(5deg)}
+.finestra .dentro{position:relative;background:#fff;border-radius:6px;box-shadow:var(--ombra);padding:24px 20px 16px;max-height:calc(100dvh - 40px);overflow-y:auto;-webkit-user-select:text;user-select:text}
+.finestra h2{margin:0 36px 4px 0;font-family:var(--disp);font-weight:800;font-size:1.6rem;line-height:1.1}
+.finestra h3{margin:16px 0 8px;font-family:var(--disp);font-weight:800;font-size:1.08rem;line-height:1.2}
+.finestra p{margin:0}
+.finestra a{color:var(--blu);font-weight:800}
+.chiudi{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:2.5px solid var(--nero);background:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.chiudi svg{width:20px;height:20px}
+.libri{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.libro{display:flex;flex-direction:column;gap:3px;text-decoration:none;color:var(--nero)!important;font-family:var(--disp);font-weight:800;font-size:.95rem;line-height:1.1}
+.libro img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:4px;box-shadow:0 6px 12px -6px rgb(0 0 0 / .5);margin-bottom:4px}
+.libro small{font-family:var(--body);font-weight:700;font-size:.78rem;color:#666}
+.libro .amz{color:var(--blu)}
+.posta{margin-top:16px;background:#FFF6D6;border:2.5px dashed #e0b400;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.posta label.tit{font-family:var(--disp);font-weight:800;font-size:1.1rem;line-height:1.15}
+.posta .riga{flex-wrap:nowrap}
+.posta .campo{font-size:1.05rem;padding:10px 12px;min-width:0;flex:1}
+.posta .grande{flex:none;min-height:50px}
+.consenso{display:flex;gap:8px;align-items:flex-start;font-size:.85rem;font-weight:600;line-height:1.3}
+.consenso input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--blu)}
+.posta .err{color:var(--rosso);font-weight:800;font-size:.9rem}
+.posta .piccolo{font-size:.78rem;color:#666}
+.grazie{margin-top:16px!important;background:#E6F6EC;border-radius:14px;padding:14px;font-weight:800}
+
 /* orizzontale (tablet, PC): foglio a sinistra, pannello a destra */
 @media (orientation:landscape) and (min-width:700px){
   main{flex-direction:row;align-items:stretch;gap:14px;padding:0 14px calc(12px + env(safe-area-inset-bottom))}
@@ -104,6 +139,10 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 }
 @media (max-width:440px){
   .marchio span{display:none}
+  .scarica{padding:6px 13px 6px 10px;font-size:.98rem;min-height:44px}
+  .scarica .lungo{display:none}
+  .libri{gap:7px} .libro{font-size:.82rem}
+  .posta .riga{flex-wrap:wrap} .posta .grande{width:100%;justify-content:center}
   .tasto{min-width:44px;min-height:46px;padding:3px 7px}
   .etichetta{min-width:0;width:100%;margin-bottom:-4px;font-size:.8rem}
   .pannello{padding:8px;gap:8px}
@@ -127,6 +166,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 <header class="testa">
   <a class="marchio" href="/"><img src="../img/logo.png" alt=""><span>Nico e Oscar</span></a>
   <h1>Crea il tuo <span>mandala</span></h1>
+  <button class="scarica" id="scarica" aria-label="Scarica il PDF da stampare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10.5l5 5 5-5M4.5 20h15"/></svg><span class="etic">Scarica<span class="lungo"> PDF</span></span></button>
 </header>
 
 <main>
@@ -242,6 +282,29 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
     </div>
   </section>
 </main>
+
+<!-- dopo lo scarico: i libri su Amazon e l'email per altre tavole -->
+<dialog class="finestra" id="finestra" aria-labelledby="finTit">
+  <div class="dentro">
+    <button class="chiudi" id="chiudi" aria-label="Chiudi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <h2 id="finTit">Il tuo mandala è pronto!</h2>
+    <p>Stampalo su un foglio A4 e coloralo con i pastelli. Il PDF non si è aperto? <a id="riscarica" href="#" target="_blank" rel="noopener">Scaricalo di nuovo</a></p>
+    <h3>Tanti altri disegni nei libri di Nico e Oscar</h3>
+    <div class="libri">
+      <a class="libro" href="https://www.amazon.it/dp/B0HQWHZ7RF?tag=nicoeoscar-21" target="_blank" rel="noopener"><img src="../img/cop/mandala_s.jpg" alt="Copertina del libro I mandala del cantiere" width="160" height="160" loading="lazy">I mandala del cantiere<small>6-10 anni · <span class="amz">su Amazon</span></small></a>
+      <a class="libro" href="https://www.amazon.it/dp/B0HVWTXHGJ?tag=nicoeoscar-21" target="_blank" rel="noopener"><img src="../img/cop/unicorni_s.jpg" alt="Copertina del libro Rebecca e il castello degli unicorni" width="160" height="160" loading="lazy">Rebecca e il castello degli unicorni<small>3-8 anni · <span class="amz">su Amazon</span></small></a>
+      <a class="libro" href="https://www.amazon.it/dp/B0HLLR336K?tag=nicoeoscar-21" target="_blank" rel="noopener"><img src="../img/cop/casa_s.jpg" alt="Copertina del libro Costruiamo una casa" width="160" height="160" loading="lazy">Costruiamo una casa<small>3-8 anni · <span class="amz">su Amazon</span></small></a>
+    </div>
+    <form class="posta" id="formEmail" novalidate>
+      <label class="tit" for="email">Lasciami la tua email e ti mando altre tavole gratis</label>
+      <div class="riga"><input class="campo" id="email" type="email" autocomplete="email" inputmode="email" placeholder="nome@esempio.it"><button class="tasto grande" type="submit">Mandamele</button></div>
+      <label class="consenso"><input type="checkbox" id="consenso"><span>Ho letto l'<a href="../privacy.html" target="_blank">informativa privacy</a> e voglio ricevere le tavole e le novità di Nico e Oscar.</span></label>
+      <p class="err" id="errore" role="alert" hidden></p>
+      <p class="piccolo">Al massimo una email al mese. Puoi cancellarti quando vuoi.</p>
+    </form>
+    <p class="grazie" id="grazie" role="status" hidden>Grazie! Controlla la posta: ti arriva subito un disegno di Nico e Oscar da stampare.</p>
+  </div>
+</dialog>
 
 <script>
 (() => {
@@ -967,6 +1030,103 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
     ridisegna();
   }
   $('sorpresa').addEventListener('click', sorpresa);
+
+  // ---------- passo 5: PDF A4 in bianco e nero, vettoriale, da stampare ----------
+  // librerie (MIT) caricate solo al primo scarico: jsPDF + svg2pdf.js, in /assets/js/
+  const caricaJs = src => new Promise((ok, ko) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = ko; document.head.appendChild(s); });
+  let librerie = null, logoDati = null, ultimoPdf = '';
+  const ISCRITTO = 'nicoeoscar-iscritto';
+
+  // la pagina intera in millimetri: mandala largo 186 mm, in fondo logo + "Nico e Oscar • nicoeoscar.it"
+  function svgStampa() {
+    const D = 186, cx = 105, cy = 138, k = D / 966;                 // 966 = cerchio r 480 + bordo
+    const nero = 'fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round"';
+    let copieS = '';
+    for (const t of trasformazioni()) {                             // le copie diventano gruppi veri (niente <use>)
+      const r = `rotate(${f1(t.a * 180 / Math.PI)})`;
+      if (modello.childElementCount) copieS += `<g transform="${r}${t.m ? ' scale(1,-1)' : ''}">${modello.innerHTML}</g>`;
+      if (!t.m && modelloR.childElementCount) copieS += `<g transform="${r}">${modelloR.innerHTML}</g>`;
+    }
+    const buco = $('bucoNome').getAttribute('d'), L = $('nomeLayer');
+    // al posto della maschera: il nastro del nome è bianco e copre le linee
+    const nome = L.childElementCount ? (buco ? `<path fill="#fff" stroke="none" fill-rule="evenodd" d="${buco}"/>` : '') +
+      `<g fill="${L.getAttribute('fill') || 'none'}" stroke="#000" stroke-linejoin="round" stroke-linecap="round">${L.innerHTML}</g>` : '';
+    let piede = '';
+    const yb = 284, lato = 13;
+    if (FONT) {
+      const { glifi, w } = glifiDi('Nico e Oscar • nicoeoscar.it'), h = 3.6 / FONT.cap, tw = w * h;
+      const x0 = cx - (lato + 3 + tw) / 2;
+      if (logoDati) piede += `<image href="${logoDati}" xlink:href="${logoDati}" x="${f1(x0)}" y="${yb - lato + 1.5}" width="${lato}" height="${lato}"/>`;
+      piede += `<g fill="#000" transform="translate(${(x0 + lato + 3).toFixed(2)} ${yb - 3.3}) scale(${h.toFixed(5)})">` + glifi.map(g => `<path transform="translate(${g.x} 0)" d="${g.d}"/>`).join('') + '</g>';
+    }
+    return (`<svg xmlns="${NS}" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 210 297" width="210" height="297">` +
+      `<defs><clipPath id="stTaglio"><circle r="480"/></clipPath></defs>` +
+      `<g transform="translate(${cx} ${cy}) scale(${k.toFixed(5)})">` +
+      `<g clip-path="url(#stTaglio)"><g ${nero}>${copieS}</g></g><g ${nero}>${$('alCentro').innerHTML}</g>${nome}` +
+      `<circle r="480" fill="none" stroke="#000" stroke-width="6"/></g>${piede}</svg>`).replace(/#141414/g, '#000');
+  }
+
+  async function scaricaPdf() {
+    const b = $('scarica'), et = b.querySelector('.etic'), prima = et.innerHTML;
+    if (b.disabled) return;
+    b.disabled = true; et.textContent = 'Preparo…';
+    let box = null;
+    try {
+      librerie = librerie || caricaJs('../assets/js/jspdf.umd.min.js').then(() => caricaJs('../assets/js/svg2pdf.umd.min.js'));
+      await librerie;
+      if (!logoDati) logoDati = await fetch('logo_pdf.jpg').then(r => r.blob()).then(bl => new Promise(ok => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.onerror = () => ok(null); fr.readAsDataURL(bl); })).catch(() => null);
+      box = document.createElement('div');
+      box.style.cssText = 'position:fixed;left:-3000px;top:0;width:210px;height:297px;overflow:hidden;pointer-events:none';
+      box.innerHTML = svgStampa();
+      document.body.appendChild(box);
+      const el = box.firstElementChild;
+      el.querySelectorAll('[display="none"]').forEach(n => n.remove());   // timbri al centro: già in #alCentro
+      const doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait', compress: true });
+      doc.setProperties({ title: 'Il mio mandala da colorare', author: 'Nico e Oscar · nicoeoscar.it', creator: 'nicoeoscar.it/mandala' });
+      await doc.svg(el, { x: 0, y: 0, width: 210, height: 297 });
+      if (ultimoPdf) URL.revokeObjectURL(ultimoPdf);
+      ultimoPdf = URL.createObjectURL(doc.output('blob'));
+      const chi = S.nome && S.nome.t.trim() ? S.nome.t.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') : '';
+      const file = `mandala${chi ? '-' + chi : ''}-nico-e-oscar.pdf`;
+      const a = document.createElement('a'); a.href = ultimoPdf; a.download = file; document.body.appendChild(a); a.click(); a.remove();
+      $('riscarica').href = ultimoPdf; $('riscarica').download = file;
+      apriFinestra();
+      et.innerHTML = prima;
+    } catch (e) {
+      librerie = null; et.textContent = 'Riprova';
+      setTimeout(() => { et.innerHTML = prima; }, 2500);
+    } finally {
+      if (box) box.remove();
+      b.disabled = false;
+    }
+  }
+  $('scarica').addEventListener('click', scaricaPdf);
+
+  function apriFinestra() {
+    let iscritto = false; try { iscritto = !!localStorage.getItem(ISCRITTO); } catch (e) {}
+    $('formEmail').hidden = iscritto; $('grazie').hidden = true; $('errore').hidden = true;
+    const f = $('finestra');
+    if (typeof f.showModal === 'function') { if (!f.open) f.showModal(); } else f.setAttribute('open', '');
+    $('chiudi').focus();
+  }
+  const chiudiFinestra = () => { const f = $('finestra'); if (typeof f.close === 'function') f.close(); else f.removeAttribute('open'); };
+  $('chiudi').addEventListener('click', chiudiFinestra);
+  $('finestra').addEventListener('click', e => { if (e.target === $('finestra')) chiudiFinestra(); });
+
+  // email: stesso modulo MailerLite del sito (benvenuto con il disegno gratis)
+  const ML_URL = 'https://assets.mailerlite.com/jsonp/2713111/forms/201331459913418250/subscribe';
+  $('formEmail').addEventListener('submit', ev => {
+    ev.preventDefault();
+    const err = $('errore'), email = $('email');
+    err.hidden = true;
+    const v = email.value.trim();
+    if (!v || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { err.textContent = 'Scrivi un indirizzo email giusto, per favore.'; err.hidden = false; email.focus(); return; }
+    if (!$('consenso').checked) { err.textContent = 'Spunta la casella della privacy per continuare.'; err.hidden = false; return; }
+    const dati = new FormData(); dati.append('fields[email]', v); dati.append('ml-submit', '1'); dati.append('anticsrf', 'true');
+    fetch(ML_URL, { method: 'POST', body: dati, mode: 'no-cors' }).catch(() => {});
+    try { localStorage.setItem(ISCRITTO, '1'); } catch (e) {}
+    $('formEmail').hidden = true; $('grazie').hidden = false;
+  });
 
   // ---------- avvio: riprende l'ultimo mandala ----------
   try {
