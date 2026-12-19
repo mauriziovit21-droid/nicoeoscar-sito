@@ -203,6 +203,20 @@ a.tasto{text-decoration:none}
 .consenso input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--blu)}
 .posta .err{color:var(--rosso);font-weight:800;font-size:.9rem}
 .posta .piccolo{font-size:.78rem;color:#666}
+/* ordine del libretto stampato */
+.ordina{margin-top:8px;background:#fff;border:2.5px solid var(--nero);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px;box-shadow:4px 4px 0 var(--nero)}
+.ordina b{font-family:var(--disp);font-weight:800;font-size:1.08rem;line-height:1.15}
+.ordina p{margin:0;font-weight:600;font-size:.88rem;line-height:1.3;color:#333}
+.ordina small{font-weight:700;font-size:.78rem;color:#555;line-height:1.3}
+.ordina #ordina{background:var(--verde);color:#fff;border-color:var(--nero)}
+.ord-cosa{font-weight:700;margin-top:4px!important}
+.ord-punti{margin:12px 0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.95rem;line-height:1.3}
+.ord-ok{margin:4px 0 12px}
+#finOrdine .err{color:var(--rosso);font-weight:800;font-size:.9rem;margin:0 0 10px}
+#finOrdine .piccolo{font-size:.76rem;color:#666;margin-top:10px;line-height:1.35}
+#ordPaga{background:var(--verde);color:#fff}
+#grCodice{font-family:var(--disp);font-weight:800;font-size:1.15rem;background:#E6F6EC;border-radius:12px;padding:10px 12px;margin:10px 0 12px}
+#finGrazie p+p{margin-top:10px}
 .grazie{margin-top:16px!important;background:#E6F6EC;border-radius:14px;padding:14px;font-weight:800}
 
 /* orizzontale (tablet, PC): foglio a sinistra, pannello a destra */
@@ -372,6 +386,12 @@ a.tasto{text-decoration:none}
         <p class="consiglio piccola" style="margin:0">Stampa fronte-retro girando sul lato corto, tieni i fogli in ordine, piegali a metà tutti insieme e pinzali sulla piega.</p>
         <a class="tasto riga-intera" id="libInterno" href="#" target="_blank" rel="noopener">Scarica le pagine</a>
         <a class="tasto riga-intera" id="libCopertina" href="#" target="_blank" rel="noopener">Scarica la copertina</a>
+        <div class="ordina" id="ordinaBox" hidden>
+          <b>Lo vuoi stampato e spedito a casa?</b>
+          <p>Libretto quadrato 21,6 cm, copertina a colori lucida, pagine bianche da colorare, punti metallici.</p>
+          <button class="tasto grande riga-intera" id="ordina" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></svg>Ordinalo stampato · 19,90 €</button>
+          <small>Spedizione compresa · solo in Italia · arriva in circa 4-5 settimane</small>
+        </div>
       </div>
       <p class="consiglio piccola">Escono 3 file: uno A4 da stampare a casa e due (pagine e copertina) da dare alla tipografia o da caricare su Lulu, per un libretto quadrato 21,6 × 21,6 cm con i punti metallici, già con i 3 mm di abbondanza per il taglio.</p>
     </div>
@@ -419,6 +439,36 @@ a.tasto{text-decoration:none}
       <p class="piccolo">Al massimo una email al mese. Puoi cancellarti quando vuoi.</p>
     </form>
     <p class="grazie" id="grazie" role="status" hidden>Grazie! Controlla la posta: ti arriva subito un disegno di Nico e Oscar da stampare.</p>
+  </div>
+</dialog>
+
+<!-- ordine del libretto stampato: riepilogo, condizioni e pagamento -->
+<dialog class="finestra" id="finOrdine" aria-labelledby="ordTit">
+  <div class="dentro">
+    <button class="chiudi" id="ordChiudi" aria-label="Chiudi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <h2 id="ordTit">Il tuo libretto stampato</h2>
+    <p class="ord-cosa" id="ordCosa"></p>
+    <ul class="ord-punti">
+      <li><b>19,90 €</b> tutto compreso, spedizione in Italia inclusa</li>
+      <li>Lo stampiamo <b>esattamente come il PDF</b>: prima di ordinare <a id="ordGuarda" href="#" target="_blank" rel="noopener">guarda le pagine</a></li>
+      <li>Arriva per posta in <b>circa 4-5 settimane</b></li>
+      <li>Paghi con <b>PayPal</b> o con la carta (anche senza conto PayPal); l'indirizzo di spedizione lo confermi su PayPal</li>
+    </ul>
+    <label class="consenso ord-ok"><input type="checkbox" id="ordAccetto"><span>Sono maggiorenne, ho controllato le pagine e accetto le <a href="condizioni.html" target="_blank">condizioni di vendita</a>. So che un libretto personalizzato non si può restituire, salvo difetti di stampa o danni nella spedizione.</span></label>
+    <p class="err" id="ordErrore" role="alert" hidden></p>
+    <button class="tasto grande riga-intera" id="ordPaga" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="10" width="18" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></svg><span id="ordPagaTesto">Vai al pagamento sicuro</span></button>
+    <p class="piccolo">Venditore: <span id="ordVenditore"></span> · <a href="condizioni.html" target="_blank">condizioni</a> · <a href="../privacy.html" target="_blank">privacy</a></p>
+  </div>
+</dialog>
+
+<!-- ritorno dal pagamento -->
+<dialog class="finestra" id="finGrazie" aria-labelledby="grTit">
+  <div class="dentro">
+    <button class="chiudi" id="grChiudi" aria-label="Chiudi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <h2 id="grTit">Grazie! Ordine ricevuto</h2>
+    <p id="grCodice"></p>
+    <p>PayPal ti manda una email con la ricevuta del pagamento. Noi stampiamo il libretto e lo spediamo all'indirizzo che hai scritto: arriva in <b>circa 4-5 settimane</b>.</p>
+    <p>Per qualsiasi cosa scrivi a <a href="mailto:info@nicoeoscar.it">info@nicoeoscar.it</a> indicando il codice dell'ordine.</p>
   </div>
 </dialog>
 
@@ -1568,10 +1618,14 @@ a.tasto{text-decoration:none}
       const casa = await libroCasa(prop, pagine, copertinaSvg(t, fronte), copertinaSvg(t, ''));
       pdfLib.forEach(u => URL.revokeObjectURL(u)); pdfLib.length = 0;
       const chi = nomeFile(t) || 'nico-e-oscar';
-      for (const [id, d, file] of [['libCasa', casa, `libretto-mandala-${chi}-stampa-a-casa-A4.pdf`], ['libInterno', doc, `libretto-mandala-${chi}-pagine.pdf`], ['libCopertina', cop, `libretto-mandala-${chi}-copertina.pdf`]]) {
-        const u = URL.createObjectURL(d.output('blob')); pdfLib.push(u);
+      const blobPagine = doc.output('blob'), blobCop = cop.output('blob');
+      for (const [id, bl, file] of [['libCasa', casa.output('blob'), `libretto-mandala-${chi}-stampa-a-casa-A4.pdf`], ['libInterno', blobPagine, `libretto-mandala-${chi}-pagine.pdf`], ['libCopertina', blobCop, `libretto-mandala-${chi}-copertina.pdf`]]) {
+        const u = URL.createObjectURL(bl); pdfLib.push(u);
         $(id).href = u; $(id).download = file;
       }
+      // per l'ordine stampato: proprio questi file (le pagine «a sorpresa» cambiano a ogni creazione)
+      ultimoLib = { pagine: blobPagine, copertina: blobCop, firma: firmaLib(), npagine: pagine.length, titolo: t ? `I mandala di ${t}` : 'I miei mandala' };
+      $('ordinaBox').hidden = !ordineAttivo();
       $('libInterno').textContent = `Scarica le pagine (${pagine.length})`;
       $('libPronto').hidden = false;
       conta('mandala-libretto', 'Ha creato il libretto');
@@ -1583,6 +1637,91 @@ a.tasto{text-decoration:none}
     }
   }
   $('libCrea').addEventListener('click', creaLibretto);
+
+  // ---------- passo 7: ordine del libretto stampato ----------
+  //   1) i 2 PDF per Lulu vanno nel Drive di Maurizio (Google Apps Script, vedi sito/ordini_mandala/)
+  //   2) poi si paga su PayPal («Acquista ora») con il codice nel nome dell'articolo e nel campo custom
+  //   3) PayPal torna su ?ordine=grazie; Maurizio ordina su Lulu con spedizione all'indirizzo PayPal
+  const ORDINE = {
+    upload: 'https://script.google.com/macros/s/AKfycbx-hEH9ir3r4tvYCX8CQ72KaudrwsB63PN3vD6WXWjtXbGN27J0K4HkRrXqQrGs45ImpA/exec',  // Apps Script «Ordini libretti mandala» (account maurizio.vit21)
+    paypal: 'B6ZAUYETGTU6C', // codice commerciante PayPal di Maurizio (Impostazioni › Informazioni sul conto), non la password
+    venditore: 'Maurizio Vit · Via Roncade 4, 30026 Lugugnana di Portogruaro (VE)'
+  };
+  const PROVA_ORDINE = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&]provaordine/.test(location.search);
+  const CHIAVE_ORD = 'nicoeoscar-mandala-ordine';
+  let ultimoLib = null;
+  function ordineAttivo() { return PROVA_ORDINE || !!(ORDINE.upload && ORDINE.paypal); }
+  function urlPaypal(codice) {
+    const q = new URLSearchParams({ cmd: '_xclick', business: ORDINE.paypal, item_name: `Libretto mandala personalizzato stampato (${codice})`,
+      item_number: codice, custom: codice, amount: '19.90', currency_code: 'EUR', quantity: '1', no_shipping: '2', no_note: '1', lc: 'IT', charset: 'utf-8',
+      return: 'https://nicoeoscar.it/mandala/?ordine=grazie', cancel_return: 'https://nicoeoscar.it/mandala/?ordine=annullato', rm: '1' });
+    return 'https://www.paypal.com/cgi-bin/webscr?' + q.toString();
+  }
+  function firmaLib() { try { return JSON.stringify(LIB); } catch (e) { return String(Math.random()); } }
+  function codiceOrdine() {
+    const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r = crypto.getRandomValues(new Uint8Array(6));
+    return 'NEO-' + Array.from(r, x => A[x % A.length]).join('');
+  }
+  const base64 = blob => new Promise((ok, no) => {
+    const fr = new FileReader();
+    fr.onload = () => ok(String(fr.result).split(',')[1] || '');
+    fr.onerror = () => no(fr.error);
+    fr.readAsDataURL(blob);
+  });
+  const apri = id => { const f = $(id); if (typeof f.showModal === 'function') { if (!f.open) f.showModal(); } else f.setAttribute('open', ''); };
+  const chiudi = id => { const f = $(id); if (typeof f.close === 'function') f.close(); else f.removeAttribute('open'); };
+  const erroreOrd = t => { const e = $('ordErrore'); e.textContent = t; e.hidden = !t; };
+
+  $('ordina').addEventListener('click', () => {
+    if (!ultimoLib) return;
+    $('ordCosa').textContent = `«${ultimoLib.titolo}» · ${ultimoLib.npagine} pagine + copertina`;
+    $('ordGuarda').href = $('libInterno').href;
+    $('ordVenditore').textContent = ORDINE.venditore;
+    $('ordAccetto').checked = false; erroreOrd('');
+    $('ordPagaTesto').textContent = 'Vai al pagamento sicuro'; $('ordPaga').disabled = false;
+    apri('finOrdine'); $('ordChiudi').focus();
+    conta('mandala-ordine-apre', 'Ha aperto l\'ordine stampato');
+  });
+  $('ordChiudi').addEventListener('click', () => chiudi('finOrdine'));
+  $('finOrdine').addEventListener('click', e => { if (e.target === $('finOrdine')) chiudi('finOrdine'); });
+
+  $('ordPaga').addEventListener('click', async () => {
+    const b = $('ordPaga'), et = $('ordPagaTesto');
+    if (b.disabled || !ultimoLib) return;
+    erroreOrd('');
+    if (!$('ordAccetto').checked) { erroreOrd('Spunta la casella per continuare.'); return; }
+    if (ultimoLib.firma !== firmaLib()) { erroreOrd('Hai cambiato il libretto dopo aver creato i PDF: chiudi e tocca di nuovo «Crea i PDF per la stampa».'); return; }
+    b.disabled = true; et.textContent = 'Invio il tuo libretto…';
+    const codice = codiceOrdine();
+    try {
+      if (PROVA_ORDINE) await new Promise(r => setTimeout(r, 900));
+      else {
+        const corpo = JSON.stringify({ codice, titolo: ultimoLib.titolo, npagine: ultimoLib.npagine,
+          pagine: await base64(ultimoLib.pagine), copertina: await base64(ultimoLib.copertina) });
+        const r = await fetch(ORDINE.upload, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: corpo });
+        const j = await r.json();
+        if (!j || !j.ok) throw new Error(j && j.err || 'invio');
+      }
+      try { localStorage.setItem(CHIAVE_ORD, JSON.stringify({ codice, titolo: ultimoLib.titolo, quando: Date.now() })); } catch (e) {}
+      conta('mandala-ordine-paga', 'Libretto caricato, va al pagamento');
+      et.textContent = 'Apro il pagamento…';
+      location.href = PROVA_ORDINE ? '?ordine=grazie&provaordine=1'
+        : urlPaypal(codice);
+    } catch (e) {
+      erroreOrd('Non sono riuscito a inviare il libretto. Controlla la connessione e riprova: non ti è stato addebitato nulla.');
+      et.textContent = 'Riprova'; b.disabled = false;
+    }
+  });
+
+  // ritorno da PayPal: ?ordine=grazie
+  $('grChiudi').addEventListener('click', () => chiudi('finGrazie'));
+  if (/[?&]ordine=grazie/.test(location.search)) {
+    let o = null; try { o = JSON.parse(localStorage.getItem(CHIAVE_ORD) || 'null'); } catch (e) {}
+    $('grCodice').textContent = o && o.codice ? `Codice ordine: ${o.codice}` : 'Il pagamento è andato a buon fine.';
+    history.replaceState(null, '', location.pathname + (PROVA_ORDINE ? '?provaordine=1' : ''));
+    setTimeout(() => { apri('finGrazie'); $('grChiudi').focus(); }, 300);
+    conta('mandala-ordine-grazie', 'Tornato dal pagamento');
+  }
 
   // ---------- avvio: riprende l'ultimo mandala ----------
   try {
