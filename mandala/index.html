@@ -38,11 +38,12 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px;padding:0 10
 
 /* il foglio con lo scotch */
 .palco{flex:1;min-height:0;min-width:0;display:grid;place-items:center;container-type:size;padding:14px 4px 4px}
-.foglio{position:relative;width:calc(min(100cqw,100cqh) - 18px);aspect-ratio:1;background:var(--carta);box-shadow:var(--ombra);border-radius:4px;padding:1.6%}
+.foglio{position:relative;width:calc(min(100cqw,100cqh) - 18px);height:calc(min(100cqw,100cqh) - 18px);flex:none;background:var(--carta);box-shadow:var(--ombra);border-radius:4px;padding:1.6%}
 .foglio::before,.foglio::after{content:"";position:absolute;width:86px;height:26px;background:rgb(240 232 214 / .86);box-shadow:0 1px 2px rgb(0 0 0 / .12);top:-12px;z-index:3}
 .foglio::before{left:18px;transform:rotate(-7deg)} .foglio::after{right:18px;transform:rotate(6deg)}
 .area{position:relative;width:100%;height:100%}
 #colori,#tavola{position:absolute;inset:0;width:100%;height:100%;display:block}
+#colori{object-fit:contain}   /* i colori restano sotto le linee anche se il riquadro non è quadrato (Safari/iPad) */
 #tavola{touch-action:none;cursor:crosshair}
 body.colora #tavola{cursor:pointer}
 body.gomma #tavola{cursor:cell}
