@@ -107,6 +107,32 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 body.libretto .foglio{visibility:hidden}            /* resta al suo posto: serve per misurare i nomi del PDF */
 body.libretto #comandi{display:none}
 body.libretto #scarica{visibility:hidden}
+body.libretto #invitoLib{display:none}
+/* riquadro libretto sotto gli strumenti: «Metti nel libretto» + «Apri» */
+.invito-lib{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font-family:var(--disp);color:var(--nero);background:#FFF6D6;
+  border:2.5px dashed #e0b400;border-radius:16px;padding:10px 12px;cursor:pointer;touch-action:manipulation;transition:transform 120ms}
+button.invito-lib:active,.invito-lib .metti:active{transform:scale(.98)}
+div.invito-lib{cursor:default;padding:8px;gap:8px}
+.invito-lib .metti{flex:1;min-width:0;display:flex;align-items:center;gap:10px;text-align:left;font-family:var(--disp);color:var(--nero);background:none;border:0;padding:2px;cursor:pointer;touch-action:manipulation;transition:transform 120ms}
+.invito-lib .metti:not(:disabled){background:var(--giallo);border:2.5px solid var(--nero);border-radius:13px;padding:5px 8px;box-shadow:0 3px 0 var(--nero)}
+.invito-lib .metti:not(:disabled) .ico{background:#fff;width:40px;height:40px}
+.invito-lib .metti:not(:disabled) small{color:#3a3000}
+.invito-lib .metti:not(:disabled):active{transform:translateY(2px);box-shadow:0 1px 0 var(--nero)}
+.invito-lib .metti:disabled{cursor:default}
+.invito-lib .metti:disabled .ico{background:#fff;border-color:#bbb}
+.invito-lib .metti:disabled .ico svg{opacity:.45}
+.invito-lib .apri{flex:none;font-family:var(--disp);font-weight:800;font-size:.95rem;color:var(--nero);background:#fff;border:2.5px solid var(--nero);border-radius:12px;
+  min-height:46px;padding:0 10px 0 12px;display:flex;align-items:center;gap:2px;cursor:pointer;touch-action:manipulation}
+.invito-lib .apri svg{width:18px;height:18px}
+.invito-lib.fatto{animation:fatto 600ms ease-out}
+@keyframes fatto{0%{background:#C9F2D9}100%{background:#FFF6D6}}
+@media (prefers-reduced-motion:reduce){.invito-lib.fatto{animation:none}}
+.invito-lib .ico{flex:none;width:46px;height:46px;border-radius:12px;background:var(--giallo);border:2.5px solid var(--nero);display:grid;place-items:center}
+.invito-lib .ico svg{width:28px;height:28px}
+.invito-lib b{display:block;font-weight:800;font-size:1.08rem;line-height:1.15}
+.invito-lib small{display:block;font-family:var(--body);font-weight:700;font-size:.82rem;line-height:1.25;color:#555;margin-top:2px}
+.invito-lib .freccia{margin-left:auto;flex:none;width:22px;height:22px}
+.fin-lib{margin-top:16px;display:flex}
 .scheda{position:relative}
 .bollino{position:absolute;top:-8px;right:-6px;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:var(--rosso);color:#fff;border:2px solid #fff;font-family:var(--disp);font-size:.78rem;display:grid;place-items:center}
 .due-tasti{flex-wrap:nowrap}
@@ -357,6 +383,14 @@ a.tasto{text-decoration:none}
       <span class="vuoto"></span>
       <button class="tasto grande" id="sorpresa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.8 6.2 20l1.4-6.4L2.7 9.2l6.5-.7z"/></svg>Sorpresa!</button>
     </div>
+
+    <div class="invito-lib" id="invitoLib">
+      <button class="metti" id="mettiLib" type="button">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/><path d="M16.5 9.5v5M14 12h5" stroke-width="2.6"/></svg></span>
+        <span><b id="mettiLibTit">Metti nel libretto</b><small id="mettiLibSotto">Raccogli i tuoi mandala in un libretto col nome in copertina</small></span>
+      </button>
+      <button class="apri" id="vaiLibretto" type="button" aria-label="Apri il libretto">Apri<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
   </section>
 </main>
 
@@ -366,6 +400,11 @@ a.tasto{text-decoration:none}
     <button class="chiudi" id="chiudi" aria-label="Chiudi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     <h2 id="finTit">Il tuo mandala è pronto!</h2>
     <p>Stampalo su un foglio A4 e coloralo con i pastelli. Il PDF non si è aperto? <a id="riscarica" href="#" target="_blank" rel="noopener">Scaricalo di nuovo</a></p>
+    <div class="fin-lib"><button class="invito-lib" id="finLibretto" type="button">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/></svg></span>
+      <span><b>Mettilo in un libretto!</b><small>Raccogli i tuoi mandala in un libretto col nome in copertina</small></span>
+      <svg class="freccia" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+    </button></div>
     <h3>Tanti altri disegni nei libri di Nico e Oscar</h3>
     <div class="libri">
       <a class="libro" href="https://www.amazon.it/dp/B0HQWHZ7RF?tag=nicoeoscar-21" target="_blank" rel="noopener"><img src="../img/cop/mandala_s.jpg" alt="Copertina del libro I mandala del cantiere" width="160" height="160" loading="lazy">I mandala del cantiere<small>6-10 anni · <span class="amz">su Amazon</span></small></a>
@@ -389,6 +428,7 @@ a.tasto{text-decoration:none}
   const $ = id => document.getElementById(id);
   const svg = $('tavola'), modello = $('modello'), copie = $('copie'), guide = $('guide');
   const CHIAVE = 'nicoeoscar-mandala-v2';
+  var libPronta = false;                       // diventa true quando il libretto (più sotto) è caricato
   const SPICCHI = [4, 6, 8, 12];
   const PASTELLI = [
     {c:'#1E5BFF',n:'Blu'},{c:'#FFC400',n:'Giallo'},{c:'#F0412A',n:'Rosso'},{c:'#19A55A',n:'Verde'},{c:'#FF7A1A',n:'Arancio'},
@@ -576,6 +616,7 @@ a.tasto{text-decoration:none}
     $('annulla').disabled = !indietro.length;
     $('rifai').disabled = !avanti.length;
     mostraSelezione();
+    if (libPronta) aggiornaInvito();
     try { localStorage.setItem(CHIAVE, JSON.stringify({ ...S, spessore })); } catch (e) {}
   }
 
@@ -844,6 +885,7 @@ a.tasto{text-decoration:none}
   $('tabTimbri').addEventListener('click', () => cambiaModo('timbri'));
   $('tabNome').addEventListener('click', () => cambiaModo('nome'));
   $('tabLibretto').addEventListener('click', () => cambiaModo('libretto'));
+  $('vaiLibretto').addEventListener('click', () => { cambiaModo('libretto'); window.scrollTo(0, 0); });
 
   // ---------- nome del bambino ----------
   // S.nome = { t: testo, dove: 'centro' | 'cima' | 'giro', stile: 'contorno' | 'pieno', g: grandezza, r: raggio della riga di base }
@@ -1228,6 +1270,7 @@ a.tasto{text-decoration:none}
   }
   const chiudiFinestra = () => { const f = $('finestra'); if (typeof f.close === 'function') f.close(); else f.removeAttribute('open'); };
   $('chiudi').addEventListener('click', chiudiFinestra);
+  $('finLibretto').addEventListener('click', () => { chiudiFinestra(); cambiaModo('libretto'); window.scrollTo(0, 0); });
   $('finestra').addEventListener('click', e => { if (e.target === $('finestra')) chiudiFinestra(); });
 
   // email: stesso modulo MailerLite del sito (benvenuto con il disegno gratis)
@@ -1352,15 +1395,41 @@ a.tasto{text-decoration:none}
       return c.toDataURL('image/jpeg', .75);
     } catch (e) { return ''; } finally { URL.revokeObjectURL(url); }
   }
-  $('libAggiungi').addEventListener('click', async () => {
-    if (!S.tratti.length || $('libAggiungi').disabled) return;
+  // mette nel libretto il mandala sul foglio (o aggiorna quello riaperto); false se la memoria è piena
+  async function mettiNelLibretto() {
     const dati = { n: S.n, specchio: S.specchio, tratti: S.tratti.slice(), nome: S.nome, mini: await miniatura() };
     const ia = LIB.mandala.findIndex(m => m.id === aperto), prima = LIB.mandala.slice();
     if (ia >= 0) LIB.mandala[ia] = { ...LIB.mandala[ia], ...dati };
     else LIB.mandala.push({ ...dati, id: nuovoId() });
-    if (!salvaLib()) { LIB.mandala = prima; $('libConto').textContent = 'La memoria del tablet è piena: togli qualche mandala.'; return; }
-    aperto = null; cambiato();
+    if (!salvaLib()) { LIB.mandala = prima; return false; }
+    aperto = null; cambiato(); aggiornaInvito();
+    return true;
+  }
+  $('libAggiungi').addEventListener('click', async () => {
+    if (!S.tratti.length || $('libAggiungi').disabled) return;
+    if (!await mettiNelLibretto()) $('libConto').textContent = 'La memoria del tablet è piena: togli qualche mandala.';
   });
+  // riquadro sotto gli strumenti: stesso controllo del tasto giallo del Libretto, con parole più corte
+  function aggiornaInvito() {
+    const p = posti(), n = LIB.mandala.length, k = chiave(S);
+    const uguale = LIB.mandala.findIndex(m => chiave(m) === k), ia = LIB.mandala.findIndex(m => m.id === aperto);
+    let tit = 'Metti nel libretto', sotto, ok = true;
+    if (!S.tratti.length) { sotto = 'Prima disegna un mandala, poi mettilo nel tuo libretto'; ok = false; }
+    else if (uguale >= 0) { tit = 'Nel libretto ✓'; sotto = `È il mandala ${uguale + 1}. Disegnane un altro o tocca «Apri»`; ok = false; }
+    else if (ia >= 0) { tit = 'Aggiorna nel libretto'; sotto = `Cambia il mandala ${ia + 1} con questo`; }
+    else if (n >= p) { tit = 'Libretto pieno'; sotto = 'Tocca «Apri» per fare spazio o scegliere 20 pagine'; ok = false; }
+    else sotto = n ? `Diventa il mandala ${n + 1} di ${p} del tuo libretto` : 'Raccogli i tuoi mandala in un libretto col nome in copertina';
+    $('mettiLibTit').textContent = tit; $('mettiLibSotto').textContent = sotto; $('mettiLib').disabled = !ok;
+  }
+  $('mettiLib').addEventListener('click', async () => {
+    if (!S.tratti.length || $('mettiLib').disabled) return;
+    $('mettiLib').disabled = true;
+    if (await mettiNelLibretto()) {
+      const r = $('invitoLib'); r.classList.remove('fatto'); void r.offsetWidth; r.classList.add('fatto');
+      conta('mandala-metti-libretto', 'Messo nel libretto dal foglio');
+    } else { $('mettiLibTit').textContent = 'Memoria piena'; $('mettiLibSotto').textContent = 'Apri il libretto e togli qualche mandala'; }
+  });
+  libPronta = true; aggiornaInvito();
   function nuovoMandala() {
     if (S.tratti.length || S.colori.length) salvaStoria();          // con Annulla si ritrova
     S = { n: S.n, specchio: S.specchio, tratti: [], colori: [], nome: S.nome }; selezionato = -1; aperto = null;
