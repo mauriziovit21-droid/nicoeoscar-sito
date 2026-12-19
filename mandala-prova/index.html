@@ -337,10 +337,12 @@ a.tasto{text-decoration:none}
       <textarea class="campo piccolo-campo" id="libDedica" maxlength="110" rows="2" placeholder="Dedica (se resta vuota: righe da scrivere a mano)" aria-label="Dedica"></textarea>
       <button class="tasto grande riga-intera" id="libCrea"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/></svg><span id="libCreaTesto">Crea i PDF per la stampa</span></button>
       <div id="libPronto" hidden style="display:flex;flex-direction:column;gap:8px">
+        <a class="tasto riga-intera" id="libCasa" href="#" target="_blank" rel="noopener">Stampa a casa (fogli A4)</a>
+        <p class="consiglio piccola" style="margin:0">Stampa fronte-retro girando sul lato corto, tieni i fogli in ordine, piegali a metà tutti insieme e pinzali sulla piega.</p>
         <a class="tasto riga-intera" id="libInterno" href="#" target="_blank" rel="noopener">Scarica le pagine</a>
         <a class="tasto riga-intera" id="libCopertina" href="#" target="_blank" rel="noopener">Scarica la copertina</a>
       </div>
-      <p class="consiglio piccola">Escono 2 file da dare alla tipografia o da caricare su Lulu: le pagine e la copertina. Libretto quadrato 21,6 × 21,6 cm, con i punti metallici; i file hanno già i 3 mm di abbondanza per il taglio.</p>
+      <p class="consiglio piccola">Escono 3 file: uno A4 da stampare a casa e due (pagine e copertina) da dare alla tipografia o da caricare su Lulu, per un libretto quadrato 21,6 × 21,6 cm con i punti metallici, già con i 3 mm di abbondanza per il taglio.</p>
     </div>
 
     <div class="riga" id="comandi">
@@ -1438,6 +1440,30 @@ a.tasto{text-decoration:none}
     return c.toDataURL('image/jpeg', .92);
   }
 
+  // stampa a casa: fogli A4 orizzontali con 2 pagine per lato, in ordine da libretto (fronte-retro, piega a metà, pinza al centro).
+  // Le pagine sono quelle della tipografia rimpicciolite a 14 cm (senza abbondanza); copertina gialla fuori, retro copertina in fondo.
+  async function libroCasa(prop, pagine, copFronte, copRetro) {
+    const D = 140, k = D / RIFILO, W = 297, H = 210;
+    const pag = (s, x0, cx, n) => s ? `<clipPath id="h${n}"><rect x="${f1(cx - D / 2)}" y="${f1(H / 2 - D / 2)}" width="${D}" height="${D}"/></clipPath>` +
+      `<g clip-path="url(#h${n})"><g transform="translate(${f1(cx - D / 2)} ${f1(H / 2 - D / 2)}) scale(${k.toFixed(5)}) translate(${-x0.toFixed(3)} ${-ABB.toFixed(3)})">${s}</g></g>` : '';
+    const lista = [[copFronte, ABB + RIFILO], ['', 0], ...pagine.map(s => [s, ABB])];
+    while ((lista.length + 2) % 4) lista.push(['', 0]);
+    lista.push(['', 0], [copRetro, ABB]);
+    const N = lista.length, segni = `<path d="M${W / 2} 4v6M${W / 2} ${H - 10}v6" stroke="#999" stroke-width=".3"/>`;   // dove piegare
+    const doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', orientation: 'landscape', compress: true });
+    doc.setProperties({ ...prop, subject: 'Libretto da stampare a casa su A4' });
+    let n = 0;
+    for (let f = 0; f < N / 4; f++) {
+      for (const [sx, dx] of [[N - 2 * f, 1 + 2 * f], [2 + 2 * f, N - 1 - 2 * f]]) {   // fronte, poi retro del foglio
+        if (n) doc.addPage('a4', 'landscape');
+        const s = pag(...lista[sx - 1], W / 4, ++n) + pag(...lista[dx - 1], W * 3 / 4, ++n) + segni;
+        await svgSuPdf(doc, paginaSvg(W, H, s), W, H);
+        await new Promise(r => setTimeout(r, 0));
+      }
+    }
+    return doc;
+  }
+
   const pdfLib = [];
   async function creaLibretto() {
     const b = $('libCrea'), et = $('libCreaTesto');
@@ -1464,9 +1490,11 @@ a.tasto{text-decoration:none}
       const cop = new window.jspdf.jsPDF({ unit: 'mm', format: [COP_W, COP_H], orientation: 'landscape', compress: true });
       cop.setProperties({ ...prop, subject: 'Copertina' });
       await svgSuPdf(cop, paginaSvg(COP_W.toFixed(3), COP_H.toFixed(3), copertinaSvg(t, fronte)), COP_W, COP_H);
+      et.textContent = 'Fogli A4 per casa…';
+      const casa = await libroCasa(prop, pagine, copertinaSvg(t, fronte), copertinaSvg(t, ''));
       pdfLib.forEach(u => URL.revokeObjectURL(u)); pdfLib.length = 0;
       const chi = nomeFile(t) || 'nico-e-oscar';
-      for (const [id, d, file] of [['libInterno', doc, `libretto-mandala-${chi}-pagine.pdf`], ['libCopertina', cop, `libretto-mandala-${chi}-copertina.pdf`]]) {
+      for (const [id, d, file] of [['libCasa', casa, `libretto-mandala-${chi}-stampa-a-casa-A4.pdf`], ['libInterno', doc, `libretto-mandala-${chi}-pagine.pdf`], ['libCopertina', cop, `libretto-mandala-${chi}-copertina.pdf`]]) {
         const u = URL.createObjectURL(d.output('blob')); pdfLib.push(u);
         $(id).href = u; $(id).download = file;
       }
