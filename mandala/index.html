@@ -103,12 +103,43 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 .tasto.riga-intera{flex-direction:row;gap:8px;width:100%}
 
 /* libretto */
-.miniature{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
-.miniature:empty{display:none}
-.mini{position:relative;aspect-ratio:1;border:2.5px solid var(--nero);border-radius:12px;background:#fff;padding:0;cursor:pointer;overflow:visible}
-.mini img{width:100%;height:100%;display:block;border-radius:9px}
-.mini .via{position:absolute;top:-8px;right:-8px;width:26px;height:26px;border-radius:50%;background:var(--rosso);color:#fff;border:2px solid #fff;display:grid;place-items:center;font-weight:900;font-size:15px;line-height:1}
-.mini .num{position:absolute;bottom:2px;left:5px;font-family:var(--disp);font-weight:800;font-size:.8rem}
+.palco{position:relative}
+body.libretto .foglio{visibility:hidden}            /* resta al suo posto: serve per misurare i nomi del PDF */
+body.libretto #comandi{display:none}
+body.libretto #scarica{visibility:hidden}
+.scheda{position:relative}
+.bollino{position:absolute;top:-8px;right:-6px;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:var(--rosso);color:#fff;border:2px solid #fff;font-family:var(--disp);font-size:.78rem;display:grid;place-items:center}
+.due-tasti{flex-wrap:nowrap}
+.due-tasti .tasto{flex:1 1 0;flex-direction:row;gap:6px;font-size:.95rem;min-width:0}
+.due-tasti .tasto svg{width:20px;height:20px}
+.tasto.aggiungi{background:var(--giallo);min-height:58px;font-size:1.02rem;line-height:1.15;text-align:left}
+.tasto.aggiungi:disabled{opacity:1;background:#f1f1f1;color:#777;border-color:#bbb}
+.consiglio.piccola{font-size:.8rem;font-weight:600;color:#666}
+.consiglio b{color:var(--nero)}
+.vista-lib{position:absolute;top:10px;right:4px;bottom:4px;left:4px;overflow-y:auto;overscroll-behavior:contain;background:#fff;border-radius:14px;box-shadow:var(--ombra);padding:14px 14px 18px}
+.vista-lib h2{margin:0;font-family:var(--disp);font-weight:800;font-size:clamp(1.15rem,2.6vw,1.5rem);line-height:1.1}
+.vista-lib .sotto{margin:3px 0 16px;font-weight:700;color:#555;font-size:.9rem}
+.vista-lib h3{margin:22px 0 4px;font-family:var(--disp);font-weight:800;font-size:1.05rem;color:var(--rosso)}
+.pagine{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:16px 12px}
+.pag{position:relative;display:flex;flex-direction:column;gap:4px;min-width:0}
+.pag .carta{position:relative;width:100%;aspect-ratio:1;border:2px solid var(--nero);border-radius:5px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  overflow:hidden;text-align:center;font-family:var(--disp);font-weight:800;font-size:.78rem;line-height:1.05;padding:5px;color:var(--nero)}
+button.carta{cursor:pointer;touch-action:manipulation}
+.pag .carta img{width:100%;height:100%;object-fit:contain;display:block}
+.pag .carta .gr{font-size:1.05rem}
+.pag .et{font-family:var(--disp);font-weight:800;font-size:.76rem;color:#555;text-align:center;line-height:1.1}
+.pag.cop .carta{background:var(--giallo)}
+.pag.cop .carta img{width:58%;height:auto;background:#fff;border-radius:2px;margin-top:3px}
+.pag.bianca .carta{background:repeating-linear-gradient(135deg,#fff 0 7px,#f3f3f3 7px 14px);color:#aaa;border:2px dashed #c8c8c8}
+.pag.sorp .carta{border:2.5px dashed var(--blu);color:var(--blu);background:#F3F7FF}
+.pag.sorp .carta svg{width:30px;height:30px}
+.pag.fuori .carta{opacity:.45}
+.pag .via{position:absolute;top:-9px;right:-9px;width:32px;height:32px;border-radius:50%;background:var(--rosso);color:#fff;border:2.5px solid #fff;display:grid;place-items:center;padding:0;cursor:pointer;
+  font-weight:900;font-size:17px;line-height:1;box-shadow:0 1px 3px rgb(0 0 0 / .3);z-index:1;touch-action:manipulation}
+.pag .sposta{display:flex;gap:4px}
+.pag .sposta button{flex:1;min-height:32px;border:2px solid var(--nero);border-radius:9px;background:#fff;color:var(--nero);font-weight:900;font-size:.9rem;cursor:pointer;padding:0;touch-action:manipulation}
+.pag .sposta button:disabled{opacity:.25;cursor:default}
+.pag.aperta .carta{box-shadow:0 0 0 4px var(--blu)}
 .piccolo-campo{font-size:1.05rem;padding:8px 12px;font-family:var(--body);font-weight:700;resize:none}
 a.tasto{text-decoration:none}
 #libPronto a.tasto{background:var(--verde);color:#fff;border-color:var(--verde)}
@@ -222,6 +253,8 @@ a.tasto{text-decoration:none}
         <span class="firma">nicoeoscar.it</span>
       </div>
     </div>
+    <!-- nel Libretto: tutte le pagine come verranno stampate -->
+    <div class="vista-lib" id="vistaLib" hidden></div>
   </div>
 
   <section class="pannello" aria-label="Strumenti">
@@ -235,7 +268,7 @@ a.tasto{text-decoration:none}
       <button class="scheda" role="tab" id="tabColora" aria-selected="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M12 3c-5 0-9 3.6-9 8.3 0 3 2.3 4.7 4.6 4.7 1.4 0 2 .8 2 1.9 0 1.6 1 3.1 2.9 3.1 5 0 8.5-4 8.5-9.2C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="11" cy="7" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8" r="1.3" fill="currentColor"/></svg>Colora</button>
       <button class="scheda" role="tab" id="tabLibretto" aria-selected="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/></svg>Libretto</button>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/></svg>Libretto<span class="bollino" id="libBollino" hidden></span></button>
     </div>
 
     <!-- strumenti DISEGNA -->
@@ -295,25 +328,29 @@ a.tasto{text-decoration:none}
 
     <!-- strumenti LIBRETTO: 16 o 20 pagine 8,5×8,5" per la stampa (specifiche Lulu) -->
     <div id="pLibretto" hidden style="display:flex;flex-direction:column;gap:10px">
-      <p class="consiglio">Metti i tuoi mandala nel libretto: quelli che mancano li disegno io a sorpresa.</p>
-      <button class="tasto riga-intera" id="libAggiungi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Metti questo mandala nel libretto</button>
-      <div class="miniature" id="libMini"></div>
+      <div class="riga due-tasti">
+        <button class="tasto" id="libEsci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Torna al mandala</button>
+        <button class="tasto" id="libNuovo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Nuovo mandala</button>
+      </div>
+      <p class="consiglio" id="libConto"></p>
+      <button class="tasto riga-intera aggiungi" id="libAggiungi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/></svg><span id="libAggiungiTesto">Metti nel libretto il mandala che hai sul foglio</span></button>
       <div class="riga"><span class="etichetta">Pagine</span><span class="riga" id="libPagine">
         <button class="tasto" data-p="16">16</button><button class="tasto" data-p="20">20</button>
       </span></div>
-      <label class="interruttore"><input type="checkbox" id="libDestra" checked> Dietro ai disegni pagina bianca</label>
+      <label class="interruttore"><input type="checkbox" id="libDestra" checked> Pagina bianca dietro ogni disegno</label>
       <input class="campo piccolo-campo" id="libTitolo" type="text" maxlength="14" placeholder="Nome in copertina" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Nome in copertina">
       <textarea class="campo piccolo-campo" id="libDedica" maxlength="110" rows="2" placeholder="Dedica (se resta vuota: righe da scrivere a mano)" aria-label="Dedica"></textarea>
-      <p class="consiglio" id="libConto"></p>
-      <button class="tasto grande riga-intera" id="libCrea"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/></svg><span id="libCreaTesto">Crea il libretto</span></button>
+      <button class="tasto grande riga-intera" id="libCrea"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/></svg><span id="libCreaTesto">Crea i PDF per la stampa</span></button>
       <div id="libPronto" hidden style="display:flex;flex-direction:column;gap:8px">
+        <a class="tasto riga-intera" id="libCasa" href="#" target="_blank" rel="noopener">Stampa a casa (fogli A4)</a>
+        <p class="consiglio piccola" style="margin:0">Stampa fronte-retro girando sul lato corto, tieni i fogli in ordine, piegali a metà tutti insieme e pinzali sulla piega.</p>
         <a class="tasto riga-intera" id="libInterno" href="#" target="_blank" rel="noopener">Scarica le pagine</a>
         <a class="tasto riga-intera" id="libCopertina" href="#" target="_blank" rel="noopener">Scarica la copertina</a>
-        <p class="consiglio" style="font-size:.8rem">File pronti per la stampa: quadrato 21,6 × 21,6 cm, punto metallico, abbondanza 3 mm.</p>
       </div>
+      <p class="consiglio piccola">Escono 3 file: uno A4 da stampare a casa e due (pagine e copertina) da dare alla tipografia o da caricare su Lulu, per un libretto quadrato 21,6 × 21,6 cm con i punti metallici, già con i 3 mm di abbondanza per il taglio.</p>
     </div>
 
-    <div class="riga">
+    <div class="riga" id="comandi">
       <button class="tasto" id="annulla" aria-label="Annulla"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><small>Annulla</small></button>
       <button class="tasto" id="rifai" aria-label="Rifai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg><small>Rifai</small></button>
       <button class="tasto" id="cancella" aria-label="Ricomincia da capo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><small>Da capo</small></button>
@@ -796,7 +833,9 @@ a.tasto{text-decoration:none}
     $('tabTimbri').setAttribute('aria-selected', String(m === 'timbri'));
     $('tabLibretto').setAttribute('aria-selected', String(m === 'libretto'));
     $('pLibretto').hidden = m !== 'libretto';
-    if (m === 'libretto') mostraLibretto();
+    $('vistaLib').hidden = m !== 'libretto';
+    document.body.classList.toggle('libretto', m === 'libretto');
+    if (m === 'libretto') { mostraLibretto(); $('vistaLib').scrollTop = 0; }
     mostraSelezione();
     aggiorna();
   }
@@ -938,7 +977,7 @@ a.tasto{text-decoration:none}
   // Da capo senza finestre di conferma: si torna indietro con Annulla
   $('cancella').addEventListener('click', () => {
     if (!S.tratti.length && !S.colori.length) return;
-    salvaStoria(); S = { n: S.n, specchio: S.specchio, tratti: [], colori: [], nome: S.nome }; ridisegna();
+    salvaStoria(); S = { n: S.n, specchio: S.specchio, tratti: [], colori: [], nome: S.nome }; aperto = null; ridisegna();
   });
 
   // ---------- Sorpresa: mandala casuale, con zone grandi da colorare ----------
@@ -1075,7 +1114,7 @@ a.tasto{text-decoration:none}
   function sorpresa() {
     salvaStoria();
     const { n, tratti } = creaSorpresa();
-    S = { n, specchio: true, tratti, colori: [], nome: S.nome }; selezionato = -1; mostraSelezione();
+    S = { n, specchio: true, tratti, colori: [], nome: S.nome }; selezionato = -1; aperto = null; mostraSelezione();
     ridisegna();
   }
   $('sorpresa').addEventListener('click', sorpresa);
@@ -1220,27 +1259,87 @@ a.tasto{text-decoration:none}
   const C = LATO / 2, IN = ABB + SICURO;                            // centro pagina, inizio zona sicura
   const CHIAVE_LIB = 'nicoeoscar-mandala-libretto';
   let LIB = { pagine: 16, destra: true, titolo: '', dedica: '', mandala: [] };
+  const nuovoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
   try {
     const l = JSON.parse(localStorage.getItem(CHIAVE_LIB) || 'null');
     if (l && Array.isArray(l.mandala)) LIB = { pagine: l.pagine === 20 ? 20 : 16, destra: l.destra !== false, titolo: String(l.titolo || ''), dedica: String(l.dedica || ''),
-      mandala: l.mandala.filter(m => m && SPICCHI.includes(m.n) && Array.isArray(m.tratti)) };
+      mandala: l.mandala.filter(m => m && SPICCHI.includes(m.n) && Array.isArray(m.tratti)).map(m => ({ ...m, id: m.id || nuovoId() })) };
   } catch (e) {}
   const salvaLib = () => { try { localStorage.setItem(CHIAVE_LIB, JSON.stringify(LIB)); return true; } catch (e) { return false; } };
+  if (LIB.mandala.length) salvaLib();                               // i libretti salvati prima ricevono gli id
   // pagina 1 titolo, 2 dedica, ultima "Fine"; in mezzo i mandala (solo sulle dispari se dietro resta bianco)
   const posti = () => LIB.destra ? (LIB.pagine - 2) / 2 : LIB.pagine - 3;
   const titoloLib = () => (LIB.titolo || (S.nome && S.nome.t) || '').trim();
+  // l'ordine delle pagine: lo stesso per la vista a schermo e per il PDF
+  function composizione() {
+    const dentro = LIB.mandala.slice(0, posti()), pag = [{ t: 'titolo' }, { t: 'dedica' }];
+    let j = 0;
+    for (let k = 3; k < LIB.pagine; k++) {
+      if (LIB.destra && k % 2 === 0) pag.push({ t: 'bianca' });
+      else { const m = dentro[j]; pag.push(m ? { t: 'mandala', i: j, m } : { t: 'sorpresa' }); j++; }
+    }
+    pag.push({ t: 'fine' });
+    return pag;
+  }
+  const chiave = m => JSON.stringify([m.n, m.specchio !== false, m.tratti, m.nome && m.nome.t ? m.nome : null]);
+  let aperto = null;                                                // id del mandala del libretto riaperto per cambiarlo
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const STELLA_SVG = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.8 6.2 20l1.4-6.4L2.7 9.2l6.5-.7z"/></svg>';
+
+  function cartaMandala(m, i, num, fuori) {
+    const n = LIB.mandala.length;
+    return `<div class="pag mand${fuori ? ' fuori' : ''}${m.id === aperto ? ' aperta' : ''}">` +
+      `<button class="carta" data-apri="${i}" aria-label="Mandala ${i + 1}: tocca per cambiarlo"><img src="${m.mini || ''}" alt=""></button>` +
+      `<button class="via" data-via="${i}" aria-label="Togli dal libretto">×</button>` +
+      `<span class="sposta"><button data-su="${i}" ${i === 0 ? 'disabled' : ''} aria-label="Sposta prima">◀</button><button data-giu="${i}" ${i === n - 1 ? 'disabled' : ''} aria-label="Sposta dopo">▶</button></span>` +
+      `<span class="et">${num}</span></div>`;
+  }
+  function mostraVista() {
+    const pag = composizione(), t = titoloLib(), p = posti(), primo = pag.find(x => x.t === 'mandala' || x.t === 'sorpresa');
+    let h = `<h2>Il tuo libretto da stampare</h2><p class="sotto">${LIB.pagine} pagine + copertina · quadrato 21,6 cm · tocca un mandala per cambiarlo, ◀ ▶ per spostarlo, × per toglierlo</p><div class="pagine">`;
+    h += `<div class="pag cop"><div class="carta"><span>${t ? 'I mandala di<br><span class="gr">' + esc(t) + '</span>' : 'I miei<br>mandala'}</span>` +
+      (primo && primo.m && primo.m.mini ? `<img src="${primo.m.mini}" alt="">` : '') + `</div><span class="et">Copertina</span></div>`;
+    pag.forEach((x, k) => {
+      const num = k + 1;
+      if (x.t === 'titolo') h += `<div class="pag"><div class="carta">${t ? 'I mandala di<br><span class="gr">' + esc(t) + '</span>' : 'I miei<br>mandala'}</div><span class="et">${num} · titolo</span></div>`;
+      else if (x.t === 'dedica') h += `<div class="pag"><div class="carta">Dedica<br><small style="font-family:var(--body);font-weight:600">${LIB.dedica.trim() ? esc(LIB.dedica.trim().slice(0, 40)) + (LIB.dedica.trim().length > 40 ? '…' : '') : 'righe da scrivere a mano'}</small></div><span class="et">${num} · dedica</span></div>`;
+      else if (x.t === 'bianca') h += `<div class="pag bianca"><div class="carta">bianca</div><span class="et">${num}</span></div>`;
+      else if (x.t === 'fine') h += `<div class="pag"><div class="carta"><span class="gr">Fine!</span></div><span class="et">${num} · fine</span></div>`;
+      else if (x.t === 'sorpresa') h += `<div class="pag sorp"><button class="carta" data-nuovo="1" aria-label="Posto libero: tocca per disegnare un mandala">${STELLA_SVG}a sorpresa</button><span class="et">${num} · posto libero</span></div>`;
+      else h += cartaMandala(x.m, x.i, `${num} · mandala ${x.i + 1}`, false);
+    });
+    h += '</div>';
+    const fuori = LIB.mandala.slice(p);
+    if (fuori.length) {
+      h += `<h3>Non entrano nel libretto (${fuori.length})</h3><p class="sotto">Per farli entrare scegli 20 pagine, togli la pagina bianca dietro ai disegni, oppure togli o sposta un altro mandala.</p><div class="pagine">`;
+      fuori.forEach((m, k) => h += cartaMandala(m, p + k, 'fuori', true));
+      h += '</div>';
+    }
+    $('vistaLib').innerHTML = h;
+  }
 
   function mostraLibretto() {
-    $('libMini').innerHTML = LIB.mandala.map((m, i) => `<button class="mini" data-i="${i}" aria-label="Mandala ${i + 1}: tocca per riaprirlo"><img src="${m.mini || ''}" alt=""><span class="num">${i + 1}</span><span class="via" data-via="${i}" aria-label="Togli dal libretto">×</span></button>`).join('');
+    const p = posti(), n = LIB.mandala.length, miei = Math.min(n, p), liberi = p - miei;
+    $('libBollino').hidden = !n; $('libBollino').textContent = n;
+    if (modo !== 'libretto') return;
     document.querySelectorAll('#libPagine button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.p === LIB.pagine)));
     $('libDestra').checked = LIB.destra;
     if (document.activeElement !== $('libTitolo')) $('libTitolo').value = LIB.titolo;
     $('libTitolo').placeholder = (S.nome && S.nome.t.trim()) ? `Nome in copertina: ${S.nome.t.trim()}` : 'Nome in copertina';
     if (document.activeElement !== $('libDedica')) $('libDedica').value = LIB.dedica;
-    const p = posti(), miei = Math.min(LIB.mandala.length || (S.tratti.length ? 1 : 0), p), sorpresa = p - miei;
-    $('libConto').textContent = `${LIB.pagine} pagine, ${p} mandala: ` + (miei ? `${miei} ${miei === 1 ? 'tuo' : 'tuoi'}` : 'nessuno tuo') +
-      (sorpresa ? ` e ${sorpresa} a sorpresa` : '') + (LIB.mandala.length > p ? `. Ne entrano ${p}: gli ultimi restano fuori.` : '.');
-    $('libAggiungi').disabled = !S.tratti.length;
+    $('libConto').innerHTML = `Nel libretto ci sono <b>${miei} di ${p}</b> mandala tuoi.` +
+      (liberi ? ` ${liberi === 1 ? 'Il posto libero lo riempio' : `I ${liberi} posti liberi li riempio`} io con un mandala a sorpresa.` : ' È pieno!') +
+      (n > p ? ` <b>${n - p} non ${n - p === 1 ? 'entra' : 'entrano'}.</b>` : '');
+    // il tasto giallo: aggiunge, aggiorna quello riaperto, oppure spiega perché non si può
+    const k = chiave(S), uguale = LIB.mandala.findIndex(m => chiave(m) === k), ia = LIB.mandala.findIndex(m => m.id === aperto);
+    let testo, ok = true;
+    if (!S.tratti.length) { testo = 'Il foglio è vuoto: tocca «Nuovo mandala» e disegnane uno'; ok = false; }
+    else if (uguale >= 0) { testo = `Il mandala che hai sul foglio è già nel libretto (mandala ${uguale + 1}) ✓`; ok = false; }
+    else if (ia >= 0) testo = `Aggiorna il mandala ${ia + 1} con quello che hai cambiato`;
+    else if (n >= p) { testo = `Il libretto è pieno: scegli 20 pagine, togli la pagina bianca dietro o togli un mandala`; ok = false; }
+    else testo = `Metti nel libretto il mandala che hai sul foglio (diventa il mandala ${n + 1})`;
+    $('libAggiungiTesto').textContent = testo; $('libAggiungi').disabled = !ok;
+    mostraVista();
   }
   const cambiato = () => { salvaLib(); $('libPronto').hidden = true; mostraLibretto(); };
 
@@ -1254,24 +1353,40 @@ a.tasto{text-decoration:none}
     } catch (e) { return ''; } finally { URL.revokeObjectURL(url); }
   }
   $('libAggiungi').addEventListener('click', async () => {
-    if (!S.tratti.length) return;
-    LIB.mandala.push({ n: S.n, specchio: S.specchio, tratti: S.tratti.slice(), nome: S.nome, mini: await miniatura() });
-    if (!salvaLib()) { LIB.mandala.pop(); $('libConto').textContent = 'La memoria del tablet è piena: togli qualche mandala.'; return; }
-    cambiato();
+    if (!S.tratti.length || $('libAggiungi').disabled) return;
+    const dati = { n: S.n, specchio: S.specchio, tratti: S.tratti.slice(), nome: S.nome, mini: await miniatura() };
+    const ia = LIB.mandala.findIndex(m => m.id === aperto), prima = LIB.mandala.slice();
+    if (ia >= 0) LIB.mandala[ia] = { ...LIB.mandala[ia], ...dati };
+    else LIB.mandala.push({ ...dati, id: nuovoId() });
+    if (!salvaLib()) { LIB.mandala = prima; $('libConto').textContent = 'La memoria del tablet è piena: togli qualche mandala.'; return; }
+    aperto = null; cambiato();
   });
-  $('libMini').addEventListener('click', e => {
-    const via = e.target.closest('[data-via]');
-    if (via) { LIB.mandala.splice(+via.dataset.via, 1); cambiato(); return; }
-    const b = e.target.closest('.mini'); if (!b) return;
-    const m = LIB.mandala[+b.dataset.i];                            // riapre il mandala per cambiarlo (con Annulla si torna indietro)
-    salvaStoria();
-    S = { n: m.n, specchio: m.specchio !== false, tratti: m.tratti.slice(), colori: [], nome: m.nome || null }; selezionato = -1;
+  function nuovoMandala() {
+    if (S.tratti.length || S.colori.length) salvaStoria();          // con Annulla si ritrova
+    S = { n: S.n, specchio: S.specchio, tratti: [], colori: [], nome: S.nome }; selezionato = -1; aperto = null;
     ridisegna(); cambiaModo('disegna');
+  }
+  $('libNuovo').addEventListener('click', nuovoMandala);
+  $('libEsci').addEventListener('click', () => cambiaModo('disegna'));
+  $('vistaLib').addEventListener('click', e => {
+    const q = a => e.target.closest(`[data-${a}]`);
+    let b;
+    if ((b = q('via'))) { const m = LIB.mandala.splice(+b.dataset.via, 1)[0]; if (m && m.id === aperto) aperto = null; cambiato(); return; }
+    if ((b = q('su'))) { const i = +b.dataset.su; if (i > 0) { [LIB.mandala[i - 1], LIB.mandala[i]] = [LIB.mandala[i], LIB.mandala[i - 1]]; cambiato(); } return; }
+    if ((b = q('giu'))) { const i = +b.dataset.giu; if (i < LIB.mandala.length - 1) { [LIB.mandala[i + 1], LIB.mandala[i]] = [LIB.mandala[i], LIB.mandala[i + 1]]; cambiato(); } return; }
+    if (q('nuovo')) { nuovoMandala(); return; }
+    if ((b = q('apri'))) {                                           // riapre il mandala per cambiarlo (Annulla riporta quello di prima)
+      const m = LIB.mandala[+b.dataset.apri]; if (!m) return;
+      salvaStoria();
+      S = { n: m.n, specchio: m.specchio !== false, tratti: m.tratti.slice(), colori: [], nome: m.nome || null }; selezionato = -1; aperto = m.id;
+      ridisegna(); cambiaModo('disegna');
+    }
   });
   document.querySelectorAll('#libPagine button').forEach(b => b.addEventListener('click', () => { LIB.pagine = +b.dataset.p; cambiato(); }));
   $('libDestra').addEventListener('change', e => { LIB.destra = e.target.checked; cambiato(); });
-  $('libTitolo').addEventListener('input', e => { LIB.titolo = e.target.value; salvaLib(); $('libPronto').hidden = true; });
-  $('libDedica').addEventListener('input', e => { LIB.dedica = e.target.value; salvaLib(); $('libPronto').hidden = true; });
+  $('libTitolo').addEventListener('input', e => { LIB.titolo = e.target.value; salvaLib(); $('libPronto').hidden = true; mostraVista(); });
+  $('libDedica').addEventListener('input', e => { LIB.dedica = e.target.value; salvaLib(); $('libPronto').hidden = true; mostraVista(); });
+  mostraLibretto();
 
   // disegna un mandala salvato (o a sorpresa) con gli stessi strumenti della tavola, poi rimette quello in corso
   function conStato(st, fn) {
@@ -1330,6 +1445,30 @@ a.tasto{text-decoration:none}
     return c.toDataURL('image/jpeg', .92);
   }
 
+  // stampa a casa: fogli A4 orizzontali con 2 pagine per lato, in ordine da libretto (fronte-retro, piega a metà, pinza al centro).
+  // Le pagine sono quelle della tipografia rimpicciolite a 14 cm (senza abbondanza); copertina gialla fuori, retro copertina in fondo.
+  async function libroCasa(prop, pagine, copFronte, copRetro) {
+    const D = 140, k = D / RIFILO, W = 297, H = 210;
+    const pag = (s, x0, cx, n) => s ? `<clipPath id="h${n}"><rect x="${f1(cx - D / 2)}" y="${f1(H / 2 - D / 2)}" width="${D}" height="${D}"/></clipPath>` +
+      `<g clip-path="url(#h${n})"><g transform="translate(${f1(cx - D / 2)} ${f1(H / 2 - D / 2)}) scale(${k.toFixed(5)}) translate(${-x0.toFixed(3)} ${-ABB.toFixed(3)})">${s}</g></g>` : '';
+    const lista = [[copFronte, ABB + RIFILO], ['', 0], ...pagine.map(s => [s, ABB])];
+    while ((lista.length + 2) % 4) lista.push(['', 0]);
+    lista.push(['', 0], [copRetro, ABB]);
+    const N = lista.length, segni = `<path d="M${W / 2} 4v6M${W / 2} ${H - 10}v6" stroke="#999" stroke-width=".3"/>`;   // dove piegare
+    const doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', orientation: 'landscape', compress: true });
+    doc.setProperties({ ...prop, subject: 'Libretto da stampare a casa su A4' });
+    let n = 0;
+    for (let f = 0; f < N / 4; f++) {
+      for (const [sx, dx] of [[N - 2 * f, 1 + 2 * f], [2 + 2 * f, N - 1 - 2 * f]]) {   // fronte, poi retro del foglio
+        if (n) doc.addPage('a4', 'landscape');
+        const s = pag(...lista[sx - 1], W / 4, ++n) + pag(...lista[dx - 1], W * 3 / 4, ++n) + segni;
+        await svgSuPdf(doc, paginaSvg(W, H, s), W, H);
+        await new Promise(r => setTimeout(r, 0));
+      }
+    }
+    return doc;
+  }
+
   const pdfLib = [];
   async function creaLibretto() {
     const b = $('libCrea'), et = $('libCreaTesto');
@@ -1338,16 +1477,11 @@ a.tasto{text-decoration:none}
     try {
       await preparaLibrerie();
       if (!logoCop) logoCop = await logoGiallo().catch(() => null);
-      const p = posti(), t = titoloLib();
-      const elenco = LIB.mandala.slice(0, p);
-      if (!elenco.length && S.tratti.length) elenco.push({ n: S.n, specchio: S.specchio, tratti: S.tratti, nome: S.nome });
-      while (elenco.length < p) { const z = creaSorpresa(); elenco.push({ n: z.n, specchio: true, tratti: z.tratti, nome: null }); }
-      const disegni = elenco.map(m => conStato(m, () => mandalaSvg(C, C, 184)));
-      const fronte = conStato(elenco[0], () => mandalaSvg(ABB + RIFILO * 1.5, 143, 114));
-      const pagine = [paginaTitolo(t), paginaDedica(t)];
-      let j = 0;
-      for (let k = 3; k < LIB.pagine; k++) pagine.push(LIB.destra && k % 2 === 0 ? '' : disegni[j++]);
-      pagine.push(paginaFine());
+      const t = titoloLib(), comp = composizione();
+      const disegni = comp.map(x => x.t === 'mandala' ? x.m : x.t === 'sorpresa' ? (z => ({ n: z.n, specchio: true, tratti: z.tratti, nome: null }))(creaSorpresa()) : null);
+      const fronte = conStato(disegni.find(Boolean), () => mandalaSvg(ABB + RIFILO * 1.5, 143, 114));   // in copertina il primo mandala
+      const pagine = comp.map((x, i) => x.t === 'titolo' ? paginaTitolo(t) : x.t === 'dedica' ? paginaDedica(t) : x.t === 'fine' ? paginaFine() :
+        x.t === 'bianca' ? '' : conStato(disegni[i], () => mandalaSvg(C, C, 184)));
       const prop = { title: t ? `I mandala di ${t}` : 'I miei mandala', author: 'Nico e Oscar · nicoeoscar.it', creator: 'nicoeoscar.it/mandala' };
       const doc = new window.jspdf.jsPDF({ unit: 'mm', format: [LATO, LATO], orientation: 'portrait', compress: true });
       doc.setProperties(prop);
@@ -1361,9 +1495,11 @@ a.tasto{text-decoration:none}
       const cop = new window.jspdf.jsPDF({ unit: 'mm', format: [COP_W, COP_H], orientation: 'landscape', compress: true });
       cop.setProperties({ ...prop, subject: 'Copertina' });
       await svgSuPdf(cop, paginaSvg(COP_W.toFixed(3), COP_H.toFixed(3), copertinaSvg(t, fronte)), COP_W, COP_H);
+      et.textContent = 'Fogli A4 per casa…';
+      const casa = await libroCasa(prop, pagine, copertinaSvg(t, fronte), copertinaSvg(t, ''));
       pdfLib.forEach(u => URL.revokeObjectURL(u)); pdfLib.length = 0;
       const chi = nomeFile(t) || 'nico-e-oscar';
-      for (const [id, d, file] of [['libInterno', doc, `libretto-mandala-${chi}-pagine.pdf`], ['libCopertina', cop, `libretto-mandala-${chi}-copertina.pdf`]]) {
+      for (const [id, d, file] of [['libCasa', casa, `libretto-mandala-${chi}-stampa-a-casa-A4.pdf`], ['libInterno', doc, `libretto-mandala-${chi}-pagine.pdf`], ['libCopertina', cop, `libretto-mandala-${chi}-copertina.pdf`]]) {
         const u = URL.createObjectURL(d.output('blob')); pdfLib.push(u);
         $(id).href = u; $(id).download = file;
       }
