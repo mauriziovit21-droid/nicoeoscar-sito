@@ -239,6 +239,11 @@ html,body{overscroll-behavior:none}
 .personalizza{display:grid;gap:4px}
 .personalizza .etichetta{min-width:0;font-size:.82rem}
 /* le tre strade del libretto */
+.scegli-pagine{display:grid;gap:4px}
+.scegli-pagine .etichetta{min-width:0;font-size:.82rem}
+#libPagine .tasto{flex-direction:column;min-height:56px;gap:2px}
+#libPagine .tasto b{font-size:1.05rem}
+#libPagine .tasto small{font-family:var(--body);font-weight:700;font-size:.78rem}
 .opz{border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:7px}
 .opz p{margin:0;font-weight:600;font-size:.9rem;line-height:1.3;color:#333}
 .opz small{font-weight:700;font-size:.76rem;color:#666;line-height:1.3}
@@ -482,7 +487,7 @@ html,body{overscroll-behavior:none}
       <label class="interruttore" style="margin-top:12px"><input type="checkbox" id="tuttiUguali" checked> Uguale in tutti gli spicchi</label>
     </div>
 
-    <!-- strumenti LIBRETTO: 16 o 20 pagine 8,5×8,5" per la stampa (specifiche Lulu) -->
+    <!-- strumenti LIBRETTO: 32 o 40 pagine 8,5×8,5" per la stampa (specifiche Lulu: punto metallico da 4 a 48 pagine, multipli di 4) -->
     <div id="pLibretto" hidden style="display:flex;flex-direction:column;gap:10px">
       <div class="riga due-tasti">
         <button class="tasto" id="libEsci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Torna al mandala</button>
@@ -503,6 +508,14 @@ html,body{overscroll-behavior:none}
         <input class="campo piccolo-campo" id="libTitolo" type="text" maxlength="14" placeholder="Nome in copertina" autocomplete="off" autocapitalize="words" spellcheck="false">
         <label class="etichetta" for="libDedica">Dedica</label>
         <textarea class="campo piccolo-campo" id="libDedica" maxlength="110" rows="2" placeholder="Se resta vuota: righe da scrivere a mano"></textarea>
+      </div>
+
+      <div class="scegli-pagine">
+        <span class="etichetta">Quante pagine?</span>
+        <div class="riga due-tasti" id="libPagine">
+          <button class="tasto" type="button" data-p="32"><b>32 pagine</b><small id="libP32">15 mandala</small></button>
+          <button class="tasto" type="button" data-p="40"><b>40 pagine</b><small id="libP40">19 mandala</small></button>
+        </div>
       </div>
 
       <!-- A: gratis -->
@@ -526,9 +539,6 @@ html,body{overscroll-behavior:none}
       <details class="opz-c" id="libTipo">
         <summary>Opzioni per la tipografia</summary>
         <div class="opz-c-dentro">
-          <div class="riga"><span class="etichetta">Pagine</span><span class="riga" id="libPagine">
-            <button class="tasto" data-p="16">16</button><button class="tasto" data-p="20">20</button>
-          </span></div>
           <label class="interruttore"><input type="checkbox" id="libDestra" checked> Pagina bianca dietro ogni disegno</label>
           <button class="tasto riga-intera" id="libCrea"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/></svg><span id="libCreaTesto">Prepara i file per la tipografia</span></button>
           <div id="libPronto" hidden style="display:flex;flex-direction:column;gap:8px">
@@ -1608,11 +1618,11 @@ html,body{overscroll-behavior:none}
   const COP_W = 2 * RIFILO + 2 * ABB, COP_H = LATO;                 // 438,15 × 222,25 mm
   const C = LATO / 2, IN = ABB + SICURO;                            // centro pagina, inizio zona sicura
   const CHIAVE_LIB = 'nicoeoscar-mandala-libretto';
-  let LIB = { pagine: 16, destra: true, titolo: '', dedica: '', mandala: [] };
+  let LIB = { pagine: 32, destra: true, titolo: '', dedica: '', mandala: [] };
   const nuovoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
   try {
     const l = JSON.parse(localStorage.getItem(CHIAVE_LIB) || 'null');
-    if (l && Array.isArray(l.mandala)) LIB = { pagine: l.pagine === 20 ? 20 : 16, destra: l.destra !== false, titolo: String(l.titolo || ''), dedica: String(l.dedica || ''),
+    if (l && Array.isArray(l.mandala)) LIB = { pagine: l.pagine === 40 ? 40 : 32, destra: l.destra !== false, titolo: String(l.titolo || ''), dedica: String(l.dedica || ''),
       mandala: l.mandala.filter(m => m && SPICCHI.includes(m.n) && Array.isArray(m.tratti)).map(m => ({ ...m, id: m.id || nuovoId() })) };
   } catch (e) {}
   const salvaLib = () => { try { localStorage.setItem(CHIAVE_LIB, JSON.stringify(LIB)); return true; } catch (e) { return false; } };
@@ -1757,7 +1767,7 @@ html,body{overscroll-behavior:none}
     h += '</div>';
     const fuori = LIB.mandala.slice(p);
     if (fuori.length) {
-      h += `<h3>Non entrano nel libretto (${fuori.length})</h3><p class="sotto">Per farli entrare togli o sposta un altro mandala (oppure, in «Opzioni per la tipografia», scegli 20 pagine o togli la pagina bianca dietro ai disegni).</p><div class="pagine">`;
+      h += `<h3>Non entrano nel libretto (${fuori.length})</h3><p class="sotto">Per farli entrare togli o sposta un altro mandala (oppure scegli 40 pagine).</p><div class="pagine">`;
       fuori.forEach((m, k) => h += cartaMandala(m, p + k, 'fuori', true));
       h += '</div>';
     }
@@ -1787,6 +1797,7 @@ html,body{overscroll-behavior:none}
     $('libBollino').hidden = !n; $('libBollino').textContent = n;
     if (modo !== 'libretto') return;
     document.querySelectorAll('#libPagine button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.p === LIB.pagine)));
+    for (const q of [32, 40]) $('libP' + q).textContent = `${LIB.destra ? (q - 2) / 2 : q - 3} mandala`;
     $('libDestra').checked = LIB.destra;
     if (document.activeElement !== $('libTitolo')) $('libTitolo').value = LIB.titolo;
     $('libTitolo').placeholder = (S.nome && S.nome.t.trim()) ? `${S.nome.t.trim()} (dal mandala)` : 'Scrivi il nome';
@@ -1803,7 +1814,7 @@ html,body{overscroll-behavior:none}
     if (!S.tratti.length) { testo = 'Il foglio è vuoto: tocca «Nuovo mandala» e disegnane uno'; ok = false; }
     else if (uguale >= 0) { testo = `Il mandala che hai sul foglio è già nel libro (mandala ${uguale + 1}) ✓`; ok = false; }
     else if (ia >= 0) testo = `Aggiorna il mandala ${ia + 1} con quello che hai cambiato`;
-    else if (n >= p) { testo = `Il libro è pieno: togli un mandala per far posto`; ok = false; }
+    else if (n >= p) { testo = `Il libro è pieno: scegli 40 pagine o togli un mandala`; ok = false; }
     else testo = `Metti nel libro il mandala che hai sul foglio (diventa il mandala ${n + 1})`;
     $('libAggiungiTesto').textContent = testo; $('libAggiungi').disabled = !ok; $('libAggiungi').hidden = !ok && !(S.tratti.length && uguale < 0);   // resta visibile solo per spiegare che il libro è pieno
     mostraVista();
