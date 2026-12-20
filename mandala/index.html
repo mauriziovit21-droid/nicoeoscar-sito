@@ -567,7 +567,7 @@ html,body{overscroll-behavior:none}
 
     <div class="invito-lib" id="invitoLib">
       <button class="metti" id="mettiLib" type="button">
-        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/><path d="M16.5 9.5v5M14 12h5" stroke-width="2.6"/></svg></span>
+        <span class="ico" id="mettiIco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/><path d="M16.5 9.5v5M14 12h5" stroke-width="2.6"/></svg></span>
         <span class="metti-testo"><b id="mettiLibTit">Metti nel libretto</b><small id="mettiLibSotto">Raccogli i tuoi mandala in un libretto col nome in copertina</small><span class="barra mini" aria-hidden="true"><span id="mettiBarra"></span></span></span>
       </button>
       <button class="apri" id="vaiLibretto" type="button" aria-label="Apri il tuo libro"><span class="volume piccolo" id="miniLibro" aria-hidden="true"></span><span class="apri-t">Il mio<br>libro</span></button>
@@ -1850,17 +1850,22 @@ html,body{overscroll-behavior:none}
   function aggiornaInvito() {
     const p = posti(), n = LIB.mandala.length, k = chiave(S);
     const uguale = LIB.mandala.findIndex(m => chiave(m) === k), ia = LIB.mandala.findIndex(m => m.id === aperto);
-    let tit = 'Metti nel libro', sotto, ok = true;
+    let tit = 'Metti nel libro', sotto, ok = true, nuovo = false;
     if (!S.tratti.length) { tit = n ? 'Il tuo libro' : 'Il tuo libro'; sotto = n ? `${Math.min(n, p)} di ${p} disegni · disegnane un altro` : 'Disegna un mandala: diventa una pagina del tuo libro'; ok = false; }
-    else if (uguale >= 0) { tit = 'Nel libro ✓'; sotto = `È il mandala ${uguale + 1} di ${p}. Disegnane un altro!`; ok = false; }
+    else if (uguale >= 0) { tit = 'Nuova pagina'; sotto = `Questo è nel libro ✓ (mandala ${uguale + 1} di ${p})`; nuovo = true; }
     else if (ia >= 0) { tit = 'Aggiorna nel libro'; sotto = `Cambia il mandala ${ia + 1} con questo`; }
     else if (n >= p) { tit = 'Libro pieno'; sotto = 'Apri il libro per fare spazio'; ok = false; }
     else sotto = `Diventa il mandala ${n + 1} di ${p} del tuo libro`;
     $('mettiLibTit').textContent = tit; $('mettiLibSotto').textContent = sotto; $('mettiLib').disabled = !ok;
+    // già nel libro: lo stesso tasto dà un foglio pulito per il prossimo mandala
+    $('mettiLib').dataset.nuovo = nuovo ? '1' : '';
+    $('mettiIco').innerHTML = nuovo ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M12 11v6M9 14h6"/></svg>'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/><path d="M16.5 9.5v5M14 12h5" stroke-width="2.6"/></svg>';
     $('mettiBarra').style.width = (100 * Math.min(n, p) / p) + '%';
     aggiornaCopertine();
   }
   $('mettiLib').addEventListener('click', async () => {
+    if ($('mettiLib').dataset.nuovo) { nuovoMandala(); conta('mandala-nuova-pagina', 'Nuova pagina dopo il libro'); return; }
     if (!S.tratti.length || $('mettiLib').disabled) return;
     $('mettiLib').disabled = true;
     if (await mettiNelLibretto()) {

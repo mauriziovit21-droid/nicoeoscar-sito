@@ -131,6 +131,35 @@ p{margin:0}
 .prova svg{flex:none;width:34px;height:34px;margin-top:-2px}
 
 .album{position:relative}
+/* 20/12: in alto il titolo, sotto due metà: a sinistra si colora, a destra il mandala */
+.porta-mandala{display:none}
+html[lang=it] .porta-mandala{display:block}
+.pm-card{display:flex;flex-direction:column;align-items:center;gap:14px;padding:30px 22px 22px;text-decoration:none;color:var(--nero);transition:transform 220ms var(--esci)}
+.pm-card:hover{transform:rotate(-.6deg) translateY(-3px)}
+.pm-tag{position:absolute;left:50%;top:-18px;transform:translateX(-50%) rotate(-2deg);z-index:3;background:var(--crayon);color:#fff;font:800 15px/1 var(--body);padding:10px 16px;border-radius:999px;white-space:nowrap;box-shadow:0 8px 16px -8px rgb(0 0 0 / .5)}
+.pm-vista{position:relative;width:min(100%,440px);aspect-ratio:1;margin-bottom:6%}
+.pm-mandala{width:100%;height:100%;display:block;border-radius:50%}
+.pm-libro{position:absolute;right:-6%;bottom:-4%;width:38%;height:auto;transform:perspective(500px) rotateY(-18deg) rotate(4deg);border-radius:2px 5px 5px 2px;
+  box-shadow:1px 1px 0 #fff,2px 2px 0 #d8d8d8,3px 3px 0 #fff,4px 4px 0 #cfcfcf,12px 16px 22px rgb(0 0 0 / .35)}
+.pm-testo{font-size:17px;line-height:1.4;text-align:center;max-width:40ch}
+.pm-testo b{font-weight:800}
+.pm-btn{font-size:18px}
+@media (min-width:901px){
+  html[lang=it] .apertura .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"testo testo" "album mandala";align-items:start;row-gap:clamp(34px,4vw,54px)}
+  html[lang=it] .apertura .testo{grid-area:testo;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:32px;align-items:end}
+  html[lang=it] .apertura .social{grid-column:2;grid-row:1;justify-self:end;margin:0}
+  html[lang=it] .apertura h1{grid-column:1;grid-row:1/span 2;font-size:clamp(44px,5vw,72px)}
+  html[lang=it] .apertura .lead{grid-column:1;max-width:62ch}
+  html[lang=it] .apertura .azioni{grid-column:2;grid-row:2;margin:0;justify-self:end}
+  html[lang=it] .apertura .novita,html[lang=it] .apertura .prova{display:none}
+  html[lang=it] .album{grid-area:album}
+  html[lang=it] .porta-mandala{grid-area:mandala;display:flex;flex-direction:column;gap:34px}
+}
+/* telefono e tablet stretto: il mandala subito sotto al disegno da colorare */
+@media (max-width:900px){
+  .porta-mandala{order:3;margin-top:34px}
+  .apertura .testo{order:1} .album{order:2} .apertura .wrap>#tvNatale{order:4}
+}
 .album{display:flex;flex-direction:column;min-width:0}
 .apertura .wrap > *{min-width:0}
 .album .foglio{padding:clamp(10px,1.4vw,16px);transform:rotate(-1.4deg);width:100%;max-width:min(620px,calc(100svh - 300px));min-width:min(100%,420px);margin-left:auto}
@@ -501,6 +530,19 @@ html:not([lang=it]) .solo-it{display:none!important}
           </button>
           <p class="dida" data-t="vn_dida">Novità: la canzone di Natale!</p>
         </div>
+      </div>
+
+      <!-- a destra (solo IT): crea il tuo mandala e fanne un libro -->
+      <div class="porta-mandala solo-it" id="portaMandala">
+        <a class="foglio nastro pm-card" href="mandala/" data-goatcounter-click="home-porta-mandala">
+          <span class="pm-tag">Novità · Crea il tuo mandala</span>
+          <span class="pm-vista">
+            <img class="pm-mandala" src="img/cop/home_mandala.jpg" alt="Un mandala disegnato e colorato con il configuratore" width="480" height="480" loading="eager">
+            <img class="pm-libro" src="img/cop/home_libro_mandala.jpg" alt="Il libro personalizzato «I mandala di Sofia»" width="240" height="240" loading="lazy">
+          </span>
+          <span class="pm-testo"><b>Disegni in uno spicchio e si ripete in tutto il cerchio.</b> Poi lo colori, lo stampi gratis o ne fai un libro con il nome del tuo bambino.</span>
+          <span class="btn btn-nero pm-btn">Crea il tuo mandala<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
       </div>
 
       <div class="album" id="album">
@@ -979,7 +1021,7 @@ function sistemaNota(){
 }
 addEventListener("resize", () => sistemaNota());
 function disegna(){
-  document.documentElement.lang = lg;
+  document.documentElement.lang = lg; window.dispatchEvent(new Event("lingua"));
   document.querySelectorAll("[data-t]").forEach(e => e.innerHTML = testo(e.dataset.t));
   document.querySelectorAll(".lingue button").forEach(b => b.classList.toggle("on", b.dataset.lg === lg));
   libroDelDisegno();
@@ -1001,6 +1043,8 @@ const PASTELLI = [
 ];
 const DISEGNI = [
   {f:"img/album/ruspe_003.jpg", m:"img/album/mini/ruspe_003.jpg", libro:"ruspe", it:"L'escavatore", en:"The excavator", de:"Der Bagger"},
+  {f:"img/album/trattori_003.jpg", m:"img/album/mini/trattori_003.jpg", libro:"trattori", it:"Il trattorone", en:"The big tractor", de:"Der große Traktor"},
+  {f:"img/album/trattori_014.jpg", m:"img/album/mini/trattori_014.jpg", libro:"trattori", it:"La mietitrebbia", en:"The combine harvester", de:"Der Mähdrescher"},
   {f:"img/album/natale_006.jpg", m:"img/album/mini/natale_006.jpg", libro:"natale", it:"Il villaggio di Babbo Natale", en:"Santa's village", de:"Das Dorf vom Weihnachtsmann"},
   {f:"img/album/natale_007.jpg", m:"img/album/mini/natale_007.jpg", libro:"natale", it:"La ruspa nella neve", en:"The loader in the snow", de:"Der Radlader im Schnee", terra:0.36},
   {f:"img/album/natale_017.jpg", m:"img/album/mini/natale_017.jpg", libro:"natale", it:"La casa di Babbo Natale", en:"Santa's house", de:"Das Haus vom Weihnachtsmann", terra:0.76},
@@ -1166,7 +1210,7 @@ function carica(i){
     nero = new Uint8Array(muro);   /* le linee vere del disegno, prima di ingrossarle */
     chiudiFessure();
     const dd = DISEGNI[i]; /* cielo e terra: quota stimata a mano; sulle ruspe anche in automatico */
-    if (dd.terra) orizzonte(dd.terra, dd.esatto); else if (dd.libro === "ruspe") orizzonte();
+    if (dd.terra) orizzonte(dd.terra, dd.esatto); else if (dd.libro === "ruspe" || dd.libro === "trattori") orizzonte();
     for (const t of dd.tagli || []) segmento(muro, t);   /* tagli invisibili: chiudono le aperture troppo grandi (solo nel calcolo, non nel disegno) */
     calcolaRegioni(dd.buchi || (dd.libro === "natale" ? 6 : RAGGIO_BUCHI));
     cctx.clearRect(0, 0, N, N);
@@ -1482,8 +1526,8 @@ document.getElementById("formEmail").addEventListener("submit", ev => {
   if (m === 11 || (m === 12 && g <= 24) || qs.has("natale")) { document.getElementById("natale").classList.add("on"); document.getElementById("tvNatale").classList.add("on"); } })();
 /* video di Natale: su schermi stretti va sotto l'album, per non spingere giù il disegno da colorare */
 (function(){ const tv = document.getElementById("tvNatale"), mq = matchMedia("(max-width:900px)");
-  const metti = () => { if (mq.matches) document.getElementById("album").after(tv); else document.querySelector(".apertura .testo").append(tv); };
-  metti(); mq.addEventListener("change", metti); })();
+  const metti = () => { if (mq.matches) document.getElementById("album").after(tv); else (document.documentElement.lang === "it" ? document.getElementById("portaMandala") : document.querySelector(".apertura .testo")).append(tv); };
+  metti(); mq.addEventListener("change", metti); addEventListener("lingua", metti); })();
 
 /* ===== Video: si carica solo al clic ===== */
 document.querySelectorAll("button.yt[data-id]").forEach(b => b.addEventListener("click", () => {
