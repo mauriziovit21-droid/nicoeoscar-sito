@@ -249,6 +249,27 @@ html,body{overscroll-behavior:none}
 .opz-b .prezzo{font-family:var(--disp);font-weight:800;font-size:1.15rem;color:var(--nero)}
 .opz-b #ordina{font-size:1.15rem;min-height:56px;box-shadow:0 4px 0 var(--nero)}
 @media (orientation:portrait) and (min-width:441px){body.libretto .pannello{max-height:50dvh;overflow-y:auto}}
+/* tablet in verticale: pannello su due colonne, così il foglio è più grande */
+@media (orientation:portrait) and (min-width:600px){
+  .pannello{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:16px;row-gap:10px;align-items:start}
+  .pannello>.schede{grid-column:1/-1}
+  #pDisegna,#pTimbri,#pNome,#pColora{grid-column:1;grid-row:2/span 2}
+  .pannello>#comandi{grid-column:2;grid-row:2}
+  .pannello>#invitoLib{grid-column:2;grid-row:3}
+  #pLibretto{grid-column:1/-1}
+  #pDisegna .etichetta{display:none}
+  .scheda{min-height:50px}
+  .invito-lib small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #comandi{flex-wrap:nowrap} #comandi .vuoto{display:none}
+  .pannello{grid-template-rows:auto auto 1fr}
+  #pTimbri .consiglio,#pTimbri .etichetta,#pNome .etichetta{display:none}
+  #pTimbri,#pNome{gap:6px!important}
+  .forme{grid-template-columns:repeat(7,1fr);gap:4px}
+  .forme .tasto{min-width:0;min-height:46px;padding:2px}
+  .forme .tasto svg{width:30px;height:30px}
+  input[type=range]{height:34px}
+  #sorpresa{flex:1;justify-content:center;padding:6px 10px}
+}
 .opz-c{border:2px dashed #bbb;border-radius:14px;padding:0 12px}
 .opz-c summary{font-family:var(--disp);font-weight:800;font-size:.95rem;color:#555;padding:12px 0;cursor:pointer;list-style-position:inside}
 .opz-c-dentro{display:flex;flex-direction:column;gap:10px;padding-bottom:12px}
