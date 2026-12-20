@@ -166,6 +166,15 @@ button.carta{cursor:pointer;touch-action:manipulation}
 .pag .sposta button{flex:1;min-height:32px;border:2px solid var(--nero);border-radius:9px;background:#fff;color:var(--nero);font-weight:900;font-size:.9rem;cursor:pointer;padding:0;touch-action:manipulation}
 .pag .sposta button:disabled{opacity:.25;cursor:default}
 .pag.aperta .carta{box-shadow:0 0 0 4px var(--blu)}
+.pag .stella{position:absolute;top:-9px;left:-9px;width:32px;height:32px;border-radius:50%;background:#fff;color:#bbb;border:2.5px solid #ddd;display:grid;place-items:center;padding:0;cursor:pointer;
+  font-size:17px;line-height:1;box-shadow:0 1px 3px rgb(0 0 0 / .25);z-index:1;touch-action:manipulation}
+.pag .stella.su{background:var(--giallo);color:var(--nero);border-color:#fff}
+.pag.copertina .carta{box-shadow:0 0 0 4px var(--giallo)}
+.cop-scelta{margin:16px 0 4px;padding:14px 14px 12px;border:2px solid var(--nero);border-radius:16px;background:#FFFCF2}
+.cop-scelta h3{margin:0 0 2px!important;color:var(--nero)!important}
+.fondi{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.fondi button{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #ccc;cursor:pointer;padding:0;touch-action:manipulation}
+.fondi button[aria-pressed=true]{box-shadow:0 0 0 3px var(--nero)}
 .piccolo-campo{font-size:1.05rem;padding:8px 12px;font-family:var(--body);font-weight:700;resize:none}
 a.tasto{text-decoration:none}
 #libPronto a.tasto{background:var(--verde);color:#fff;border-color:var(--verde)}
@@ -1618,17 +1627,22 @@ html,body{overscroll-behavior:none}
   const COP_W = 2 * RIFILO + 2 * ABB, COP_H = LATO;                 // 438,15 × 222,25 mm
   const C = LATO / 2, IN = ABB + SICURO;                            // centro pagina, inizio zona sicura
   const CHIAVE_LIB = 'nicoeoscar-mandala-libretto';
-  let LIB = { pagine: 32, destra: true, titolo: '', dedica: '', mandala: [] };
+  let LIB = { pagine: 32, destra: true, titolo: '', dedica: '', mandala: [], fondo: 'giallo', cop: '' };
+  // colori della copertina (fondo, ombra del foglio); il nero del testo resta leggibile su tutti
+  const FONDI = { giallo: ['#FFC400', '#D9A600', 'Giallo'], azzurro: ['#7FD3FF', '#4FAED9', 'Azzurro'], rosa: ['#FFA3CF', '#E07BAE', 'Rosa'],
+    verde: ['#8EDB8A', '#5FB45B', 'Verde'], viola: ['#C3A6FF', '#9A7CE0', 'Viola'] };
+  const fondo = () => FONDI[LIB.fondo] ? LIB.fondo : 'giallo';
   const nuovoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
   try {
     const l = JSON.parse(localStorage.getItem(CHIAVE_LIB) || 'null');
-    if (l && Array.isArray(l.mandala)) LIB = { pagine: l.pagine === 40 ? 40 : 32, destra: l.destra !== false, titolo: String(l.titolo || ''), dedica: String(l.dedica || ''),
+    if (l && Array.isArray(l.mandala)) LIB = { pagine: l.pagine === 40 ? 40 : 32, destra: l.destra !== false, titolo: String(l.titolo || ''), dedica: String(l.dedica || ''), fondo: FONDI[l.fondo] ? l.fondo : 'giallo', cop: String(l.cop || ''),
       mandala: l.mandala.filter(m => m && SPICCHI.includes(m.n) && Array.isArray(m.tratti)).map(m => ({ ...m, id: m.id || nuovoId() })) };
   } catch (e) {}
   const salvaLib = () => { try { localStorage.setItem(CHIAVE_LIB, JSON.stringify(LIB)); return true; } catch (e) { return false; } };
   if (LIB.mandala.length) salvaLib();                               // i libretti salvati prima ricevono gli id
   // pagina 1 titolo, 2 dedica, ultima "Fine"; in mezzo i mandala (solo sulle dispari se dietro resta bianco)
   const posti = () => LIB.destra ? (LIB.pagine - 2) / 2 : LIB.pagine - 3;
+  const mandalaCop = () => posti() > 0 ? (LIB.mandala.find(m => m.id === LIB.cop) || LIB.mandala[0] || null) : null;   // scelto con ★, altrimenti il primo
   const titoloLib = () => (LIB.titolo || (S.nome && S.nome.t) || '').trim();
   // l'ordine delle pagine: lo stesso per la vista a schermo e per il PDF
   function composizione() {
@@ -1648,11 +1662,13 @@ html,body{overscroll-behavior:none}
 
   function cartaMandala(m, i, num, fuori) {
     const n = LIB.mandala.length;
-    return `<div class="pag mand${fuori ? ' fuori' : ''}${m.id === aperto ? ' aperta' : ''}">` +
+    const cop = !fuori && mandalaCop() === m;
+    return `<div class="pag mand${fuori ? ' fuori' : ''}${m.id === aperto ? ' aperta' : ''}${cop ? ' copertina' : ''}">` +
+      (fuori ? '' : `<button class="stella${cop ? ' su' : ''}" data-cop="${i}" aria-pressed="${cop}" aria-label="${cop ? 'È in copertina' : 'Metti in copertina'}">★</button>`) +
       `<button class="carta" data-apri="${i}" aria-label="Mandala ${i + 1}: tocca per cambiarlo"><img src="${m.mini || ''}" alt=""></button>` +
       `<button class="via" data-via="${i}" aria-label="Togli dal libretto">×</button>` +
       `<span class="sposta"><button data-su="${i}" ${i === 0 ? 'disabled' : ''} aria-label="Sposta prima">◀</button><button data-giu="${i}" ${i === n - 1 ? 'disabled' : ''} aria-label="Sposta dopo">▶</button></span>` +
-      `<span class="et">${num}</span></div>`;
+      `<span class="et">${num}${cop ? ' · copertina' : ''}</span></div>`;
   }
 
   // ----- anteprima del libro: le pagine vere (le stesse del PDF), da sfogliare -----
@@ -1684,8 +1700,8 @@ html,body{overscroll-behavior:none}
   }
   const statoPagine = () => (FONT ? 'f' : '-') + (logoDati ? 'l' : '-') + (logoCop ? 'g' : '-');
   function copFaccia(lato) {                                        // 'f' fronte, 'r' retro della copertina
-    const t = titoloLib(), m = LIB.mandala[0] && posti() > 0 ? LIB.mandala[0] : null;
-    return { k: `c${lato}|${statoPagine()}|${t}|${lato === 'f' && m ? chiave(m) : ''}`, nome: lato === 'f' ? 'Copertina' : 'Retro',
+    const t = titoloLib(), m = mandalaCop();
+    return { k: `c${lato}|${statoPagine()}|${fondo()}|${t}|${lato === 'f' && m ? chiave(m) : ''}`, nome: lato === 'f' ? 'Copertina' : 'Retro',
       fai: () => ritaglio(lato === 'f' ? ABB + RIFILO : ABB, copertinaSvg(t, lato === 'r' ? '' :
         m ? conStato(m, () => mandalaSvg(ABB + RIFILO * 1.5, 143, 114)) : segnaposto(ABB + RIFILO * 1.5, 143, 114))) };
   }
@@ -1758,7 +1774,9 @@ html,body{overscroll-behavior:none}
       `<div class="libro3d" id="libro3d" role="img" aria-label="Anteprima del libro: tocca o scorri per sfogliarlo"></div>` +
       `<div class="sfoglia-com"><button class="tasto" id="libPrima" data-gira="-1" aria-label="Pagina prima">◀</button><span id="libPos" aria-live="polite"></span><button class="tasto" id="libDopo" data-gira="1" aria-label="Pagina dopo">▶</button></div>` +
       `<p class="sotto">${LIB.pagine} pagine + copertina · quadrato 21,6 cm · sono proprio le pagine che stampi</p></div>` +
-      `<h3 class="sistema">Sistema i tuoi mandala</h3><p class="sotto">Tocca un mandala per cambiarlo, ◀ ▶ per spostarlo, × per toglierlo</p><div class="pagine">`;
+      `<div class="cop-scelta"><h3>La tua copertina</h3><p class="sotto">Scegli il colore. Per cambiare il mandala davanti tocca la ★ sul mandala che ti piace di più.</p><div class="fondi">` +
+      Object.entries(FONDI).map(([k, [c, , n]]) => `<button data-fondo="${k}" style="background:${c}" aria-pressed="${k === fondo()}" aria-label="Copertina ${n}" title="${n}"></button>`).join('') + `</div></div>` +
+      `<h3 class="sistema">Sistema i tuoi mandala</h3><p class="sotto">Tocca un mandala per cambiarlo, ◀ ▶ per spostarlo, × per toglierlo, ★ per metterlo in copertina</p><div class="pagine">`;
     composizione().forEach((x, k) => {
       const num = k + 1;
       if (x.t === 'sorpresa') h += `<div class="pag sorp"><button class="carta" data-nuovo="1" aria-label="Posto libero: tocca per disegnare un mandala">${STELLA_SVG}a sorpresa</button><span class="et">${num} · posto libero</span></div>`;
@@ -1934,6 +1952,8 @@ html,body{overscroll-behavior:none}
       gira(e.clientX > r.left + r.width / 2 ? 1 : -1); return;
     }
     if ((b = q('gira'))) { gira(+b.dataset.gira); return; }
+    if ((b = q('fondo'))) { LIB.fondo = b.dataset.fondo; vista = 0; cambiato(); conta('mandala-copertina-colore', 'Colore copertina ' + LIB.fondo); return; }
+    if ((b = q('cop'))) { const m = LIB.mandala[+b.dataset.cop]; if (m) { LIB.cop = m.id; vista = 0; cambiato(); conta('mandala-copertina-mandala', 'Mandala in copertina'); } return; }
     if ((b = q('via'))) { const m = LIB.mandala.splice(+b.dataset.via, 1)[0]; if (m && m.id === aperto) aperto = null; cambiato(); aggiornaInvito(); return; }
     if ((b = q('su'))) { const i = +b.dataset.su; if (i > 0) { [LIB.mandala[i - 1], LIB.mandala[i]] = [LIB.mandala[i], LIB.mandala[i - 1]]; cambiato(); } return; }
     if ((b = q('giu'))) { const i = +b.dataset.giu; if (i < LIB.mandala.length - 1) { [LIB.mandala[i + 1], LIB.mandala[i]] = [LIB.mandala[i], LIB.mandala[i + 1]]; cambiato(); } return; }
@@ -1991,25 +2011,29 @@ html,body{overscroll-behavior:none}
   }
   function copertinaSvg(t, mandalaFronte) {
     const fx = ABB + RIFILO + RIFILO / 2, bx = ABB + RIFILO / 2;     // centri di fronte e retro (piega a metà, niente dorso)
-    let s = `<rect x="0" y="0" width="${COP_W.toFixed(3)}" height="${COP_H.toFixed(3)}" fill="#FFC400"/>`;
+    let s = `<rect x="0" y="0" width="${COP_W.toFixed(3)}" height="${COP_H.toFixed(3)}" fill="${FONDI[fondo()][0]}"/>`;
     // fronte: titolo e il primo mandala sul foglio con lo scotch
     if (t) s += testoSvg('I mandala di', fx, 40, 10) + testoSvg(t, fx, 69, altPer(t, 20, 170));
     else s += testoSvg('I miei mandala', fx, 60, 15);
-    s += `<rect x="${f1(fx - 60)}" y="83" width="124" height="124" rx="3" fill="#D9A600"/><rect x="${f1(fx - 62)}" y="81" width="124" height="124" rx="3" fill="#fff"/>` + mandalaFronte +
+    s += `<rect x="${f1(fx - 60)}" y="83" width="124" height="124" rx="3" fill="${FONDI[fondo()][1]}"/><rect x="${f1(fx - 62)}" y="81" width="124" height="124" rx="3" fill="#fff"/>` + mandalaFronte +
       `<rect x="${f1(fx - 66)}" y="77" width="30" height="9" fill="#F0E8D6" transform="rotate(-8 ${f1(fx - 51)} 81.5)"/>` +
       `<rect x="${f1(fx + 36)}" y="77" width="30" height="9" fill="#F0E8D6" transform="rotate(7 ${f1(fx + 51)} 81.5)"/>`;
     // retro: logo e due righe; l'angolo in basso a destra resta libero per il codice a barre
-    s += immagine(logoCop, bx - 13, 42, 26) + testoSvg('Un libro di mandala da colorare', bx, 92, 6.2);
+    s += immagine(logoCop && logoCop[fondo()], bx - 13, 42, 26) + testoSvg('Un libro di mandala da colorare', bx, 92, 6.2);
     if (t) s += testoSvg('creato da ' + t, bx, 106, altPer('creato da ' + t, 6.2, 160));
     s += testoSvg('con Nico e Oscar', bx, t ? 120 : 106, 6.2) + testoSvg('nicoeoscar.it', bx, t ? 140 : 126, 7);
     return s;
   }
   let logoCop = null;
-  async function logoGiallo() {                                     // logo a colori su fondo giallo, senza trasparenze
+  async function logoGiallo() {                                     // logo a colori sul fondo di ogni colore di copertina, senza trasparenze
     const im = new Image(); im.src = '../img/logo.png'; await im.decode();
-    const c = document.createElement('canvas'); c.width = c.height = 320;
-    const x = c.getContext('2d'); x.fillStyle = '#FFC400'; x.fillRect(0, 0, 320, 320); x.drawImage(im, 0, 0, 320, 320);
-    return c.toDataURL('image/jpeg', .92);
+    const out = {};
+    for (const [k, [col]] of Object.entries(FONDI)) {
+      const c = document.createElement('canvas'); c.width = c.height = 320;
+      const x = c.getContext('2d'); x.fillStyle = col; x.fillRect(0, 0, 320, 320); x.drawImage(im, 0, 0, 320, 320);
+      out[k] = c.toDataURL('image/jpeg', .92);
+    }
+    return out;
   }
 
   // stampa a casa: fogli A4 orizzontali con 2 pagine per lato, in ordine da libretto (fronte-retro, piega a metà, pinza al centro).
@@ -2051,7 +2075,7 @@ html,body{overscroll-behavior:none}
       if (!logoCop) logoCop = await logoGiallo().catch(() => null);
       const t = titoloLib(), comp = composizione();
       const disegni = comp.map(x => x.t === 'mandala' ? x.m : x.t === 'sorpresa' ? (z => ({ n: z.n, specchio: true, tratti: z.tratti, nome: null }))(creaSorpresa()) : null);
-      const fronte = conStato(disegni.find(Boolean), () => mandalaSvg(ABB + RIFILO * 1.5, 143, 114));   // in copertina il primo mandala
+      const fronte = conStato(mandalaCop() || disegni.find(Boolean), () => mandalaSvg(ABB + RIFILO * 1.5, 143, 114));   // in copertina quello scelto (o il primo)
       const pagine = comp.map((x, i) => x.t === 'titolo' ? paginaTitolo(t) : x.t === 'dedica' ? paginaDedica(t) : x.t === 'fine' ? paginaFine() :
         x.t === 'bianca' ? '' : conStato(disegni[i], () => mandalaSvg(C, C, 184)));
       const prop = { title: t ? `I mandala di ${t}` : 'I miei mandala', author: 'Nico e Oscar · nicoeoscar.it', creator: 'nicoeoscar.it/mandala' };
