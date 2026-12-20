@@ -219,6 +219,91 @@ a.tasto{text-decoration:none}
 #finGrazie p+p{margin-top:10px}
 .grazie{margin-top:16px!important;background:#E6F6EC;border-radius:14px;padding:14px;font-weight:800}
 
+/* ---------- 20/12: libro personalizzato, zoom, avanzamento ---------- */
+html,body{overscroll-behavior:none}
+.foglio{touch-action:none}
+.area{overflow:hidden;border-radius:2px}
+.zoom{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
+.zoom-via{position:absolute;top:8px;right:8px;z-index:4;display:inline-flex;align-items:center;gap:5px;font-family:var(--disp);font-weight:800;font-size:.9rem;
+  background:#fff;color:var(--nero);border:2.5px solid var(--nero);border-radius:999px;padding:6px 12px 6px 8px;min-height:44px;box-shadow:0 3px 0 var(--nero);cursor:pointer;touch-action:manipulation}
+.zoom-via svg{width:20px;height:20px}
+/* barra di avanzamento */
+.barra{display:block;height:12px;border-radius:12px;background:#ececec;border:2px solid var(--nero);overflow:hidden}
+.barra>span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--verde),#3fd07f);border-radius:12px;transition:width 500ms var(--esci)}
+.barra.mini{height:8px;border-width:1.5px;margin-top:5px;max-width:200px}
+.progresso{display:flex;align-items:center;gap:10px;background:#FFF6D6;border-radius:16px;padding:8px 10px}
+.progresso .amici{width:44px;height:auto;flex:none}
+.prog-testo{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.prog-testo b{font-family:var(--disp);font-weight:800;font-size:1.05rem;line-height:1.15}
+.prog-testo .consiglio{font-size:.85rem;line-height:1.3}
+.personalizza{display:grid;gap:4px}
+.personalizza .etichetta{min-width:0;font-size:.82rem}
+/* le tre strade del libretto */
+.opz{border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:7px}
+.opz p{margin:0;font-weight:600;font-size:.9rem;line-height:1.3;color:#333}
+.opz small{font-weight:700;font-size:.76rem;color:#666;line-height:1.3}
+.opz-tit{font-family:var(--disp);font-weight:800;font-size:1.12rem;letter-spacing:.02em;text-transform:uppercase;line-height:1.1}
+.opz-a{background:#F3F7FF;border:2.5px solid var(--blu)}
+.opz-a .tasto{background:var(--blu);color:#fff;border-color:var(--blu)}
+.opz-b.ordina{margin-top:0}
+.opz-b .prezzo{font-family:var(--disp);font-weight:800;font-size:1.15rem;color:var(--nero)}
+.opz-b #ordina{font-size:1.15rem;min-height:56px;box-shadow:0 4px 0 var(--nero)}
+@media (orientation:portrait) and (min-width:441px){body.libretto .pannello{max-height:50dvh;overflow-y:auto}}
+.opz-c{border:2px dashed #bbb;border-radius:14px;padding:0 12px}
+.opz-c summary{font-family:var(--disp);font-weight:800;font-size:.95rem;color:#555;padding:12px 0;cursor:pointer;list-style-position:inside}
+.opz-c-dentro{display:flex;flex-direction:column;gap:10px;padding-bottom:12px}
+.compra-fissa{position:sticky;bottom:-8px;z-index:2;display:flex;gap:8px;background:#fff;padding:8px 0 10px;box-shadow:0 -10px 12px -8px rgb(0 0 0 / .18)}
+.compra-fissa .tasto{flex:1 1 0;flex-direction:row;min-height:50px;font-size:1rem}
+.compra-fissa .grande{flex:1.4 1 0;background:var(--verde);border-color:var(--nero);box-shadow:0 4px 0 var(--nero)}
+/* finestra piccola centrata (aggiungi al libro, benvenuto) */
+.finestra.stretta{width:min(420px,calc(100vw - 24px))}
+.dentro.centro{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.dentro.centro h2{margin:0 8px}
+.dentro.centro .tasto.riga-intera{justify-content:center}
+.ag-mini{width:150px;height:150px;border:2.5px solid var(--nero);border-radius:8px;background:#fff;box-shadow:4px 4px 0 var(--nero)}
+.link-piccolo{background:none;border:0;font-family:var(--body);font-weight:700;font-size:.88rem;color:#555;text-decoration:underline;padding:8px;cursor:pointer;min-height:44px}
+.spunte{list-style:none;margin:0;padding:0;display:grid;gap:4px;text-align:left;font-weight:700;font-size:1rem}
+.spunte li::before{content:"✓";display:inline-grid;place-items:center;width:22px;height:22px;margin-right:8px;border-radius:50%;background:var(--verde);color:#fff;font-weight:900;font-size:.8rem}
+.prezzo-piccolo{font-family:var(--disp);font-weight:800;font-size:1rem;color:#444;margin:0!important}
+#finBenvenuto .campo{text-align:center}
+/* libro in 3D (copertina vera, generata come il PDF) */
+.volume-scena{perspective:900px;padding:6px 18px 14px}
+.volume{position:relative;width:150px;aspect-ratio:1;border-radius:2px 6px 6px 2px;background:var(--giallo) center/cover no-repeat;transform:rotateY(-22deg) rotateX(5deg);transform-style:preserve-3d;
+  box-shadow:1px 1px 0 #fff,2px 2px 0 #d8d8d8,3px 3px 0 #fff,4px 4px 0 #d8d8d8,5px 5px 0 #fff,6px 6px 0 #cfcfcf,14px 18px 24px rgb(0 0 0 / .35)}
+.volume::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,rgb(0 0 0 / .22),rgb(0 0 0 / 0) 7%,rgb(255 255 255 / .18) 9%,rgb(255 255 255 / 0) 22%)}
+.volume.piccolo{width:34px;transform:rotateY(-18deg);box-shadow:1px 1px 0 #fff,2px 2px 0 #cfcfcf,4px 5px 8px rgb(0 0 0 / .3)}
+/* invito sotto il foglio: il mio libro */
+.invito-lib .apri{gap:7px;padding:4px 10px 4px 8px;perspective:300px;text-align:left;line-height:1.05}
+.metti-testo{min-width:0;display:block}
+/* Nico e Oscar fanno il tifo */
+.evviva{width:max-content;position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:10px;
+  background:#fff;border:3px solid var(--nero);border-radius:18px;padding:6px 16px 6px 8px;box-shadow:0 5px 0 var(--nero);max-width:calc(100vw - 20px);animation:evviva 3.2s var(--esci) both;pointer-events:none}
+.evviva img{width:40px;height:auto}
+.evviva b{font-family:var(--disp);font-weight:800;font-size:1.08rem;line-height:1.15}
+@keyframes evviva{0%{opacity:0;transform:translate(-50%,-20px) scale(.9)}10%,85%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-10px)}}
+@media (prefers-reduced-motion:reduce){.evviva{animation:none}}
+/* sfoglia il libro */
+.sfoglia{display:flex;flex-direction:column;align-items:center;gap:8px;margin:4px 0 14px}
+.libro3d{position:relative;width:min(100%,560px);aspect-ratio:2/1;perspective:2200px;touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none;transition:transform 450ms var(--esci)}
+.libro3d.chiuso-av{transform:translateX(-25%)} .libro3d.chiuso-ind{transform:translateX(25%)}
+.libro3d .lato{position:absolute;top:0;width:50%;height:100%;background:#fff;overflow:hidden}
+.libro3d .lato img,.libro3d .faccia img{width:100%;height:100%;display:block}
+.libro3d .sx{left:0;border-radius:4px 0 0 4px;box-shadow:-3px 4px 10px rgb(0 0 0 / .18),inset -14px 0 16px -12px rgb(0 0 0 / .3)}
+.libro3d .dx{right:0;border-radius:0 4px 4px 0;box-shadow:3px 4px 10px rgb(0 0 0 / .18),inset 14px 0 16px -12px rgb(0 0 0 / .3)}
+.libro3d .lato.vuoto{visibility:hidden}
+.libro3d .foglio3d{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:0 50%;transform-style:preserve-3d;transition:transform 650ms cubic-bezier(.45,.05,.3,1);z-index:3}
+.libro3d .faccia{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;overflow:hidden}
+.libro3d .faccia.retro{transform:rotateY(180deg)}
+.libro3d .faccia::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgb(0 0 0 / .14),transparent 18%)}
+.libro3d .faccia.retro::after{background:linear-gradient(270deg,rgb(0 0 0 / .14),transparent 18%)}
+.sfoglia-com{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:800}
+.sfoglia-com .tasto{min-width:52px}
+.sfoglia-com span{min-width:150px;text-align:center;font-size:.95rem}
+.pag-cartellino{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);font-family:var(--disp);font-weight:800;font-size:.75rem;color:var(--blu);background:#F3F7FF;border-radius:8px;padding:2px 8px;white-space:nowrap}
+.vista-lib h3.sistema{color:var(--nero);margin-top:6px}
+.sfoglia h2{align-self:stretch}
+.vista-lib .spunte{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));font-size:.9rem;margin:2px 0 4px}
+
 /* orizzontale (tablet, PC): foglio a sinistra, pannello a destra */
 @media (orientation:landscape) and (min-width:700px){
   main{flex-direction:row;align-items:stretch;gap:14px;padding:0 14px calc(12px + env(safe-area-inset-bottom))}
@@ -248,6 +333,13 @@ a.tasto{text-decoration:none}
   #pTimbri{gap:4px!important}
   input[type=range]{height:34px}
   .tasto.riga-intera{min-height:42px}
+  /* 20/12: più spazio al foglio */
+  #pDisegna .etichetta{display:none}
+  .invito-lib small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .invito-lib .ico,.invito-lib .metti:not(:disabled) .ico{width:36px;height:36px}
+  .invito-lib .ico svg{width:22px;height:22px}
+  .barra.mini{margin-top:3px}
+  .evviva b{font-size:1rem}
 }
 </style>
 </head>
@@ -261,7 +353,8 @@ a.tasto{text-decoration:none}
 <main>
   <div class="palco">
     <div class="foglio">
-      <div class="area">
+      <div class="area" id="area">
+        <div class="zoom" id="zoom">
         <canvas id="colori" width="1000" height="1000"></canvas>
         <svg id="tavola" viewBox="-500 -500 1000 1000" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Il tuo mandala">
           <defs>
@@ -290,8 +383,10 @@ a.tasto{text-decoration:none}
           <circle id="selezione" fill="none" stroke="#1E5BFF" stroke-width="5" stroke-dasharray="12 9" pointer-events="none" display="none"/>
           <path id="misura" d="M0 0" fill="none" stroke="none" opacity="0" pointer-events="none"/>
         </svg>
+        </div>
         <span class="firma">nicoeoscar.it</span>
       </div>
+      <button class="zoom-via" id="zoomVia" type="button" hidden aria-label="Rimetti il foglio intero"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Foglio intero</button>
     </div>
     <!-- nel Libretto: tutte le pagine come verranno stampate -->
     <div class="vista-lib" id="vistaLib" hidden></div>
@@ -372,28 +467,63 @@ a.tasto{text-decoration:none}
         <button class="tasto" id="libEsci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Torna al mandala</button>
         <button class="tasto" id="libNuovo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Nuovo mandala</button>
       </div>
-      <p class="consiglio" id="libConto"></p>
-      <button class="tasto riga-intera aggiungi" id="libAggiungi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/></svg><span id="libAggiungiTesto">Metti nel libretto il mandala che hai sul foglio</span></button>
-      <div class="riga"><span class="etichetta">Pagine</span><span class="riga" id="libPagine">
-        <button class="tasto" data-p="16">16</button><button class="tasto" data-p="20">20</button>
-      </span></div>
-      <label class="interruttore"><input type="checkbox" id="libDestra" checked> Pagina bianca dietro ogni disegno</label>
-      <input class="campo piccolo-campo" id="libTitolo" type="text" maxlength="14" placeholder="Nome in copertina" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Nome in copertina">
-      <textarea class="campo piccolo-campo" id="libDedica" maxlength="110" rows="2" placeholder="Dedica (se resta vuota: righe da scrivere a mano)" aria-label="Dedica"></textarea>
-      <button class="tasto grande riga-intera" id="libCrea"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/></svg><span id="libCreaTesto">Crea i PDF per la stampa</span></button>
-      <div id="libPronto" hidden style="display:flex;flex-direction:column;gap:8px">
-        <a class="tasto riga-intera" id="libCasa" href="#" target="_blank" rel="noopener">Stampa a casa (fogli A4)</a>
-        <p class="consiglio piccola" style="margin:0">Stampa fronte-retro girando sul lato corto, tieni i fogli in ordine, piegali a metà tutti insieme e pinzali sulla piega.</p>
-        <a class="tasto riga-intera" id="libInterno" href="#" target="_blank" rel="noopener">Scarica le pagine</a>
-        <a class="tasto riga-intera" id="libCopertina" href="#" target="_blank" rel="noopener">Scarica la copertina</a>
-        <div class="ordina" id="ordinaBox" hidden>
-          <b>Lo vuoi stampato e spedito a casa?</b>
-          <p>Libretto quadrato 21,6 cm, copertina a colori lucida, pagine bianche da colorare, punti metallici.</p>
-          <button class="tasto grande riga-intera" id="ordina" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></svg>Ordinalo stampato · 19,90 €</button>
-          <small>Spedizione compresa · solo in Italia · arriva in circa 4-5 settimane</small>
+      <!-- a che punto è il libro: barra e Nico e Oscar che fanno il tifo -->
+      <div class="progresso">
+        <img class="amici" src="amici.png" alt="" width="128" height="180">
+        <div class="prog-testo">
+          <b id="libMsg">Il tuo libro</b>
+          <div class="barra" role="progressbar" aria-label="Disegni nel libro" aria-valuemin="0" id="libBarraBox"><span id="libBarra"></span></div>
+          <p class="consiglio" id="libConto"></p>
         </div>
       </div>
-      <p class="consiglio piccola">Escono 3 file: uno A4 da stampare a casa e due (pagine e copertina) da dare alla tipografia o da caricare su Lulu, per un libretto quadrato 21,6 × 21,6 cm con i punti metallici, già con i 3 mm di abbondanza per il taglio.</p>
+      <button class="tasto riga-intera aggiungi" id="libAggiungi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/></svg><span id="libAggiungiTesto">Metti nel libretto il mandala che hai sul foglio</span></button>
+      <div class="personalizza">
+        <label class="etichetta" for="libTitolo">Nome in copertina</label>
+        <input class="campo piccolo-campo" id="libTitolo" type="text" maxlength="14" placeholder="Nome in copertina" autocomplete="off" autocapitalize="words" spellcheck="false">
+        <label class="etichetta" for="libDedica">Dedica</label>
+        <textarea class="campo piccolo-campo" id="libDedica" maxlength="110" rows="2" placeholder="Se resta vuota: righe da scrivere a mano"></textarea>
+      </div>
+
+      <!-- A: gratis -->
+      <div class="opz opz-a">
+        <b class="opz-tit">Stampa gratis a casa</b>
+        <p>Scarica il tuo libro in PDF e stampalo quando vuoi.</p>
+        <button class="tasto riga-intera" id="libGratis" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10.5l5 5 5-5M4.5 20h15"/></svg><span id="libGratisTesto">Scarica il PDF gratis</span></button>
+        <small>Fogli A4 fronte-retro (gira sul lato corto): tienili in ordine, piegali a metà tutti insieme e pinzali sulla piega.</small>
+      </div>
+
+      <!-- B: stampato e spedito (il pagamento è quello di sempre: finestra #finOrdine) -->
+      <div class="opz opz-b ordina" id="ordinaBox" hidden>
+        <b class="opz-tit">Ordina il tuo libro</b>
+        <p>Ricevi il tuo libro personalizzato direttamente a casa.</p>
+        <p class="prezzo">19,90 € – Spedizione inclusa</p>
+        <button class="tasto grande riga-intera" id="ordina" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></svg><span id="ordinaTesto">Ordina il libro · 19,90 €</span></button>
+        <small>Quadrato 21,6 cm, copertina a colori lucida, punti metallici · solo in Italia · arriva in circa 4-5 settimane</small>
+      </div>
+
+      <!-- C: per chi lo porta in tipografia o lo carica da sé su Lulu -->
+      <details class="opz-c" id="libTipo">
+        <summary>Opzioni per la tipografia</summary>
+        <div class="opz-c-dentro">
+          <div class="riga"><span class="etichetta">Pagine</span><span class="riga" id="libPagine">
+            <button class="tasto" data-p="16">16</button><button class="tasto" data-p="20">20</button>
+          </span></div>
+          <label class="interruttore"><input type="checkbox" id="libDestra" checked> Pagina bianca dietro ogni disegno</label>
+          <button class="tasto riga-intera" id="libCrea"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/></svg><span id="libCreaTesto">Prepara i file per la tipografia</span></button>
+          <div id="libPronto" hidden style="display:flex;flex-direction:column;gap:8px">
+            <a class="tasto riga-intera" id="libInterno" href="#" target="_blank" rel="noopener">Scarica le pagine</a>
+            <a class="tasto riga-intera" id="libCopertina" href="#" target="_blank" rel="noopener">Scarica la copertina</a>
+            <a class="tasto riga-intera" id="libCasa" href="#" target="_blank" rel="noopener">Stampa a casa (fogli A4)</a>
+          </div>
+          <p class="consiglio piccola">Pagine e copertina separate, per la tipografia o per Lulu: libretto quadrato 21,6 × 21,6 cm con i punti metallici, già con i 3 mm di abbondanza per il taglio. La copertina è un unico foglio (retro + fronte, senza dorso).</p>
+        </div>
+      </details>
+
+      <!-- sul telefono il tasto per ordinare resta sempre a portata di dito -->
+      <div class="compra-fissa" id="compraFissa" hidden>
+        <button class="tasto" id="fissaGratis" type="button">PDF gratis</button>
+        <button class="tasto grande" id="fissaOrdina" type="button">Ordina · 19,90 €</button>
+      </div>
     </div>
 
     <div class="riga" id="comandi">
@@ -407,9 +537,9 @@ a.tasto{text-decoration:none}
     <div class="invito-lib" id="invitoLib">
       <button class="metti" id="mettiLib" type="button">
         <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/><path d="M16.5 9.5v5M14 12h5" stroke-width="2.6"/></svg></span>
-        <span><b id="mettiLibTit">Metti nel libretto</b><small id="mettiLibSotto">Raccogli i tuoi mandala in un libretto col nome in copertina</small></span>
+        <span class="metti-testo"><b id="mettiLibTit">Metti nel libretto</b><small id="mettiLibSotto">Raccogli i tuoi mandala in un libretto col nome in copertina</small><span class="barra mini" aria-hidden="true"><span id="mettiBarra"></span></span></span>
       </button>
-      <button class="apri" id="vaiLibretto" type="button" aria-label="Apri il libretto">Apri<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="apri" id="vaiLibretto" type="button" aria-label="Apri il tuo libro"><span class="volume piccolo" id="miniLibro" aria-hidden="true"></span><span class="apri-t">Il mio<br>libro</span></button>
     </div>
   </section>
 </main>
@@ -471,6 +601,40 @@ a.tasto{text-decoration:none}
     <p>Per qualsiasi cosa scrivi a <a href="mailto:info@nicoeoscar.it">info@nicoeoscar.it</a> indicando il codice dell'ordine.</p>
   </div>
 </dialog>
+
+<!-- prima di andare al libro (o di cambiare foglio): il mandala sul foglio non è ancora nel libro -->
+<dialog class="finestra stretta" id="finAggiungi" aria-labelledby="agTit">
+  <div class="dentro centro">
+    <button class="chiudi" id="agChiudi" aria-label="Chiudi e continua a disegnare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <img class="ag-mini" id="agMini" alt="Il mandala che hai sul foglio" width="150" height="150">
+    <h2 id="agTit">Vuoi aggiungere questo mandala al tuo libro?</h2>
+    <p class="consiglio" id="agSotto"></p>
+    <button class="tasto grande riga-intera" id="agSi" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/><path d="M16.5 9.5v5M14 12h5"/></svg><span id="agSiTesto">Aggiungi al mio libro</span></button>
+    <button class="tasto riga-intera" id="agNo" type="button">Continua a disegnare</button>
+    <button class="link-piccolo" id="agSalta" type="button">Vai avanti senza aggiungerlo</button>
+  </div>
+</dialog>
+
+<!-- prima visita: il libro personalizzato, una volta sola -->
+<dialog class="finestra stretta" id="finBenvenuto" aria-labelledby="bvTit">
+  <div class="dentro centro">
+    <button class="chiudi" id="bvChiudi" aria-label="Chiudi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="volume-scena"><div class="volume" id="bvLibro"></div></div>
+    <h2 id="bvTit">Trasforma i tuoi disegni in un vero libro!</h2>
+    <ul class="spunte">
+      <li>Crea i tuoi mandala</li>
+      <li>Personalizza la copertina</li>
+      <li>Scarica gratuitamente il PDF</li>
+      <li>Ricevi il tuo libro direttamente a casa</li>
+    </ul>
+    <p class="prezzo-piccolo">19,90 € – Spedizione inclusa</p>
+    <input class="campo piccolo-campo" id="bvNome" type="text" maxlength="14" placeholder="Il nome per la copertina" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Il nome per la copertina">
+    <button class="tasto grande riga-intera" id="bvVia" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M13.5 6.5l4 4"/></svg>Inizia a disegnare</button>
+  </div>
+</dialog>
+
+<!-- Nico e Oscar fanno il tifo -->
+<div class="evviva" id="evviva" role="status" aria-live="polite" hidden><img src="amici.png" alt="" width="128" height="180"><b id="evvivaTesto"></b></div>
 
 <script>
 (() => {
@@ -667,7 +831,7 @@ a.tasto{text-decoration:none}
     $('rifai').disabled = !avanti.length;
     mostraSelezione();
     if (libPronta) aggiornaInvito();
-    try { localStorage.setItem(CHIAVE, JSON.stringify({ ...S, spessore })); } catch (e) {}
+    try { localStorage.setItem(CHIAVE, JSON.stringify({ ...S, spessore, aperto: libPronta ? aperto : null })); } catch (e) {}
   }
 
   // ---------- linea morbida ----------
@@ -698,20 +862,79 @@ a.tasto{text-decoration:none}
     return d;
   }
 
+  // ---------- zoom con due dita (e Ctrl + rotellina / pizzico del touchpad) ----------
+  const areaEl = $('area'), zoomEl = $('zoom');
+  const Z = { s: 1, x: 0, y: 0 }, dita = new Map();
+  let gesto = null, fermo = false;                                  // fermo: dopo il pizzico non si disegna finché non si alzano tutte le dita
+  const tra = (v, a, b) => Math.min(b, Math.max(a, v));
+  function mettiZoom() {
+    const w = areaEl.clientWidth, h = areaEl.clientHeight;
+    Z.s = tra(Z.s, 1, 4); Z.x = tra(Z.x, w - w * Z.s, 0); Z.y = tra(Z.y, h - h * Z.s, 0);
+    if (Z.s < 1.02) { Z.s = 1; Z.x = 0; Z.y = 0; }
+    zoomEl.style.transform = Z.s === 1 ? '' : `translate(${Z.x.toFixed(1)}px,${Z.y.toFixed(1)}px) scale(${Z.s.toFixed(4)})`;
+    $('zoomVia').hidden = Z.s === 1;
+  }
+  function zoomIntero() { Z.s = 1; Z.x = 0; Z.y = 0; mettiZoom(); }
+  $('zoomVia').addEventListener('click', zoomIntero);
+  addEventListener('resize', zoomIntero);
+  function zoomVerso(cx, cy, s) {                                    // cx, cy: punto dell'area che resta fermo
+    const px = (cx - Z.x) / Z.s, py = (cy - Z.y) / Z.s;
+    Z.s = tra(s, 1, 4); Z.x = cx - px * Z.s; Z.y = cy - py * Z.s; mettiZoom();
+  }
+  areaEl.addEventListener('wheel', e => {
+    if (!e.ctrlKey || modo === 'libretto') return;
+    e.preventDefault();
+    const r = areaEl.getBoundingClientRect();
+    zoomVerso(e.clientX - r.left, e.clientY - r.top, Z.s * Math.exp(-e.deltaY * 0.01));
+  }, { passive: false });
+  function inizioGesto() {
+    const [a, b] = [...dita.values()], r = areaEl.getBoundingClientRect();
+    gesto = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, mx: (a.x + b.x) / 2 - r.left, my: (a.y + b.y) / 2 - r.top, s: Z.s, x: Z.x, y: Z.y };
+  }
+  function muoviGesto() {
+    const [a, b] = [...dita.values()], r = areaEl.getBoundingClientRect();
+    const d = Math.hypot(a.x - b.x, a.y - b.y) || 1, mx = (a.x + b.x) / 2 - r.left, my = (a.y + b.y) / 2 - r.top;
+    const s = tra(gesto.s * d / gesto.d, 1, 4), px = (gesto.mx - gesto.x) / gesto.s, py = (gesto.my - gesto.y) / gesto.s;
+    Z.s = s; Z.x = mx - px * s; Z.y = my - py * s; mettiZoom();
+  }
+  // il secondo dito arriva: quello che il primo aveva iniziato si annulla
+  function annullaPrimoDito() {
+    tocco = null;
+    if (attivo === null) return;
+    if (pathCorrente) { pathCorrente.remove(); pathCorrente = null; punti = []; }
+    else if (trascina || (gommaAttiva && cancellati)) { trascina = null; const s = indietro.pop(); if (s) ripristina(s); }
+    else if (gommaAttiva) indietro.pop();
+    try { svg.releasePointerCapture(attivo); } catch (e) {}
+    attivo = null; aggiorna();
+  }
+
   // ---------- puntatore: dito, penna, mouse ----------
-  let attivo = null, punti = [], liscio = null, pathCorrente = null, attesa = false, cancellati = 0;
+  let attivo = null, punti = [], liscio = null, pathCorrente = null, attesa = false, cancellati = 0, tocco = null;
   function puntoSvg(e) {
     const m = svg.getScreenCTM().inverse();
     return [e.clientX * m.a + e.clientY * m.c + m.e, e.clientX * m.b + e.clientY * m.d + m.f];
   }
 
   svg.addEventListener('pointerdown', e => {
-    if (attivo !== null) return;                       // secondo dito: ignorato
+    if (e.pointerType === 'touch') {
+      dita.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (dita.size === 2 && modo !== 'libretto') {
+        e.preventDefault(); annullaPrimoDito(); fermo = true; inizioGesto();
+        for (const id of dita.keys()) try { svg.setPointerCapture(id); } catch (err) {}
+        return;
+      }
+      if (dita.size > 2 || fermo) return;
+    }
+    if (attivo !== null) return;                       // secondo puntatore che non è un dito: ignorato
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     e.preventDefault();
     const q = puntoSvg(e);
     if (modo === 'libretto') return;                   // nel libretto il foglio si guarda soltanto
-    if (modo === 'colora') { colora(q); return; }
+    if (modo === 'colora') {                           // col dito si colora quando si alza (così il pizzico non colora)
+      if (e.pointerType === 'touch') { tocco = { id: e.pointerId, x: e.clientX, y: e.clientY, q }; try { svg.setPointerCapture(e.pointerId); } catch (err) {} }
+      else colora(q);
+      return;
+    }
     if (modo === 'timbri') {
       const preso = timbroSotto(q);
       if (preso) { salvaStoria(); seleziona(preso.i); trascina = preso; }
@@ -733,6 +956,11 @@ a.tasto{text-decoration:none}
   });
 
   svg.addEventListener('pointermove', e => {
+    if (dita.has(e.pointerId)) {
+      dita.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (gesto && dita.size >= 2) { e.preventDefault(); muoviGesto(); return; }
+      if (tocco && tocco.id === e.pointerId && Math.hypot(e.clientX - tocco.x, e.clientY - tocco.y) > 14) tocco = null;   // il dito scivola: non è un tocco
+    }
     if (e.pointerId !== attivo) return;
     const eventi = (e.getCoalescedEvents && e.getCoalescedEvents().length) ? e.getCoalescedEvents() : [e];
     if (trascina) { const q = puntoSvg(e), [x, y] = inversa(trascina.tr, q[0], q[1]); cambiaTimbro(trascina.i, polare(x, y)); $('distanza').value = S.tratti[trascina.i].r; return; }
@@ -747,10 +975,17 @@ a.tasto{text-decoration:none}
   });
 
   function fine(e) {
+    if (dita.has(e.pointerId)) {
+      dita.delete(e.pointerId);
+      if (dita.size < 2) gesto = null;
+      if (!dita.size) fermo = false;
+      if (tocco && tocco.id === e.pointerId) { const q = tocco.q; tocco = null; if (e.type === 'pointerup' && modo === 'colora') colora(q); return; }
+    }
     if (e.pointerId !== attivo) return;
     attivo = null;
     if (trascina) { trascina = null; rasterizza(); aggiorna(); return; }
     if (gommaAttiva) { if (!cancellati) indietro.pop(); aggiorna(); return; }
+    if (!pathCorrente) return;
     const t = { d: curva(semplifica(punti, 1.2)), w: spessore };
     pathCorrente.setAttribute('d', t.d); elementi.push(pathCorrente); pathCorrente = null;
     salvaStoria(); S.tratti.push(t);
@@ -934,14 +1169,15 @@ a.tasto{text-decoration:none}
   $('tabColora').addEventListener('click', () => cambiaModo('colora'));
   $('tabTimbri').addEventListener('click', () => cambiaModo('timbri'));
   $('tabNome').addEventListener('click', () => cambiaModo('nome'));
-  $('tabLibretto').addEventListener('click', () => cambiaModo('libretto'));
-  $('vaiLibretto').addEventListener('click', () => { cambiaModo('libretto'); window.scrollTo(0, 0); });
+  // verso il libro: se il mandala sul foglio non c'è ancora, prima lo propone (vedi primaChiedi)
+  $('tabLibretto').addEventListener('click', () => { if (modo !== 'libretto') primaChiedi(() => cambiaModo('libretto')); });
+  $('vaiLibretto').addEventListener('click', () => primaChiedi(() => { cambiaModo('libretto'); window.scrollTo(0, 0); }));
 
   // ---------- nome del bambino ----------
   // S.nome = { t: testo, dove: 'centro' | 'cima' | 'giro', stile: 'contorno' | 'pieno', g: grandezza, r: raggio della riga di base }
   let FONT = null, inModificaNome = false;
   const NOME_BASE = { t: '', dove: 'giro', stile: 'contorno', g: 90, r: 400 };
-  fetch('../assets/font/fredoka.json').then(r => r.json()).then(j => { FONT = j; disegnaNome(); rasterizza(); }).catch(() => {});
+  fetch('../assets/font/fredoka.json').then(r => r.json()).then(j => { FONT = j; disegnaNome(); rasterizza(); if (libPronta) { aggiornaCopertine(true); if (modo === 'libretto') disegnaLibro(); } }).catch(() => {});
 
   function glifiDi(testo) {
     const out = []; let x = 0;
@@ -1387,28 +1623,142 @@ a.tasto{text-decoration:none}
       `<span class="sposta"><button data-su="${i}" ${i === 0 ? 'disabled' : ''} aria-label="Sposta prima">◀</button><button data-giu="${i}" ${i === n - 1 ? 'disabled' : ''} aria-label="Sposta dopo">▶</button></span>` +
       `<span class="et">${num}</span></div>`;
   }
+
+  // ----- anteprima del libro: le pagine vere (le stesse del PDF), da sfogliare -----
+  const facce = new Map();                                          // chiave della pagina → immagine
+  let loghi = null, vista = 0, girando = false, tCop = 0;
+  function preparaLoghi() {                                         // logo del piè di pagina e logo su fondo giallo per la copertina
+    return loghi = loghi || (async () => {
+      if (!logoDati) logoDati = await fetch('logo_pdf.jpg').then(r => r.blob()).then(leggiDati).catch(() => null);
+      if (!logoCop) logoCop = await logoGiallo().catch(() => null);
+    })();
+  }
+  // la pagina rifilata (senza abbondanza), come la vedrà chi sfoglia il libro stampato
+  const ritaglio = (x0, dentro) => `<svg xmlns="${NS}" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="${x0.toFixed(3)} ${ABB.toFixed(3)} ${RIFILO.toFixed(3)} ${RIFILO.toFixed(3)}" width="600" height="600">` +
+    `<rect x="0" y="0" width="${COP_W.toFixed(3)}" height="${LATO.toFixed(3)}" fill="#fff"/>${dentro}</svg>`.replace(/#141414/g, '#000');
+  function faccia(f) {
+    let u = facce.get(f.k);
+    if (!u) {
+      u = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(f.fai());
+      facce.set(f.k, u);
+      if (facce.size > 90) facce.delete(facce.keys().next().value);
+    }
+    return u;
+  }
+  // al posto dei mandala «a sorpresa» (cambiano a ogni PDF) un segnaposto onesto
+  function segnaposto(cx, cy, D) {
+    const blu = '#1E5BFF';
+    return `<circle cx="${f1(cx)}" cy="${f1(cy)}" r="${f1(D / 2 - 2)}" fill="none" stroke="#9db6ff" stroke-width="${f1(D / 120)}" stroke-dasharray="${f1(D / 45)} ${f1(D / 60)}"/>` +
+      `<path d="${stella(cx, cy - D * .1, D * .09, 0)}" fill="${blu}"/>` + testoSvg('Mandala', cx, cy + D * .1, D * .05, blu) + testoSvg('a sorpresa', cx, cy + D * .19, D * .05, blu);
+  }
+  const statoPagine = () => (FONT ? 'f' : '-') + (logoDati ? 'l' : '-') + (logoCop ? 'g' : '-');
+  function copFaccia(lato) {                                        // 'f' fronte, 'r' retro della copertina
+    const t = titoloLib(), m = LIB.mandala[0] && posti() > 0 ? LIB.mandala[0] : null;
+    return { k: `c${lato}|${statoPagine()}|${t}|${lato === 'f' && m ? chiave(m) : ''}`, nome: lato === 'f' ? 'Copertina' : 'Retro',
+      fai: () => ritaglio(lato === 'f' ? ABB + RIFILO : ABB, copertinaSvg(t, lato === 'r' ? '' :
+        m ? conStato(m, () => mandalaSvg(ABB + RIFILO * 1.5, 143, 114)) : segnaposto(ABB + RIFILO * 1.5, 143, 114))) };
+  }
+  function elencoFacce() {
+    const t = titoloLib(), st = statoPagine(), bianca = nome => ({ k: 'bianca', nome, fai: () => ritaglio(ABB, '') });
+    const F = [copFaccia('f'), bianca('')];
+    composizione().forEach((x, i) => {
+      const n = i + 1;
+      if (x.t === 'titolo') F.push({ k: `t|${st}|${t}`, n, fai: () => ritaglio(ABB, paginaTitolo(t)) });
+      else if (x.t === 'dedica') F.push({ k: `d|${st}|${t}|${LIB.dedica.trim()}`, n, fai: () => ritaglio(ABB, paginaDedica(t)) });
+      else if (x.t === 'fine') F.push({ k: `f|${st}`, n, fai: () => ritaglio(ABB, paginaFine()) });
+      else if (x.t === 'bianca') F.push({ ...bianca(''), n });
+      else if (x.t === 'sorpresa') F.push({ k: `s|${st}`, n, fai: () => ritaglio(ABB, segnaposto(C, C, 184)) });
+      else F.push({ k: `m|${st}|${chiave(x.m)}`, n, fai: () => ritaglio(ABB, conStato(x.m, () => mandalaSvg(C, C, 184))) });
+    });
+    F.push(bianca(''), copFaccia('r'));
+    return F;                                                       // sempre pari: fronte, interno, pagine, interno, retro
+  }
+  const immagineFaccia = f => f ? `<img src="${faccia(f)}" alt="" draggable="false">` : '';
+  const latoLibro = (c, f) => `<div class="lato ${c}${f ? '' : ' vuoto'}">${immagineFaccia(f)}</div>`;
+  function dove(F, v) {
+    const ult = F.length / 2;
+    if (v === 0) return 'Copertina';
+    if (v === ult) return 'Retro';
+    const n = [F[2 * v - 1], F[2 * v]].map(f => f && f.n).filter(Boolean);
+    return n.length === 2 ? `Pagine ${n[0]} e ${n[1]}` : n.length ? `Pagina ${n[0]}` : 'Dentro la copertina';
+  }
+  function disegnaLibro() {
+    const box = $('libro3d'); if (!box || girando) return;
+    const F = elencoFacce(), ult = F.length / 2;
+    vista = tra(vista, 0, ult);
+    box.classList.toggle('chiuso-av', vista === 0); box.classList.toggle('chiuso-ind', vista === ult);
+    box.innerHTML = latoLibro('sx', vista ? F[2 * vista - 1] : null) + latoLibro('dx', F[2 * vista] || null);
+    $('libPos').textContent = dove(F, vista);
+    $('libPrima').disabled = vista === 0; $('libDopo').disabled = vista === ult;
+    setTimeout(() => { for (const v of [vista + 1, vista - 1]) for (const f of [F[2 * v - 1], F[2 * v]]) if (f && v >= 0 && v <= ult) faccia(f); }, 120);   // prepara le pagine vicine
+  }
+  function gira(dir) {
+    const box = $('libro3d'); if (!box || girando) return;
+    const F = elencoFacce(), ult = F.length / 2, nuova = tra(vista + dir, 0, ult);
+    if (nuova === vista) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { vista = nuova; disegnaLibro(); return; }
+    girando = true;
+    const v = vista, avanti = dir > 0;
+    const fronte = avanti ? F[2 * v] : F[2 * nuova], retro = avanti ? F[2 * nuova - 1] : F[2 * v - 1];
+    const sx = avanti ? (v ? F[2 * v - 1] : null) : (nuova ? F[2 * nuova - 1] : null);
+    const dx = avanti ? (F[2 * nuova] || null) : (F[2 * v] || null);
+    box.innerHTML = latoLibro('sx', sx) + latoLibro('dx', dx) +
+      `<div class="foglio3d" style="transform:rotateY(${avanti ? 0 : -180}deg)"><div class="faccia">${immagineFaccia(fronte)}</div><div class="faccia retro">${immagineFaccia(retro)}</div></div>`;
+    box.classList.toggle('chiuso-av', nuova === 0); box.classList.toggle('chiuso-ind', nuova === ult);
+    const foglio = box.querySelector('.foglio3d');
+    void foglio.offsetWidth;
+    foglio.style.transform = `rotateY(${avanti ? -180 : 0}deg)`;
+    const finito = () => { if (!girando) return; girando = false; vista = nuova; disegnaLibro(); };
+    foglio.addEventListener('transitionend', finito, { once: true });
+    setTimeout(finito, 900);
+  }
+  // copertina vera anche nel libro piccolo sotto il foglio e nella finestra di benvenuto
+  function aggiornaCopertine(subito) {
+    clearTimeout(tCop);
+    tCop = setTimeout(() => preparaLoghi().then(() => {
+      const u = faccia(copFaccia('f'));
+      for (const id of ['miniLibro', 'bvLibro']) $(id).style.backgroundImage = `url("${u}")`;
+    }).catch(() => {}), subito ? 0 : 400);
+  }
+
   function mostraVista() {
-    const pag = composizione(), t = titoloLib(), p = posti(), primo = pag.find(x => x.t === 'mandala' || x.t === 'sorpresa');
-    let h = `<h2>Il tuo libretto da stampare</h2><p class="sotto">${LIB.pagine} pagine + copertina · quadrato 21,6 cm · tocca un mandala per cambiarlo, ◀ ▶ per spostarlo, × per toglierlo</p><div class="pagine">`;
-    h += `<div class="pag cop"><div class="carta"><span>${t ? 'I mandala di<br><span class="gr">' + esc(t) + '</span>' : 'I miei<br>mandala'}</span>` +
-      (primo && primo.m && primo.m.mini ? `<img src="${primo.m.mini}" alt="">` : '') + `</div><span class="et">Copertina</span></div>`;
-    pag.forEach((x, k) => {
+    const p = posti();
+    let h = `<div class="sfoglia"><h2>Il tuo libro</h2>` +
+      `<div class="libro3d" id="libro3d" role="img" aria-label="Anteprima del libro: tocca o scorri per sfogliarlo"></div>` +
+      `<div class="sfoglia-com"><button class="tasto" id="libPrima" data-gira="-1" aria-label="Pagina prima">◀</button><span id="libPos" aria-live="polite"></span><button class="tasto" id="libDopo" data-gira="1" aria-label="Pagina dopo">▶</button></div>` +
+      `<p class="sotto">${LIB.pagine} pagine + copertina · quadrato 21,6 cm · sono proprio le pagine che stampi</p></div>` +
+      `<h3 class="sistema">Sistema i tuoi mandala</h3><p class="sotto">Tocca un mandala per cambiarlo, ◀ ▶ per spostarlo, × per toglierlo</p><div class="pagine">`;
+    composizione().forEach((x, k) => {
       const num = k + 1;
-      if (x.t === 'titolo') h += `<div class="pag"><div class="carta">${t ? 'I mandala di<br><span class="gr">' + esc(t) + '</span>' : 'I miei<br>mandala'}</div><span class="et">${num} · titolo</span></div>`;
-      else if (x.t === 'dedica') h += `<div class="pag"><div class="carta">Dedica<br><small style="font-family:var(--body);font-weight:600">${LIB.dedica.trim() ? esc(LIB.dedica.trim().slice(0, 40)) + (LIB.dedica.trim().length > 40 ? '…' : '') : 'righe da scrivere a mano'}</small></div><span class="et">${num} · dedica</span></div>`;
-      else if (x.t === 'bianca') h += `<div class="pag bianca"><div class="carta">bianca</div><span class="et">${num}</span></div>`;
-      else if (x.t === 'fine') h += `<div class="pag"><div class="carta"><span class="gr">Fine!</span></div><span class="et">${num} · fine</span></div>`;
-      else if (x.t === 'sorpresa') h += `<div class="pag sorp"><button class="carta" data-nuovo="1" aria-label="Posto libero: tocca per disegnare un mandala">${STELLA_SVG}a sorpresa</button><span class="et">${num} · posto libero</span></div>`;
-      else h += cartaMandala(x.m, x.i, `${num} · mandala ${x.i + 1}`, false);
+      if (x.t === 'sorpresa') h += `<div class="pag sorp"><button class="carta" data-nuovo="1" aria-label="Posto libero: tocca per disegnare un mandala">${STELLA_SVG}a sorpresa</button><span class="et">${num} · posto libero</span></div>`;
+      else if (x.t === 'mandala') h += cartaMandala(x.m, x.i, `${num} · mandala ${x.i + 1}`, false);
     });
     h += '</div>';
     const fuori = LIB.mandala.slice(p);
     if (fuori.length) {
-      h += `<h3>Non entrano nel libretto (${fuori.length})</h3><p class="sotto">Per farli entrare scegli 20 pagine, togli la pagina bianca dietro ai disegni, oppure togli o sposta un altro mandala.</p><div class="pagine">`;
+      h += `<h3>Non entrano nel libretto (${fuori.length})</h3><p class="sotto">Per farli entrare togli o sposta un altro mandala (oppure, in «Opzioni per la tipografia», scegli 20 pagine o togli la pagina bianca dietro ai disegni).</p><div class="pagine">`;
       fuori.forEach((m, k) => h += cartaMandala(m, p + k, 'fuori', true));
       h += '</div>';
     }
+    girando = false;
     $('vistaLib').innerHTML = h;
+    disegnaLibro();
+    preparaLoghi().then(() => { if (modo === 'libretto') disegnaLibro(); });
+  }
+
+  // messaggi di Nico e Oscar
+  function messaggio(m, p) {
+    if (!m) return 'Il tuo libro ti aspetta!';
+    if (m >= p) return 'Complimenti! Il tuo libro è pronto!';
+    if (m === 1) return 'Fantastico! Hai creato il tuo primo mandala!';
+    if (p - m <= 3) return p - m === 1 ? 'Ti manca solo 1 disegno!' : `Ti mancano solo ${p - m} disegni!`;
+    return 'Il tuo libro sta prendendo forma!';
+  }
+  function festeggia(aggiornato) {
+    const p = posti(), m = Math.min(LIB.mandala.length, p), e = $('evviva');
+    $('evvivaTesto').textContent = aggiornato ? 'Mandala aggiornato nel tuo libro!' : messaggio(m, p);
+    e.hidden = true; void e.offsetWidth; e.hidden = false;
+    clearTimeout(festeggia.t); festeggia.t = setTimeout(() => { e.hidden = true; }, 3300);
   }
 
   function mostraLibretto() {
@@ -1418,30 +1768,33 @@ a.tasto{text-decoration:none}
     document.querySelectorAll('#libPagine button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.p === LIB.pagine)));
     $('libDestra').checked = LIB.destra;
     if (document.activeElement !== $('libTitolo')) $('libTitolo').value = LIB.titolo;
-    $('libTitolo').placeholder = (S.nome && S.nome.t.trim()) ? `Nome in copertina: ${S.nome.t.trim()}` : 'Nome in copertina';
+    $('libTitolo').placeholder = (S.nome && S.nome.t.trim()) ? `${S.nome.t.trim()} (dal mandala)` : 'Scrivi il nome';
     if (document.activeElement !== $('libDedica')) $('libDedica').value = LIB.dedica;
-    $('libConto').innerHTML = `Nel libretto ci sono <b>${miei} di ${p}</b> mandala tuoi.` +
-      (liberi ? ` ${liberi === 1 ? 'Il posto libero lo riempio' : `I ${liberi} posti liberi li riempio`} io con un mandala a sorpresa.` : ' È pieno!') +
+    $('libMsg').textContent = messaggio(miei, p);
+    $('libBarra').style.width = (100 * miei / p) + '%';
+    $('libBarraBox').setAttribute('aria-valuemax', p); $('libBarraBox').setAttribute('aria-valuenow', miei);
+    $('libConto').innerHTML = `<b>${miei} di ${p}</b> disegni tuoi.` +
+      (liberi ? ` ${liberi === 1 ? 'Il posto che manca' : `I ${liberi} posti che mancano`} li riempio io con ${liberi === 1 ? 'un mandala' : 'mandala'} a sorpresa, se vuoi.` : '') +
       (n > p ? ` <b>${n - p} non ${n - p === 1 ? 'entra' : 'entrano'}.</b>` : '');
     // il tasto giallo: aggiunge, aggiorna quello riaperto, oppure spiega perché non si può
     const k = chiave(S), uguale = LIB.mandala.findIndex(m => chiave(m) === k), ia = LIB.mandala.findIndex(m => m.id === aperto);
     let testo, ok = true;
     if (!S.tratti.length) { testo = 'Il foglio è vuoto: tocca «Nuovo mandala» e disegnane uno'; ok = false; }
-    else if (uguale >= 0) { testo = `Il mandala che hai sul foglio è già nel libretto (mandala ${uguale + 1}) ✓`; ok = false; }
+    else if (uguale >= 0) { testo = `Il mandala che hai sul foglio è già nel libro (mandala ${uguale + 1}) ✓`; ok = false; }
     else if (ia >= 0) testo = `Aggiorna il mandala ${ia + 1} con quello che hai cambiato`;
-    else if (n >= p) { testo = `Il libretto è pieno: scegli 20 pagine, togli la pagina bianca dietro o togli un mandala`; ok = false; }
-    else testo = `Metti nel libretto il mandala che hai sul foglio (diventa il mandala ${n + 1})`;
-    $('libAggiungiTesto').textContent = testo; $('libAggiungi').disabled = !ok;
+    else if (n >= p) { testo = `Il libro è pieno: togli un mandala per far posto`; ok = false; }
+    else testo = `Metti nel libro il mandala che hai sul foglio (diventa il mandala ${n + 1})`;
+    $('libAggiungiTesto').textContent = testo; $('libAggiungi').disabled = !ok; $('libAggiungi').hidden = !ok && !(S.tratti.length && uguale < 0);   // resta visibile solo per spiegare che il libro è pieno
     mostraVista();
   }
-  const cambiato = () => { salvaLib(); $('libPronto').hidden = true; mostraLibretto(); };
+  const cambiato = () => { salvaLib(); $('libPronto').hidden = true; mostraLibretto(); aggiornaCopertine(); };
 
-  async function miniatura() {
+  async function miniatura(lato = 140) {
     const url = URL.createObjectURL(new Blob([svgLinee()], { type: 'image/svg+xml' }));
     try {
       const im = new Image(); im.src = url; await im.decode();
-      const c = document.createElement('canvas'); c.width = c.height = 140;
-      const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 140, 140); x.drawImage(im, 0, 0, 140, 140);
+      const c = document.createElement('canvas'); c.width = c.height = lato;
+      const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, lato, lato); x.drawImage(im, 0, 0, lato, lato);
       return c.toDataURL('image/jpeg', .75);
     } catch (e) { return ''; } finally { URL.revokeObjectURL(url); }
   }
@@ -1449,10 +1802,12 @@ a.tasto{text-decoration:none}
   async function mettiNelLibretto() {
     const dati = { n: S.n, specchio: S.specchio, tratti: S.tratti.slice(), nome: S.nome, mini: await miniatura() };
     const ia = LIB.mandala.findIndex(m => m.id === aperto), prima = LIB.mandala.slice();
+    if (ia < 0 && LIB.mandala.some(m => chiave(m) === chiave(dati))) return true;   // già dentro: niente doppioni
     if (ia >= 0) LIB.mandala[ia] = { ...LIB.mandala[ia], ...dati };
     else LIB.mandala.push({ ...dati, id: nuovoId() });
     if (!salvaLib()) { LIB.mandala = prima; return false; }
-    aperto = null; cambiato(); aggiornaInvito();
+    aperto = null; cambiato(); aggiornaInvito(); aggiorna();
+    festeggia(ia >= 0);
     return true;
   }
   $('libAggiungi').addEventListener('click', async () => {
@@ -1463,13 +1818,15 @@ a.tasto{text-decoration:none}
   function aggiornaInvito() {
     const p = posti(), n = LIB.mandala.length, k = chiave(S);
     const uguale = LIB.mandala.findIndex(m => chiave(m) === k), ia = LIB.mandala.findIndex(m => m.id === aperto);
-    let tit = 'Metti nel libretto', sotto, ok = true;
-    if (!S.tratti.length) { sotto = 'Prima disegna un mandala, poi mettilo nel tuo libretto'; ok = false; }
-    else if (uguale >= 0) { tit = 'Nel libretto ✓'; sotto = `È il mandala ${uguale + 1}. Disegnane un altro o tocca «Apri»`; ok = false; }
-    else if (ia >= 0) { tit = 'Aggiorna nel libretto'; sotto = `Cambia il mandala ${ia + 1} con questo`; }
-    else if (n >= p) { tit = 'Libretto pieno'; sotto = 'Tocca «Apri» per fare spazio o scegliere 20 pagine'; ok = false; }
-    else sotto = n ? `Diventa il mandala ${n + 1} di ${p} del tuo libretto` : 'Raccogli i tuoi mandala in un libretto col nome in copertina';
+    let tit = 'Metti nel libro', sotto, ok = true;
+    if (!S.tratti.length) { tit = n ? 'Il tuo libro' : 'Il tuo libro'; sotto = n ? `${Math.min(n, p)} di ${p} disegni · disegnane un altro` : 'Disegna un mandala: diventa una pagina del tuo libro'; ok = false; }
+    else if (uguale >= 0) { tit = 'Nel libro ✓'; sotto = `È il mandala ${uguale + 1} di ${p}. Disegnane un altro!`; ok = false; }
+    else if (ia >= 0) { tit = 'Aggiorna nel libro'; sotto = `Cambia il mandala ${ia + 1} con questo`; }
+    else if (n >= p) { tit = 'Libro pieno'; sotto = 'Apri il libro per fare spazio'; ok = false; }
+    else sotto = `Diventa il mandala ${n + 1} di ${p} del tuo libro`;
     $('mettiLibTit').textContent = tit; $('mettiLibSotto').textContent = sotto; $('mettiLib').disabled = !ok;
+    $('mettiBarra').style.width = (100 * Math.min(n, p) / p) + '%';
+    aggiornaCopertine();
   }
   $('mettiLib').addEventListener('click', async () => {
     if (!S.tratti.length || $('mettiLib').disabled) return;
@@ -1480,31 +1837,85 @@ a.tasto{text-decoration:none}
     } else { $('mettiLibTit').textContent = 'Memoria piena'; $('mettiLibSotto').textContent = 'Apri il libretto e togli qualche mandala'; }
   });
   libPronta = true; aggiornaInvito();
+
+  // ----- il mandala sul foglio non è ancora nel libro: chiede prima di lasciarlo -----
+  let rifiutato = null, dopoAggiungi = null;
+  function daProporre() {
+    if (!S.tratti.length) return false;
+    const k = chiave(S);
+    if (k === rifiutato || LIB.mandala.some(m => chiave(m) === k)) return false;
+    return LIB.mandala.some(m => m.id === aperto) || LIB.mandala.length < posti();
+  }
+  async function primaChiedi(poi) {
+    if (!daProporre()) { poi(); return; }
+    const ia = LIB.mandala.findIndex(m => m.id === aperto), n = LIB.mandala.length, p = posti();
+    $('agTit').textContent = ia >= 0 ? `Vuoi aggiornare il mandala ${ia + 1} nel tuo libro?` : 'Vuoi aggiungere questo mandala al tuo libro?';
+    $('agSiTesto').textContent = ia >= 0 ? 'Aggiorna il mio libro' : 'Aggiungi al mio libro';
+    $('agSotto').textContent = ia >= 0 ? 'Hai cambiato un mandala che è già nel libro.' : `Diventa il mandala ${n + 1} di ${p}.`;
+    $('agSi').disabled = false;
+    dopoAggiungi = poi;
+    $('agMini').src = await miniatura(300);
+    apri('finAggiungi'); $('agSi').focus();
+  }
+  function restaSulFoglio() { dopoAggiungi = null; chiudi('finAggiungi'); if (modo === 'libretto') cambiaModo('disegna'); }
+  $('agSi').addEventListener('click', async () => {
+    if ($('agSi').disabled) return;
+    $('agSi').disabled = true;
+    const poi = dopoAggiungi; dopoAggiungi = null;
+    const ok = await mettiNelLibretto();
+    chiudi('finAggiungi');
+    if (!ok) { $('mettiLibTit').textContent = 'Memoria piena'; $('mettiLibSotto').textContent = 'Apri il libro e togli qualche mandala'; }
+    else conta('mandala-metti-libretto', 'Messo nel libro dalla domanda');
+    if (poi) poi();
+  });
+  $('agNo').addEventListener('click', restaSulFoglio);
+  $('agChiudi').addEventListener('click', restaSulFoglio);
+  $('finAggiungi').addEventListener('cancel', e => { e.preventDefault(); restaSulFoglio(); });
+  $('agSalta').addEventListener('click', () => { rifiutato = chiave(S); const poi = dopoAggiungi; dopoAggiungi = null; chiudi('finAggiungi'); if (poi) poi(); });
+
   function nuovoMandala() {
     if (S.tratti.length || S.colori.length) salvaStoria();          // con Annulla si ritrova
     S = { n: S.n, specchio: S.specchio, tratti: [], colori: [], nome: S.nome }; selezionato = -1; aperto = null;
-    ridisegna(); cambiaModo('disegna');
+    zoomIntero(); ridisegna(); cambiaModo('disegna');
   }
-  $('libNuovo').addEventListener('click', nuovoMandala);
+  $('libNuovo').addEventListener('click', () => primaChiedi(nuovoMandala));
   $('libEsci').addEventListener('click', () => cambiaModo('disegna'));
+  let sfiorato = null;                                              // per sfogliare scorrendo il dito
+  $('vistaLib').addEventListener('pointerdown', e => { sfiorato = e.target.closest('#libro3d') ? { x: e.clientX, y: e.clientY, mosso: false } : null; });
+  $('vistaLib').addEventListener('pointerup', e => {
+    if (!sfiorato) return;
+    const dx = e.clientX - sfiorato.x;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(e.clientY - sfiorato.y)) { sfiorato.mosso = true; gira(dx < 0 ? 1 : -1); }
+  });
   $('vistaLib').addEventListener('click', e => {
     const q = a => e.target.closest(`[data-${a}]`);
     let b;
-    if ((b = q('via'))) { const m = LIB.mandala.splice(+b.dataset.via, 1)[0]; if (m && m.id === aperto) aperto = null; cambiato(); return; }
+    const libro = e.target.closest('#libro3d');
+    if (libro) {                                                    // tocco sul libro: a destra avanti, a sinistra indietro
+      if (sfiorato && sfiorato.mosso) return;
+      const r = libro.getBoundingClientRect();
+      gira(e.clientX > r.left + r.width / 2 ? 1 : -1); return;
+    }
+    if ((b = q('gira'))) { gira(+b.dataset.gira); return; }
+    if ((b = q('via'))) { const m = LIB.mandala.splice(+b.dataset.via, 1)[0]; if (m && m.id === aperto) aperto = null; cambiato(); aggiornaInvito(); return; }
     if ((b = q('su'))) { const i = +b.dataset.su; if (i > 0) { [LIB.mandala[i - 1], LIB.mandala[i]] = [LIB.mandala[i], LIB.mandala[i - 1]]; cambiato(); } return; }
     if ((b = q('giu'))) { const i = +b.dataset.giu; if (i < LIB.mandala.length - 1) { [LIB.mandala[i + 1], LIB.mandala[i]] = [LIB.mandala[i], LIB.mandala[i + 1]]; cambiato(); } return; }
-    if (q('nuovo')) { nuovoMandala(); return; }
+    if (q('nuovo')) { primaChiedi(nuovoMandala); return; }
     if ((b = q('apri'))) {                                           // riapre il mandala per cambiarlo (Annulla riporta quello di prima)
       const m = LIB.mandala[+b.dataset.apri]; if (!m) return;
-      salvaStoria();
-      S = { n: m.n, specchio: m.specchio !== false, tratti: m.tratti.slice(), colori: [], nome: m.nome || null }; selezionato = -1; aperto = m.id;
-      ridisegna(); cambiaModo('disegna');
+      primaChiedi(() => {
+        salvaStoria();
+        S = { n: m.n, specchio: m.specchio !== false, tratti: m.tratti.slice(), colori: [], nome: m.nome || null }; selezionato = -1; aperto = m.id;
+        zoomIntero(); ridisegna(); cambiaModo('disegna');
+      });
     }
   });
-  document.querySelectorAll('#libPagine button').forEach(b => b.addEventListener('click', () => { LIB.pagine = +b.dataset.p; cambiato(); }));
-  $('libDestra').addEventListener('change', e => { LIB.destra = e.target.checked; cambiato(); });
-  $('libTitolo').addEventListener('input', e => { LIB.titolo = e.target.value; salvaLib(); $('libPronto').hidden = true; mostraVista(); });
-  $('libDedica').addEventListener('input', e => { LIB.dedica = e.target.value; salvaLib(); $('libPronto').hidden = true; mostraVista(); });
+  document.querySelectorAll('#libPagine button').forEach(b => b.addEventListener('click', () => { LIB.pagine = +b.dataset.p; cambiato(); aggiornaInvito(); }));
+  $('libDestra').addEventListener('change', e => { LIB.destra = e.target.checked; cambiato(); aggiornaInvito(); });
+  let tScrive = 0;
+  const scrive = () => { salvaLib(); $('libPronto').hidden = true; clearTimeout(tScrive); tScrive = setTimeout(() => { disegnaLibro(); aggiornaCopertine(true); }, 250); };
+  $('libTitolo').addEventListener('input', e => { LIB.titolo = e.target.value; vista = 0; scrive(); });
+  $('libDedica').addEventListener('input', e => { LIB.dedica = e.target.value; vista = 2; scrive(); });
   mostraLibretto();
 
   // disegna un mandala salvato (o a sorpresa) con gli stessi strumenti della tavola, poi rimette quello in corso
@@ -1589,9 +2000,14 @@ a.tasto{text-decoration:none}
   }
 
   const pdfLib = [];
-  async function creaLibretto() {
-    const b = $('libCrea'), et = $('libCreaTesto');
-    if (b.disabled) return;
+  // crea i 3 PDF (casa A4, pagine, copertina); et = la scritta del tasto che mostra a che punto è
+  let creando = null;
+  function creaLibretto(et) {
+    if (!creando) creando = creaOra(et || $('libCreaTesto')).finally(() => { creando = null; });
+    return creando;
+  }
+  async function creaOra(et) {
+    const b = $('libCrea');
     b.disabled = true; $('libPronto').hidden = true; et.textContent = 'Preparo…';
     try {
       await preparaLibrerie();
@@ -1625,18 +2041,19 @@ a.tasto{text-decoration:none}
       }
       // per l'ordine stampato: proprio questi file (le pagine «a sorpresa» cambiano a ogni creazione)
       ultimoLib = { pagine: blobPagine, copertina: blobCop, firma: firmaLib(), npagine: pagine.length, titolo: t ? `I mandala di ${t}` : 'I miei mandala' };
-      $('ordinaBox').hidden = !ordineAttivo();
       $('libInterno').textContent = `Scarica le pagine (${pagine.length})`;
       $('libPronto').hidden = false;
       conta('mandala-libretto', 'Ha creato il libretto');
-      et.textContent = 'Crea di nuovo';
+      $('libCreaTesto').textContent = 'Prepara di nuovo i file';
+      return true;
     } catch (e) {
       et.textContent = 'Non riuscito: riprova';
+      return false;
     } finally {
       b.disabled = false;
     }
   }
-  $('libCrea').addEventListener('click', creaLibretto);
+  $('libCrea').addEventListener('click', () => { if (!$('libCrea').disabled) creaLibretto(); });
 
   // ---------- passo 7: ordine del libretto stampato ----------
   //   1) i 2 PDF per Lulu vanno nel Drive di Maurizio (Google Apps Script, vedi sito/ordini_mandala/)
@@ -1672,7 +2089,37 @@ a.tasto{text-decoration:none}
   const chiudi = id => { const f = $(id); if (typeof f.close === 'function') f.close(); else f.removeAttribute('open'); };
   const erroreOrd = t => { const e = $('ordErrore'); e.textContent = t; e.hidden = !t; };
 
-  $('ordina').addEventListener('click', () => {
+  // i PDF del libro com'è adesso: se non è cambiato niente si riusano (le pagine «a sorpresa» restano quelle)
+  const pdfAggiornati = () => !!ultimoLib && ultimoLib.firma === firmaLib() && !$('libPronto').hidden;
+  async function pdfPronti(et) { if (pdfAggiornati()) return true; await creaLibretto(et); return pdfAggiornati(); }
+  async function conAttesa(b, et, fn) {                             // tasto occupato mentre prepara il libro
+    if (b.disabled) return;
+    const testo = et.textContent; b.disabled = true;
+    try { await fn(); } finally { b.disabled = false; if (/Preparo|Pagina|Copertina|Fogli/.test(et.textContent)) et.textContent = testo; }
+  }
+  // A: stampa gratis a casa
+  function scaricaGratis(b, et) {
+    return conAttesa(b, et, async () => {
+      if (!await pdfPronti(et)) { et.textContent = 'Non riuscito: riprova'; return; }
+      const a = $('libCasa'); a.removeAttribute('target'); a.click(); a.target = '_blank';
+      conta('mandala-libro-gratis', 'PDF del libro scaricato');
+      et.textContent = 'Scaricato ✓ Scarica di nuovo';
+    });
+  }
+  $('libGratis').addEventListener('click', () => scaricaGratis($('libGratis'), $('libGratisTesto')));
+  $('fissaGratis').addEventListener('click', () => scaricaGratis($('fissaGratis'), $('fissaGratis')));
+  // B: ordina il libro stampato (poi la finestra con condizioni e pagamento, come prima)
+  function ordinaLibro(b, et) {
+    return conAttesa(b, et, async () => {
+      if (!await pdfPronti(et)) { et.textContent = 'Non riuscito: riprova'; return; }
+      apriOrdine();
+    });
+  }
+  $('ordina').addEventListener('click', () => ordinaLibro($('ordina'), $('ordinaTesto')));
+  $('fissaOrdina').addEventListener('click', () => ordinaLibro($('fissaOrdina'), $('fissaOrdina')));
+  // sul telefono: se il riquadro «Ordina» non si vede, la barra in fondo al pannello
+  if ('IntersectionObserver' in window) new IntersectionObserver(v => { $('compraFissa').hidden = (v[0].isIntersecting && v[0].intersectionRatio >= .6) || $('ordinaBox').hidden; }, { threshold: [0, .3, .6, .9] }).observe($('ordinaBox'));
+  function apriOrdine() {
     if (!ultimoLib) return;
     $('ordCosa').textContent = `«${ultimoLib.titolo}» · ${ultimoLib.npagine} pagine + copertina`;
     $('ordGuarda').href = $('libInterno').href;
@@ -1681,7 +2128,7 @@ a.tasto{text-decoration:none}
     $('ordPagaTesto').textContent = 'Vai al pagamento sicuro'; $('ordPaga').disabled = false;
     apri('finOrdine'); $('ordChiudi').focus();
     conta('mandala-ordine-apre', 'Ha aperto l\'ordine stampato');
-  });
+  }
   $('ordChiudi').addEventListener('click', () => chiudi('finOrdine'));
   $('finOrdine').addEventListener('click', e => { if (e.target === $('finOrdine')) chiudi('finOrdine'); });
 
@@ -1690,7 +2137,7 @@ a.tasto{text-decoration:none}
     if (b.disabled || !ultimoLib) return;
     erroreOrd('');
     if (!$('ordAccetto').checked) { erroreOrd('Spunta la casella per continuare.'); return; }
-    if (ultimoLib.firma !== firmaLib()) { erroreOrd('Hai cambiato il libretto dopo aver creato i PDF: chiudi e tocca di nuovo «Crea i PDF per la stampa».'); return; }
+    if (ultimoLib.firma !== firmaLib()) { erroreOrd('Hai cambiato il libretto dopo aver creato i PDF: chiudi e tocca di nuovo «Ordina il libro».'); return; }
     b.disabled = true; et.textContent = 'Invio il tuo libretto…';
     const codice = codiceOrdine();
     try {
@@ -1732,13 +2179,30 @@ a.tasto{text-decoration:none}
             colori: Array.isArray(s.colori) ? s.colori.filter(c => c && isFinite(c.x) && isFinite(c.y)) : [],
             nome: (s.nome && typeof s.nome.t === 'string' && ['centro', 'cima', 'giro'].includes(s.nome.dove) && +s.nome.g > 0 && +s.nome.r > 0) ? s.nome : null };
       if ([4, 7, 11].includes(s.spessore)) spessore = s.spessore;
+      if (typeof s.aperto === 'string' && LIB.mandala.some(m => m.id === s.aperto)) aperto = s.aperto;   // stava cambiando un mandala del libro
     }
   } catch (e) {}
+  $('ordinaBox').hidden = !ordineAttivo();
   impostaSpessore(spessore);
   disegnaPastelli();
   caricaForme();
   cambiaModo('disegna');
   ridisegna();
+
+  // ---------- prima visita: il libro personalizzato (una volta sola, poi si disegna) ----------
+  const CHIAVE_UX = 'nicoeoscar-mandala-ux';                        // fuori da LIB: non deve cambiare la «firma» dell'ordine
+  let UX = {};
+  try { UX = JSON.parse(localStorage.getItem(CHIAVE_UX) || '{}') || {}; } catch (e) {}
+  if (!UX.visto && !S.tratti.length && !LIB.mandala.length && !/[?&]ordine=/.test(location.search)) {
+    UX.visto = 1; try { localStorage.setItem(CHIAVE_UX, JSON.stringify(UX)); } catch (e) {}
+    $('bvNome').value = LIB.titolo;
+    aggiornaCopertine(true);
+    setTimeout(() => apri('finBenvenuto'), 350);
+  }
+  $('bvNome').addEventListener('input', e => { LIB.titolo = e.target.value; salvaLib(); $('libPronto').hidden = true; aggiornaCopertine(); });
+  const viaBenvenuto = () => { chiudi('finBenvenuto'); conta('mandala-benvenuto', 'Benvenuto: inizia a disegnare'); };
+  $('bvVia').addEventListener('click', viaBenvenuto);
+  $('bvChiudi').addEventListener('click', viaBenvenuto);
 })();
 </script>
 </body>
