@@ -66,7 +66,15 @@ body.gomma #tavola{cursor:cell}
 .tasto small{font-size:.72rem;font-weight:800}
 .tasto[aria-pressed="true"]{background:var(--giallo)}
 .tasto:disabled{opacity:.3;cursor:default;transform:none}
-.punto{display:block;border-radius:50%;background:var(--nero)}
+.punto{display:block;border-radius:50%;background:var(--penna,var(--nero))}
+.penne{display:flex;flex:1;min-width:0;gap:4px}
+.penne button{flex:1 1 0;min-width:0;max-width:44px;height:40px;border:0;padding:0;background:none;display:grid;place-items:center;cursor:pointer;touch-action:manipulation}
+.penne i{display:block;width:26px;height:26px;border-radius:50%;background:var(--t);border:3px solid #fff;box-shadow:0 2px 5px -1px rgb(0 0 0 / .45);transition:transform 160ms var(--esci)}
+.penne button[aria-pressed="true"] i{transform:scale(1.18);box-shadow:0 0 0 3px var(--nero)}
+.riga-nome{display:flex;gap:8px;align-items:stretch;width:100%}
+.riga-nome .campo{flex:1;min-width:0;width:auto!important}
+.riga-nome .tasto{flex:none;flex-direction:row;gap:6px;color:#b3200c;border-color:#b3200c}
+.riga-nome .tasto[hidden]{display:none}
 .grande{background:var(--blu);color:#fff;border-color:var(--blu);padding:6px 16px;flex-direction:row;gap:8px;font-size:1.1rem;box-shadow:0 4px 0 #0f3bb5}
 .grande:active{transform:translateY(3px);box-shadow:0 1px 0 #0f3bb5}
 .vuoto{flex:1}
@@ -380,6 +388,9 @@ html,body{overscroll-behavior:none}
   input[type=range]{height:34px}
   .tasto.riga-intera{min-height:42px}
   /* 20/12: più spazio al foglio */
+  #pDisegna{gap:5px!important}
+  #pDisegna .riga{gap:6px} #pDisegna .interruttore{margin-left:auto;font-size:.88rem;gap:6px}
+  .penne button{height:34px}
   #pDisegna .etichetta{display:none}
   .invito-lib small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .invito-lib .ico,.invito-lib .metti:not(:disabled) .ico{width:36px;height:36px}
@@ -464,8 +475,9 @@ html,body{overscroll-behavior:none}
         </span>
         <button class="tasto" id="gomma" aria-pressed="false" aria-label="Gomma: tocca una linea per toglierla">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M8 20h12"/><path d="M4.5 15.5l9-9a2 2 0 0 1 2.8 0l2.2 2.2a2 2 0 0 1 0 2.8L11 19H8z"/><path d="M9 11l5 5"/></svg><small>Gomma</small></button>
+        <label class="interruttore"><input type="checkbox" id="specchio" checked> Specchio</label>
       </div>
-      <label class="interruttore"><input type="checkbox" id="specchio" checked> Specchio</label>
+      <div class="riga"><span id="penne" class="penne" role="group" aria-label="Colore della penna"></span></div>
     </div>
 
     <!-- strumenti TIMBRI: le forme arrivano da /assets/forme/forme.json -->
@@ -483,7 +495,10 @@ html,body{overscroll-behavior:none}
 
     <!-- strumenti NOME: lettere Fredoka trasformate in tracciati (assets/font/fredoka.json) -->
     <div id="pNome" hidden style="display:flex;flex-direction:column;gap:10px">
-      <input class="campo" id="nomeTesto" type="text" maxlength="14" placeholder="Scrivi il nome" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Nome del bambino">
+      <div class="riga-nome">
+        <input class="campo" id="nomeTesto" type="text" maxlength="14" placeholder="Scrivi il nome" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Nome del bambino">
+        <button class="tasto" id="togliNome" type="button" hidden aria-label="Cancella il nome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Cancella</button>
+      </div>
       <div class="riga"><span class="etichetta">Dove</span><span class="riga" id="nomeDove">
         <button class="tasto" data-dove="centro" aria-label="Al centro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M7 12h10" stroke-width="3" stroke-linecap="round"/></svg><small>Centro</small></button>
         <button class="tasto" data-dove="cima" aria-label="In alto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M6 7.5a8 8 0 0 1 12 0" stroke-width="3" stroke-linecap="round"/></svg><small>In alto</small></button>
@@ -497,7 +512,6 @@ html,body{overscroll-behavior:none}
         <span>Grandezza</span><input type="range" id="nomeGrandezza" min="40" max="220" value="90" aria-label="Grandezza del nome">
         <span>Distanza</span><input type="range" id="nomeDistanza" min="120" max="440" value="400" aria-label="Distanza del nome dal centro">
       </div>
-      <button class="tasto riga-intera" id="togliNome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Togli il nome</button>
     </div>
 
     <!-- strumenti COLORA -->
@@ -706,10 +720,15 @@ html,body{overscroll-behavior:none}
   // tratti: linee nello spicchio "modello"  ·  colori: tocchi del pastello, rifatti ogni volta che cambiano le linee
   let S = { n: 8, specchio: true, tratti: [], colori: [], nome: null };
   let spessore = 11, modo = 'disegna', gommaAttiva = false, pastello = PASTELLI[0], tuttiUguali = true;
+  let daRiportare = false, scorda = false, formePronte = false;
+  const NERO = '#141414', PENNE = [NERO].concat(PASTELLI.filter(p => !p.gomma && !['#141414', '#9AA0A6'].includes(p.c)).map(p => p.c));
+  let penna = NERO;                            // colore della penna: il nero non si scrive nel tratto
+  const conPenna = t => penna === NERO ? t : { ...t, c: penna };
   const indietro = [], avanti = [];
   const f1 = v => Math.round(v * 10) / 10;
 
-  const copia = () => ({ n: S.n, specchio: S.specchio, tratti: S.tratti.slice(), colori: S.colori.slice(), nome: S.nome });
+  // grezzo: i colori non sono ancora stati riportati sulle linee nuove (vedi rasterizzaOra)
+  const copia = () => ({ n: S.n, specchio: S.specchio, tratti: S.tratti.slice(), colori: S.colori.slice(), nome: S.nome, grezzo: daRiportare });
   function salvaStoria() { indietro.push(copia()); if (indietro.length > 150) indietro.shift(); avanti.length = 0; }
 
   // tutte le trasformazioni della simmetria: rotazioni (+ specchio)
@@ -754,6 +773,7 @@ html,body{overscroll-behavior:none}
     if (t.timbro) { const g = document.createElementNS(NS, 'g'); impostaTimbro(g, t); genitore(t).appendChild(g); return g; }
     const p = document.createElementNS(NS, 'path');
     p.setAttribute('d', t.d); p.setAttribute('stroke-width', t.w);
+    if (t.c) p.setAttribute('stroke', t.c);
     modello.appendChild(p);
     return p;
   }
@@ -809,6 +829,7 @@ html,body{overscroll-behavior:none}
       } catch (e) { $(gruppo).textContent = 'Non si sono caricati.'; }
     }
     formaScelta = formaScelta || (elencoForme[0] && elencoForme[0].nome);
+    formePronte = true;
     disegnaForme();
     ridisegna();
   }
@@ -864,13 +885,16 @@ html,body{overscroll-behavior:none}
     $('distanza').disabled = $('togli').disabled = !(t && t.timbro);
   }
 
-  function ridisegna() {
+  // come: 'riporta' = stesso mandala con linee cambiate (i colori restano dove sono) · 'storia' = Annulla/Rifai · niente = mandala nuovo
+  function ridisegna(come) {
     modello.replaceChildren(); modelloR.replaceChildren();
     elementi = S.tratti.map(nuovoPath);
     aggiornaCentro();
     if (typeof disegnaNome === 'function') disegnaNome();
     creaCopie();
-    rasterizza();
+    if (come !== 'riporta') daRiportare = false;
+    scorda = !come;
+    rasterizza(come === 'riporta');
     aggiorna();
   }
 
@@ -883,7 +907,10 @@ html,body{overscroll-behavior:none}
     $('rifai').disabled = !avanti.length;
     mostraSelezione();
     if (libPronta) aggiornaInvito();
-    try { localStorage.setItem(CHIAVE, JSON.stringify({ ...S, spessore, aperto: libPronta ? aperto : null })); } catch (e) {}
+    salvaStato();
+  }
+  function salvaStato() {
+    try { localStorage.setItem(CHIAVE, JSON.stringify({ ...S, spessore, penna, aperto: libPronta ? aperto : null })); } catch (e) {}
   }
 
   // ---------- linea morbida ----------
@@ -1000,10 +1027,11 @@ html,body{overscroll-behavior:none}
       $('suggerimento').style.display = 'none';
       return;
     }
+    if (gommaAttiva && sulNome(q)) { togliNome(); return; }      // la gomma toglie anche il nome
     attivo = e.pointerId; svg.setPointerCapture(e.pointerId);
     if (gommaAttiva) { salvaStoria(); cancellati = 0; cancellaSotto(q); return; }
     punti = [q]; liscio = q;
-    pathCorrente = nuovoPath({ d: curva(punti), w: spessore });
+    pathCorrente = nuovoPath(conPenna({ d: curva(punti), w: spessore }));
     $('suggerimento').style.display = 'none';
   });
 
@@ -1035,13 +1063,13 @@ html,body{overscroll-behavior:none}
     }
     if (e.pointerId !== attivo) return;
     attivo = null;
-    if (trascina) { trascina = null; rasterizza(); aggiorna(); return; }
+    if (trascina) { trascina = null; rasterizza(true); aggiorna(); return; }
     if (gommaAttiva) { if (!cancellati) indietro.pop(); aggiorna(); return; }
     if (!pathCorrente) return;
-    const t = { d: curva(semplifica(punti, 1.2)), w: spessore };
+    const t = conPenna({ d: curva(semplifica(punti, 1.2)), w: spessore });
     pathCorrente.setAttribute('d', t.d); elementi.push(pathCorrente); pathCorrente = null;
     salvaStoria(); S.tratti.push(t);
-    rasterizza(); aggiorna();
+    rasterizza(true); aggiorna();
   }
   svg.addEventListener('pointerup', fine);
   svg.addEventListener('pointercancel', fine);
@@ -1065,7 +1093,7 @@ html,body{overscroll-behavior:none}
         for (let j = 0; j < c.length; j += 2) {
           if ((c[j] - x) ** 2 + (c[j + 1] - y) ** 2 < lim) {
             S.tratti = S.tratti.filter((_, k) => k !== i); cancellati++;
-            elementi[i].remove(); elementi.splice(i, 1); aggiornaCentro(); rasterizza(); aggiorna(); return;
+            elementi[i].remove(); elementi.splice(i, 1); aggiornaCentro(); rasterizza(true); aggiorna(); return;
           }
         }
       }
@@ -1077,21 +1105,25 @@ html,body{overscroll-behavior:none}
   const img = ctx.createImageData(N, N), pix = img.data;
   let muro = null, visto = new Uint32Array(N * N), giro = 0, versione = 0, timer = 0;
 
-  function svgLinee() {
+  const soloNero = s => s.replace(/ stroke="#[0-9a-f]{6}"/gi, '');      // toglie i colori della penna: le pagine del libro si stampano in bianco e nero
+  function svgLinee(nero) {
     let uses = '';
     for (const t of trasformazioni()) {
       uses += `<use href="#m" xlink:href="#m" transform="rotate(${f1(t.a * 180 / Math.PI)})${t.m ? ' scale(1,-1)' : ''}"/>`;
       if (!t.m) uses += `<use href="#mr" xlink:href="#mr" transform="rotate(${f1(t.a * 180 / Math.PI)})"/>`;
     }
     return `<svg xmlns="${NS}" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-500 -500 1000 1000" width="${N}" height="${N}">` +
-      `<defs><clipPath id="c"><circle r="480"/></clipPath><g id="m" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">${modello.innerHTML}</g><g id="mr" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">${modelloR.innerHTML}</g></defs>` +
+      `<defs><clipPath id="c"><circle r="480"/></clipPath><g id="m" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">${nero ? soloNero(modello.innerHTML) : modello.innerHTML}</g><g id="mr" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">${modelloR.innerHTML}</g></defs>` +
       `<mask id="mn" maskUnits="userSpaceOnUse" x="-500" y="-500" width="1000" height="1000"><rect x="-500" y="-500" width="1000" height="1000" fill="#fff"/><path fill="#000" d="${$('bucoNome').getAttribute('d')}"/></mask>` +
       `<g mask="url(#mn)"><g clip-path="url(#c)">${uses}</g><g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">${$('alCentro').innerHTML}</g></g>${$('nomeLayer').outerHTML}<circle r="480" fill="none" stroke="#000" stroke-width="6"/></svg>`;
   }
 
-  function rasterizza() { clearTimeout(timer); timer = setTimeout(rasterizzaOra, 60); }
+  function rasterizza(riporta) {
+    if (riporta && S.colori.length) daRiportare = true;
+    versione++; clearTimeout(timer); timer = setTimeout(rasterizzaOra, 60);
+  }
   async function rasterizzaOra() {
-    const mia = ++versione;
+    const mia = versione, fascia = fasciaNome();
     const url = URL.createObjectURL(new Blob([svgLinee()], { type: 'image/svg+xml' }));
     const im = new Image(); im.src = url;
     try { await im.decode(); } catch (e) { URL.revokeObjectURL(url); return; }
@@ -1104,8 +1136,82 @@ html,body{overscroll-behavior:none}
       const dx = x - N / 2 + .5, dy = y - N / 2 + .5;
       m[p] = (d[p * 4 + 3] > 100 || dx * dx + dy * dy > 478 * 478) ? 1 : 0;   // fuori dal cerchio = muro
     }
-    muro = m;
+    if (muro && (banda || fascia)) ricordaSotto();
+    if (daRiportare && muro && S.colori.length && formePronte) { S.colori = riportaColori(m, fascia); salvaStato(); }
+    daRiportare = false;
+    muro = m; banda = fascia; simmetria = { n: S.n, specchio: S.specchio };
+    if (scorda) { sotto = null; scorda = false; }
     ricolora();
+  }
+
+  // ---------- le linee cambiano, i colori restano dove sono ----------
+  // Ogni zona nuova prende il colore che copriva più spazio lì prima; poi si salva un tocco per zona, così Annulla e il prossimo avvio la rifanno uguale.
+  const px32 = new Uint32Array(pix.buffer);
+  let banda = null, sotto = null, simmetria = null;    // banda: il nastro del nome · sotto: i colori del mandala nascosti dal nastro (1 = non si sa)
+  const colorePx = p => px32[p] >>> 24 ? px32[p] : 0;
+  function fasciaNome() {
+    const d = $('bucoNome').getAttribute('d'); if (!d) return null;
+    const c = document.createElement('canvas'); c.width = c.height = N;
+    const x = c.getContext('2d'); x.translate(N / 2, N / 2); x.fill(new Path2D(d), 'evenodd');
+    const a = x.getImageData(0, 0, N, N).data, b = new Uint8Array(N * N);
+    for (let p = 0; p < b.length; p++) b[p] = a[p * 4 + 3] > 100 ? 1 : 0;
+    return b;
+  }
+  const sulNome = q => { const x = Math.round(q[0] + N / 2), y = Math.round(q[1] + N / 2); return !!(S.nome && banda && x >= 0 && y >= 0 && x < N && y < N && banda[y * N + x]); };
+  function ricordaSotto() {
+    sotto = sotto || new Uint32Array(N * N).fill(1);
+    for (let p = 0; p < sotto.length; p++) if (!banda || !banda[p]) sotto[p] = muro[p] ? 1 : colorePx(p);
+  }
+  // cambiando spicchi o specchio si guarda lo spicchio dove si è disegnato: è l'unico che resta uguale
+  function piegatura() {
+    if (!simmetria || (simmetria.n === S.n && (simmetria.specchio || !S.specchio))) return null;
+    let sx = 0, sy = 0;
+    for (const t of S.tratti) {
+      const m = t.timbro ? centroTimbro(t) : (/^M\s*(-?[\d.]+)[ ,]+(-?[\d.]+)/.exec(t.d) || [0, 0, 0]).slice(1).map(Number), l = Math.hypot(m[0], m[1]);
+      if (l > 1) { sx += m[0] / l; sy += m[1] / l; }
+    }
+    const dir = Math.hypot(sx, sy) > .01 ? Math.atan2(sy, sx) : -Math.PI / 2, h = Math.PI / S.n, mod = (v, m) => ((v % m) + m) % m;
+    const specchia = S.specchio && !simmetria.specchio, base = specchia ? Math.floor(dir / h) * h : dir - h;
+    return p => {
+      const x = p % N - N / 2, y = (p / N | 0) - N / 2, r = Math.hypot(x, y);
+      let a = mod(Math.atan2(y, x) - base, 2 * h);
+      if (specchia && a > h) a = 2 * h - a;
+      return Math.min(N - 1, Math.max(0, Math.round(r * Math.sin(base + a) + N / 2))) * N + Math.min(N - 1, Math.max(0, Math.round(r * Math.cos(base + a) + N / 2)));
+    };
+  }
+  function riportaColori(m, fascia) {
+    const g = ++giro, piega = piegatura(), tocchi = [], pila = [], voti = new Map(), riserva = new Map();
+    const vota = (mappa, v) => mappa.set(v, (mappa.get(v) || 0) + 1);
+    const primo = mappa => { let c = 0, max = 0; for (const [v, q] of mappa) if (q > max) { max = q; c = v; } return c; };
+    for (let p0 = 0; p0 < m.length; p0++) {
+      if (m[p0] || visto[p0] === g) continue;
+      const nelNome = !!(fascia && fascia[p0]);
+      let lungo = 0, sx = 0, sy = 0;
+      voti.clear(); riserva.clear(); pila.push(p0);
+      while (pila.length) {
+        const s = pila.pop(); if (visto[s] === g) continue;
+        const y = s / N | 0, r0 = y * N; let l = s, r = s;
+        while (l > r0 && !m[l - 1] && visto[l - 1] !== g) l--;
+        while (r < r0 + N - 1 && !m[r + 1] && visto[r + 1] !== g) r++;
+        if (r - l + 1 > lungo) { lungo = r - l + 1; sx = (l + r >> 1) - r0; sy = y; }
+        let su = false, giu = false;
+        for (let p = l; p <= r; p++) {
+          visto[p] = g;
+          if (nelNome) { if (banda && banda[p] && !muro[p]) vota(voti, colorePx(p)); }      // nastro e lettere nuovi nascono bianchi
+          else {
+            const q = piega ? piega(p) : p;
+            if (banda && banda[q]) { if (sotto && sotto[q] !== 1) vota(voti, sotto[q]); }
+            else if (!muro[q]) vota(voti, colorePx(q));
+            if (colorePx(q)) vota(riserva, colorePx(q));
+          }
+          if (y > 0) { const q = p - N, ok = !m[q] && visto[q] !== g; if (ok && !su) pila.push(q); su = ok; }
+          if (y < N - 1) { const q = p + N, ok = !m[q] && visto[q] !== g; if (ok && !giu) pila.push(q); giu = ok; }
+        }
+      }
+      const v = primo(voti.size ? voti : riserva);
+      if (v) tocchi.push({ x: sx - N / 2, y: sy - N / 2, c: '#' + [v & 255, v >> 8 & 255, v >> 16 & 255].map(k => k.toString(16).padStart(2, '0')).join(''), tutti: false });
+    }
+    return tocchi;
   }
 
   function ricolora() {
@@ -1170,9 +1276,9 @@ html,body{overscroll-behavior:none}
   }).join('');
   document.querySelectorAll('#spicchi button').forEach(b => b.addEventListener('click', () => {
     if (+b.dataset.n === S.n) return;
-    salvaStoria(); S.n = +b.dataset.n; ridisegna();
+    salvaStoria(); S.n = +b.dataset.n; ridisegna('riporta');
   }));
-  $('specchio').addEventListener('change', e => { salvaStoria(); S.specchio = e.target.checked; ridisegna(); });
+  $('specchio').addEventListener('change', e => { salvaStoria(); S.specchio = e.target.checked; ridisegna('riporta'); });
 
   function impostaSpessore(w) {
     spessore = w; gommaAttiva = false;
@@ -1180,6 +1286,12 @@ html,body{overscroll-behavior:none}
     document.querySelectorAll('#spessori button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.w === w)));
   }
   document.querySelectorAll('#spessori button').forEach(b => b.addEventListener('click', () => { impostaSpessore(+b.dataset.w); aggiorna(); }));
+  $('penne').innerHTML = PENNE.map(c => { const n = PASTELLI.find(p => p.c === c).n; return `<button type="button" data-c="${c}" aria-label="Penna ${n.toLowerCase()}" title="${n}"><i style="--t:${c}"></i></button>`; }).join('');
+  function impostaPenna(c) {
+    penna = c; $('spessori').style.setProperty('--penna', c);
+    document.querySelectorAll('#penne button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.c === c)));
+  }
+  document.querySelectorAll('#penne button').forEach(b => b.addEventListener('click', () => { impostaPenna(b.dataset.c); impostaSpessore(spessore); aggiorna(); }));
   $('gomma').addEventListener('click', () => {
     gommaAttiva = !gommaAttiva;
     document.body.classList.toggle('gomma', gommaAttiva);
@@ -1314,7 +1426,7 @@ html,body{overscroll-behavior:none}
     document.querySelectorAll('#nomeStile button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.stile === N.stile)));
     $('nomeGrandezza').value = N.g; $('nomeDistanza').value = N.r;
     $('nomeDistanza').disabled = N.dove === 'centro';
-    $('togliNome').disabled = !S.nome;
+    $('togliNome').hidden = !(S.nome && S.nome.t);
   }
   // un solo passo di Annulla per ogni modifica continua (scrittura, cursore)
   function cambiaNome(nuovo, continua) {
@@ -1323,13 +1435,13 @@ html,body{overscroll-behavior:none}
     S.nome = { ...(S.nome || NOME_BASE), ...nuovo };
     if (!S.nome.t.trim() && !continua) S.nome = null;
     disegnaNome(); mostraNome();
-    if (!continua) { rasterizza(); aggiorna(); }
+    if (!continua) { rasterizza(true); aggiorna(); }
   }
   function fineModificaNome() {
     if (!inModificaNome) return;
     inModificaNome = false;
     if (S.nome && !S.nome.t.trim()) { S.nome = null; disegnaNome(); }
-    mostraNome(); rasterizza(); aggiorna();
+    mostraNome(); rasterizza(true); aggiorna();
   }
   $('nomeTesto').addEventListener('input', e => cambiaNome({ t: e.target.value }, true));
   $('nomeTesto').addEventListener('change', fineModificaNome);
@@ -1341,7 +1453,13 @@ html,body{overscroll-behavior:none}
   $('nomeDistanza').addEventListener('input', e => cambiaNome({ r: +e.target.value }, true));
   $('nomeGrandezza').addEventListener('change', fineModificaNome);
   $('nomeDistanza').addEventListener('change', fineModificaNome);
-  $('togliNome').addEventListener('click', () => { if (!S.nome) return; salvaStoria(); S.nome = null; disegnaNome(); mostraNome(); rasterizza(); aggiorna(); });
+  function togliNome() {
+    if (!S.nome) return;
+    if (!inModificaNome) salvaStoria();
+    inModificaNome = false; S.nome = null; $('nomeTesto').value = '';
+    disegnaNome(); mostraNome(); rasterizza(true); aggiorna();
+  }
+  $('togliNome').addEventListener('click', togliNome);
   // i cursori cambiano la forma scelta; un solo passo di Annulla per ogni spostamento del cursore
   for (const [id, campo] of [['grandezza', 's'], ['distanza', 'r']]) {
     $(id).addEventListener('input', e => {
@@ -1352,14 +1470,14 @@ html,body{overscroll-behavior:none}
       if (!inModifica) { salvaStoria(); inModifica = true; }
       cambiaTimbro(selezionato, { [campo]: v });
     });
-    $(id).addEventListener('change', () => { inModifica = false; rasterizza(); aggiorna(); });
+    $(id).addEventListener('change', () => { inModifica = false; rasterizza(true); aggiorna(); });
   }
   $('togli').addEventListener('click', () => {
     if (!S.tratti[selezionato]) return;
-    salvaStoria(); S.tratti = S.tratti.filter((_, k) => k !== selezionato); selezionato = -1; ridisegna(); mostraSelezione();
+    salvaStoria(); S.tratti = S.tratti.filter((_, k) => k !== selezionato); selezionato = -1; ridisegna('riporta'); mostraSelezione();
   });
 
-  function ripristina(stato) { S = stato; selezionato = -1; ridisegna(); mostraSelezione(); if (modo === 'nome') mostraNome(); }
+  function ripristina({ grezzo, ...stato }) { S = stato; selezionato = -1; ridisegna(grezzo ? 'riporta' : 'storia'); mostraSelezione(); if (modo === 'nome') mostraNome(); }
   function annulla() { const s = indietro.pop(); if (!s) return; avanti.push(copia()); ripristina(s); }
   function rifai() { const s = avanti.pop(); if (!s) return; indietro.push(copia()); ripristina(s); }
   $('annulla').addEventListener('click', annulla);
@@ -1372,8 +1490,8 @@ html,body{overscroll-behavior:none}
   });
   // Da capo senza finestre di conferma: si torna indietro con Annulla
   $('cancella').addEventListener('click', () => {
-    if (!S.tratti.length && !S.colori.length) return;
-    salvaStoria(); S = { n: S.n, specchio: S.specchio, tratti: [], colori: [], nome: S.nome }; aperto = null; ridisegna();
+    if (!S.tratti.length && !S.colori.length && !S.nome) return;
+    salvaStoria(); S = { n: S.n, specchio: S.specchio, tratti: [], colori: [], nome: null }; aperto = null; ridisegna(); if (modo === 'nome') mostraNome();
   });
 
   // ---------- Sorpresa: mandala casuale, con zone grandi da colorare ----------
@@ -1523,13 +1641,13 @@ html,body{overscroll-behavior:none}
 
   // il mandala sul foglio come vettori veri (niente <use>, niente maschere), centrato in (cx, cy), largo D mm
   let nClip = 0;
-  function mandalaSvg(cx, cy, D) {
+  function mandalaSvg(cx, cy, D, nero) {
     const k = D / 966, id = 'stTaglio' + (++nClip);                // 966 = cerchio r 480 + bordo
-    const nero = 'fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round"';
+    const linea = 'fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round"';
     let copieS = '';
     for (const t of trasformazioni()) {
       const r = `rotate(${f1(t.a * 180 / Math.PI)})`;
-      if (modello.childElementCount) copieS += `<g transform="${r}${t.m ? ' scale(1,-1)' : ''}">${modello.innerHTML}</g>`;
+      if (modello.childElementCount) copieS += `<g transform="${r}${t.m ? ' scale(1,-1)' : ''}">${nero ? soloNero(modello.innerHTML) : modello.innerHTML}</g>`;
       if (!t.m && modelloR.childElementCount) copieS += `<g transform="${r}">${modelloR.innerHTML}</g>`;
     }
     const buco = $('bucoNome').getAttribute('d'), L = $('nomeLayer');
@@ -1538,7 +1656,7 @@ html,body{overscroll-behavior:none}
       `<g fill="${L.getAttribute('fill') || 'none'}" stroke="#000" stroke-linejoin="round" stroke-linecap="round">${L.innerHTML}</g>` : '';
     return `<defs><clipPath id="${id}"><circle r="480"/></clipPath></defs>` +
       `<g transform="translate(${f1(cx)} ${f1(cy)}) scale(${k.toFixed(5)})">` +
-      `<g clip-path="url(#${id})"><g ${nero}>${copieS}</g></g><g ${nero}>${$('alCentro').innerHTML}</g>${nome}` +
+      `<g clip-path="url(#${id})"><g ${linea}>${copieS}</g></g><g ${linea}>${$('alCentro').innerHTML}</g>${nome}` +
       `<circle r="480" fill="none" stroke="#000" stroke-width="6"/></g>`;
   }
   // scritte in lettere Fredoka (tracciati, nessun font da incorporare): y = linea di base, alt = altezza maiuscole in mm
@@ -1743,7 +1861,7 @@ html,body{overscroll-behavior:none}
       else if (x.t === 'fine') F.push({ k: `f|${st}`, n, fai: () => ritaglio(ABB, paginaFine()) });
       else if (x.t === 'bianca') F.push({ ...bianca(''), n });
       else if (x.t === 'sorpresa') F.push({ k: `s|${st}`, n, fai: () => ritaglio(ABB, segnaposto(C, C, 184)) });
-      else F.push({ k: `m|${st}|${chiave(x.m)}`, n, fai: () => ritaglio(ABB, conStato(x.m, () => mandalaSvg(C, C, 184))) });
+      else F.push({ k: `m|${st}|${chiave(x.m)}`, n, fai: () => ritaglio(ABB, conStato(x.m, () => mandalaSvg(C, C, 184, true))) });
     });
     F.push(bianca(''), copFaccia('r'));
     return F;                                                       // sempre pari: fronte, interno, pagine, interno, retro
@@ -1868,7 +1986,7 @@ html,body{overscroll-behavior:none}
   const cambiato = () => { salvaLib(); $('libPronto').hidden = true; mostraLibretto(); aggiornaCopertine(); };
 
   async function miniatura(lato = 140) {
-    const url = URL.createObjectURL(new Blob([svgLinee()], { type: 'image/svg+xml' }));
+    const url = URL.createObjectURL(new Blob([svgLinee(true)], { type: 'image/svg+xml' }));
     try {
       const im = new Image(); im.src = url; await im.decode();
       const c = document.createElement('canvas'); c.width = c.height = lato;
@@ -2105,7 +2223,7 @@ html,body{overscroll-behavior:none}
       const disegni = comp.map(x => x.t === 'mandala' ? x.m : x.t === 'sorpresa' ? (z => ({ n: z.n, specchio: true, tratti: z.tratti, nome: null }))(creaSorpresa()) : null);
       const fronte = conStato(mandalaCop() || disegni.find(Boolean), () => mandalaSvg(ABB + RIFILO * 1.5, 143, 114));   // in copertina quello scelto (o il primo)
       const pagine = comp.map((x, i) => x.t === 'titolo' ? paginaTitolo(t) : x.t === 'dedica' ? paginaDedica(t) : x.t === 'fine' ? paginaFine() :
-        x.t === 'bianca' ? '' : conStato(disegni[i], () => mandalaSvg(C, C, 184)));
+        x.t === 'bianca' ? '' : conStato(disegni[i], () => mandalaSvg(C, C, 184, true)));
       const prop = { title: t ? `I mandala di ${t}` : 'I miei mandala', author: 'Nico e Oscar · nicoeoscar.it', creator: 'nicoeoscar.it/mandala' };
       const doc = new window.jspdf.jsPDF({ unit: 'mm', format: [LATO, LATO], orientation: 'portrait', compress: true });
       doc.setProperties(prop);
@@ -2264,15 +2382,18 @@ html,body{overscroll-behavior:none}
     const s = JSON.parse(localStorage.getItem(CHIAVE) || 'null');
     if (s && SPICCHI.includes(s.n) && Array.isArray(s.tratti)) {
       S = { n: s.n, specchio: s.specchio !== false,
-            tratti: s.tratti.filter(t => t && (typeof t.d === 'string' || (typeof t.timbro === 'string' && isFinite(t.r) && isFinite(t.a) && +t.s > 0)) && +t.w > 0),
+            tratti: s.tratti.filter(t => t && (typeof t.d === 'string' || (typeof t.timbro === 'string' && isFinite(t.r) && isFinite(t.a) && +t.s > 0)) && +t.w > 0)
+              .map(t => t.c && !/^#[0-9a-f]{6}$/i.test(t.c) ? { ...t, c: undefined } : t),
             colori: Array.isArray(s.colori) ? s.colori.filter(c => c && isFinite(c.x) && isFinite(c.y)) : [],
             nome: (s.nome && typeof s.nome.t === 'string' && ['centro', 'cima', 'giro'].includes(s.nome.dove) && +s.nome.g > 0 && +s.nome.r > 0) ? s.nome : null };
       if ([4, 7, 11].includes(s.spessore)) spessore = s.spessore;
+      if (PENNE.includes(s.penna)) penna = s.penna;
       if (typeof s.aperto === 'string' && LIB.mandala.some(m => m.id === s.aperto)) aperto = s.aperto;   // stava cambiando un mandala del libro
     }
   } catch (e) {}
   $('ordinaBox').hidden = !ordineAttivo();
   impostaSpessore(spessore);
+  impostaPenna(penna);
   disegnaPastelli();
   caricaForme();
   cambiaModo('disegna');
