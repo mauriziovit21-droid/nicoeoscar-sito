@@ -805,7 +805,7 @@ const LIBRI = [
    tit:{it:"Gli amici di Oscar", en:"Oscar's Animal Friends", de:"Oscars Tierfreunde"},
    eta:{it:"1-4 anni", en:"Ages 1-4", de:"1-4 Jahre"},
    txt:{it:"Il primo libro da colorare: 40 animali grandi e semplici, con nome e verso.", en:"A first coloring book: 40 big, simple animals with their names and sounds.", de:"Das erste Malbuch: 40 große, einfache Tiere mit Namen und Tierlaut."},
-   link:{it:"https://www.amazon.it/dp/B0HMNP6GB5?tag=nicoeoscar-21"}},
+   link:{it:"https://www.amazon.it/dp/B0HMNP6GB5?tag=nicoeoscar-21", en:"https://www.amazon.com/dp/B0HXYCXSDD", de:"https://www.amazon.de/dp/B0HXYB7NSD"}},
   {id:"trattori", cat:"piccoli", stato:"online", a:[2,4],
    tit:{it:"I trattori di Oscar", en:"Oscar's Tractors (Italian)", de:"Oscars Traktoren (Italienisch)"},
    eta:{it:"2-4 anni", en:"Ages 2-4 (Italian)", de:"2-4 Jahre (Italienisch)"},
@@ -887,10 +887,10 @@ const LIBRI = [
    txt:{it:"La favola raccontata da Nico e Oscar: paglia, legno, mattoni… e un lupo che finisce nella tinozza!", en:"The fairy tale told by Nico and Oscar: straw, wood, bricks… and a wolf in a tub of cold water!", de:"Das Märchen, erzählt von Nico und Oscar: Stroh, Holz, Ziegel… und ein Wolf im kalten Wasserbottich!"},
    link:{it:"https://www.amazon.it/dp/B0HNRH4YFY?tag=nicoeoscar-21", en:"https://www.amazon.com/dp/B0HVX1D575"}},
   {id:"pinocchio", cat:"favole", stato:"online", a:[3,7],
-   tit:{it:"Pinocchio", en:"Pinocchio (Italian)", de:"Pinocchio (Italienisch)"},
-   eta:{it:"3-7 anni", en:"Ages 3-7 (Italian)", de:"3-7 Jahre (Italienisch)"},
+   tit:{it:"Pinocchio", en:"Pinocchio", de:"Pinocchio (Italienisch)"},
+   eta:{it:"3-7 anni", en:"Ages 3-7", de:"3-7 Jahre (Italienisch)"},
    txt:{it:"La favola di Collodi con Nico e Oscar: il naso che cresce, cresce, cresce… e la verità che fa il cuore leggero.", en:"Collodi's tale with Nico and Oscar: the nose that grows and grows… and how telling the truth makes the heart light.", de:"Collodis Märchen mit Nico und Oscar: die Nase, die wächst und wächst… und die Wahrheit, die das Herz leicht macht."},
-   link:{it:"https://www.amazon.it/dp/B0HX1FV2YG?tag=nicoeoscar-21"}, kindle:{it:"https://www.amazon.it/dp/B0HTYDJ7F8?tag=nicoeoscar-21"}},
+   link:{it:"https://www.amazon.it/dp/B0HX1FV2YG?tag=nicoeoscar-21"}, kindle:{it:"https://www.amazon.it/dp/B0HTYDJ7F8?tag=nicoeoscar-21", en:"https://www.amazon.com/dp/B0HXY9RRPT"}},
   {id:"cappuccetto", solo:"ebook", cat:"favole", stato:"online", a:[3,7],
    tit:{it:"Cappuccetto Rosso", en:"Little Red Riding Hood (Italian)", de:"Rotkäppchen (Italienisch)"},
    eta:{it:"3-7 anni · eBook", en:"Ages 3-7 · eBook (Italian)", de:"3-7 Jahre · eBook (Italienisch)"},
@@ -974,7 +974,7 @@ document.querySelectorAll("[data-t]").forEach(e => { if (!(e.dataset.t in IT_TXT
 try { const s = localStorage.getItem("lg"); if (s && T[s]) lg = s; } catch (e) {}
 const qs = new URLSearchParams(location.search); if (T[qs.get("lang")]) lg = qs.get("lang");
 function testo(k){ return (T[lg] && T[lg][k]) || IT_TXT[k] || T.it[k] || ""; }
-function linkDi(l){ return l.link[lg] || l.link.it; }
+function linkDi(l){ return l.link[lg] || (l.kindle && l.kindle[lg]) || l.link.it; }
 
 function disegnaLibri(entra){
   const e = document.getElementById("eta");
@@ -997,6 +997,7 @@ function disegnaLibri(entra){
     if (l.stato === "presto") compra = `<span class="presto">${testo("soon")}</span>`;
     else if (formato === "ebook" && l.kindle) compra = `<a class="btn btn-nero" href="${l.kindle[lg] || l.kindle.it}" target="_blank" rel="noopener" data-id="${l.id}-kindle">${testo("kindle")}</a>${l.kindle[lg] ? "" : `<span class="nolg">${testo("nolg")}</span>`}`;
     else if (url && l.kindle && l.kindle[lg]) compra = `<a class="btn btn-nero" href="${url}" target="_blank" rel="noopener" data-id="${l.id}">${testo("carta")}</a><a class="btn btn-bianco" style="box-shadow:inset 0 0 0 2px #141414" href="${l.kindle[lg]}" target="_blank" rel="noopener" data-id="${l.id}-kindle">${testo("kindle")}</a>`;
+    else if (!url && formato !== "carta" && l.kindle && l.kindle[lg]) compra = `<a class="btn btn-nero" href="${l.kindle[lg]}" target="_blank" rel="noopener" data-id="${l.id}-kindle">${testo("kindle")}</a>`;
     else if (url) compra = `<a class="btn btn-nero" href="${url}" target="_blank" rel="noopener" data-id="${l.id}"><span class="lungo">${testo("buy")}</span><span class="corto">${testo("buy_s")}</span></a>`;
     else compra = `<a class="btn btn-nero" href="${l.link.it}" target="_blank" rel="noopener" data-id="${l.id}">Amazon.it</a><span class="nolg">${testo("nolg")}</span>`;
     return `<article class="libro foglio" style="--i:${i};--r:${giri[i % giri.length]}deg">
