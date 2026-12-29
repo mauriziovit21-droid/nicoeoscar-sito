@@ -334,6 +334,8 @@ html:has(body.colora-grande),body.colora-grande{overflow:hidden}
 .corto{display:none}
 .libro .presto{font:800 16px/1 var(--disp);padding:14px 0;color:#555}
 .libro .nolg{font-size:13px;color:#555;width:100%}
+.libro .rec{align-self:flex-start;margin-top:12px;font-size:14px;font-weight:700;color:#3b3b3b;text-decoration:underline;text-underline-offset:2px}
+.libro .rec:hover{color:var(--nero)}
 .vuoto{color:#fff;font-weight:700}
 
 /* recensione: un biglietto appuntato sotto i libri, compatto e centrato */
@@ -417,6 +419,31 @@ dialog.cinema::backdrop{background:rgb(20 20 20 / .86)}
 .modulo .piccolo{font-size:14px;color:#4a4a4a;margin-top:14px}
 .err{display:none;color:#B3261E;font-weight:800;margin-top:12px}
 #grazie{display:none;font:800 24px/1.2 var(--disp)}
+/* recensioni: invito nel biglietto + modulo in una finestra */
+.nota .rec-invito{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:10px;padding-top:16px;border-top:2px dashed #cfcfcf;width:100%}
+.nota .rec-invito[hidden]{display:none}
+.nota .rec-invito p{font-weight:800;line-height:1.25}
+.nota .rec-invito .btn{min-height:46px;font-size:16px;padding:0 20px}
+dialog.recensione{border:0;padding:0;background:transparent;max-width:min(94vw,600px);width:100%;overflow:visible}
+dialog.recensione::backdrop{background:rgb(20 20 20 / .82)}
+.recensione .foglio{padding:clamp(20px,4vw,34px);max-height:calc(100dvh - 48px);overflow-y:auto;overscroll-behavior:contain}
+.recensione .chiudi{position:absolute;top:10px;right:10px;z-index:3;width:44px;height:44px}
+.recensione h2{font-size:clamp(26px,4vw,34px);line-height:1.05;margin:0 52px 8px 0}
+.rec-form{transform:none;max-width:none;padding:0}
+.rec-form .intro{font-size:16px;margin-bottom:4px}
+.rec-form label{margin-top:16px}
+.rec-form small{font-weight:400;color:#555;font-size:14px}
+.rec-form .riga2{display:grid;grid-template-columns:1.5fr 1fr;gap:0 14px;align-items:end}
+@media (max-width:520px){.rec-form .riga2{grid-template-columns:1fr}}
+.modulo input[type=text],.modulo select,.modulo textarea,.rec-form input[type=email]{width:100%;min-height:52px;border:3px solid var(--nero);border-radius:12px;padding:0 14px;font:700 17px var(--body);background:#fff;color:var(--nero)}
+.modulo textarea{display:block;padding:12px 14px;min-height:130px;resize:vertical;line-height:1.4}
+.modulo textarea::placeholder,.modulo input[type=text]::placeholder{color:#6b6b6b}
+.modulo input[type=text]:focus,.modulo select:focus,.modulo textarea:focus{outline:none;border-color:var(--blu);box-shadow:0 0 0 4px rgb(30 91 255 / .25)}
+.rec-form input.miele{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.rec-form .consenso{margin-top:14px}
+.rec-grazie{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.rec-grazie[hidden],.rec-form[hidden]{display:none}
+.rec-grazie .btn-bianco{box-shadow:inset 0 0 0 2px var(--nero)}
 
 /* CHI */
 .chi p{margin-top:16px;max-width:52ch}
@@ -591,6 +618,10 @@ html:not(.natale-album) .solo-natale{display:none!important}
         <blockquote><p>«Consigliatissimo»</p></blockquote>
         <figcaption class="fonte">Cliente Amazon.it · acquisto verificato · <span style="white-space:nowrap">9 novembre 2026</span><br>su <em>Costruiamo una casa</em></figcaption>
         <a class="link" href="https://www.amazon.it/dp/B0HLLR336K?tag=nicoeoscar-21#customerReviews" target="_blank" rel="noopener" data-id="recensione">Leggi la recensione su Amazon</a>
+        <div class="rec-invito" id="recInvito" hidden>
+          <p>Avete colorato uno dei nostri libri?</p>
+          <button class="btn btn-nero" type="button" id="recApri">Raccontaci com'è andata</button>
+        </div>
       </figure>
     </div>
   </section>
@@ -789,6 +820,38 @@ html:not(.natale-album) .solo-natale{display:none!important}
     </div>
   </div>
 </dialog>
+<dialog class="recensione" id="recDialog" aria-labelledby="rec-tit" lang="it">
+  <div class="foglio">
+    <button class="tondo chiudi" type="button" id="recChiudi" aria-label="Chiudi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+    <form class="modulo rec-form" id="formRec" novalidate>
+      <h2 id="rec-tit">Com'è andata con il libro?</h2>
+      <p class="intro">Bastano due righe: le leggiamo tutte. Il modulo è per gli adulti.</p>
+      <label for="recLibro">Quale libro?</label>
+      <select id="recLibro"></select>
+      <div class="riga2">
+        <div><label for="recNome">Il tuo nome o un'iniziale</label><input id="recNome" type="text" maxlength="30" autocomplete="given-name"></div>
+        <div><label for="recEta">Età del bambino <small>(facoltativa)</small></label><select id="recEta"></select></div>
+      </div>
+      <label for="recTesto">Il tuo messaggio</label>
+      <textarea id="recTesto" rows="5" maxlength="600" placeholder="Cosa gli è piaciuto di più? C'è qualcosa che cambieresti?"></textarea>
+      <label for="recEmail">La tua email <small>(facoltativa, solo se vuoi una risposta)</small></label>
+      <input id="recEmail" type="email" maxlength="120" autocomplete="email" inputmode="email" placeholder="nome@esempio.it">
+      <input class="miele" id="recSito" type="text" name="sito" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="consenso"><input type="checkbox" id="recPrivacy"><span>Ho letto l'<a href="privacy.html" target="_blank">informativa privacy</a>.</span></label>
+      <label class="consenso"><input type="checkbox" id="recPubblica"><span>Potete pubblicare il mio messaggio su nicoeoscar.it e sui canali social di Nico e Oscar, firmato con il nome che ho scritto qui sopra <small>(facoltativo)</small>.</span></label>
+      <p class="err" id="recErrore" role="alert"></p>
+      <button class="btn btn-nero" type="submit" id="recInvia">Invia il messaggio</button>
+      <p class="piccolo">Non chiediamo il nome del bambino. Pubblichiamo solo i messaggi che hanno il tuo permesso, dopo averli letti.</p>
+    </form>
+    <div class="rec-grazie" id="recGrazie" role="status" hidden>
+      <h2>Grazie di cuore!</h2>
+      <p>Il tuo messaggio è arrivato: lo leggiamo noi, di persona.</p>
+      <p id="recAmazonRiga">Le recensioni su Amazon aiutano le altre famiglie a scegliere: se ti va, puoi lasciarne una anche lì.</p>
+      <a class="btn btn-bianco" id="recAmazon" href="#" target="_blank" rel="noopener" data-rec="modulo">Scrivi una recensione su Amazon</a>
+      <button class="btn btn-nero" type="button" id="recFine">Chiudi</button>
+    </div>
+  </div>
+</dialog>
 
 <script>
 const LIBRI = [
@@ -949,7 +1012,7 @@ const T = {
     s_tit:"For schools, shops and markets",s_txt:"Are you a teacher, a bookshop or a stationery shop, or do you run a market stall? We can supply books and gift packs with colored pencils.",s1:"Copies for the classroom",s2:"Gift packs: book + pencils",s3:"Books for local shops",s_btn2:"Write to info@nicoeoscar.it",
     close_tit:"Choose the next building site to color",f_lede:"Coloring books, activity books and stories for children, from a real building site.",f_contatti:"Contact",
     f_priv:"This site uses no cookies. Visits are counted anonymously. Emails are used only to send the free page and book news.",
-    f_diritti:"All rights reserved. No part of this website, including the characters Nico and Oscar, illustrations and texts, may be reproduced without the author's permission. The free coloring page may be printed for personal, non-commercial use only."},
+    f_diritti:"All rights reserved. No part of this website, including the characters Nico and Oscar, illustrations and texts, may be reproduced without the author's permission. The free coloring page may be printed for personal, non-commercial use only.",rec:"Already have it? Write a review"},
   de:{skip:"Zu den Büchern",nav_libri:"Bücher",nav_video:"Zeichentrick",nav_gratis:"Gratis-Bild",nav_scuole:"Schulen & Läden",
     h1a:"Ausmalbilder online.",h1b:"Gratis.",lead:"Mit dem Finger oder dem Stift ausmalen: Bagger, Einhörner, Mandalas und Tiere online auf Tablet und Handy, für Kinder von 1 bis 8 Jahren.",
     indietro:"Zurück",salva:"Bild speichern",salvato:"Gespeichert!",
@@ -966,9 +1029,9 @@ const T = {
     s_tit:"Für Schulen, Läden und Märkte",s_txt:"Sie sind Lehrerin, Buchhandlung oder Schreibwarenladen oder haben einen Marktstand? Wir liefern Bücher und Geschenksets mit Buntstiften.",s1:"Bücher für die Klasse",s2:"Geschenksets Buch + Stifte",s3:"Bücher für Läden vor Ort",s_btn2:"An info@nicoeoscar.it schreiben",
     close_tit:"Wähle die nächste Baustelle zum Ausmalen",f_lede:"Malbücher, Spielbücher und Geschichten für Kinder, von einer echten Baustelle.",f_contatti:"Kontakt",
     f_priv:"Diese Seite verwendet keine Cookies. Besuche werden anonym gezählt. E-Mails dienen nur dem Gratis-Bild und Buch-Neuigkeiten.",
-    f_diritti:"Alle Rechte vorbehalten. Die Vervielfältigung der Inhalte dieser Website, der Figuren Nico und Oscar, der Illustrationen und Texte – auch auszugsweise – ist ohne Zustimmung des Autors untersagt. Das Gratis-Malbild darf nur für den privaten, nicht kommerziellen Gebrauch ausgedruckt werden."},
+    f_diritti:"Alle Rechte vorbehalten. Die Vervielfältigung der Inhalte dieser Website, der Figuren Nico und Oscar, der Illustrationen und Texte – auch auszugsweise – ist ohne Zustimmung des Autors untersagt. Das Gratis-Malbild darf nur für den privaten, nicht kommerziellen Gebrauch ausgedruckt werden.",rec:"Schon gekauft? Bewertung schreiben"},
   it:{salvato:"Salvato!",anni:"anni",buy:"Compra su Amazon",buy_s:"Su Amazon",carta:"Cartaceo",kindle:"eBook Kindle",soon:"In arrivo",nolg:"",sfoglia:"Sfoglia",vuoto:"Qui non ci sono ancora libri: prova un'altra età, un altro tipo o un altro formato.",
-    err_mail:"Scrivi un indirizzo email valido.",err_cons:"Spunta la casella della privacy."}
+    err_mail:"Scrivi un indirizzo email valido.",err_cons:"Spunta la casella della privacy.",rec:"Ce l'hai già? Scrivi una recensione"}
 };
 const IT_TXT = {};
 document.querySelectorAll("[data-t]").forEach(e => { if (!(e.dataset.t in IT_TXT)) IT_TXT[e.dataset.t] = e.innerHTML; });let lg = "it", eta = "tutti", tipo = "tutti", formato = "tutti";
@@ -981,6 +1044,12 @@ const NATALE_ALBUM = NATALE || qs.get("colora") === "natale";
 if (NATALE_ALBUM) document.documentElement.classList.add("natale-album");
 function testo(k){ return (T[lg] && T[lg][k]) || IT_TXT[k] || T.it[k] || ""; }
 function linkDi(l){ return l.link[lg] || (l.kindle && l.kindle[lg]) || l.link.it; }
+/* da un link Amazon al libro (…/dp/ASIN) alla pagina «scrivi una recensione» dello stesso negozio, senza codice affiliato */
+function linkRecensione(u){
+  try { const x = new URL(u), m = x.pathname.match(/dp[/]([A-Z0-9]{10})/); return m && x.hostname.includes("amazon.") ? `https://${x.hostname}/review/create-review?asin=${m[1]}` : ""; }
+  catch (e) { return ""; }
+}
+function libroSuAmazon(l, lingua){ return (l.link && l.link[lingua]) || (l.kindle && l.kindle[lingua]) || (l.link && l.link.it) || (l.kindle && l.kindle.it) || ""; }
 
 function disegnaLibri(entra){
   const e = document.getElementById("eta");
@@ -999,6 +1068,7 @@ function disegnaLibri(entra){
   g.innerHTML = lista.length ? lista.map((l, i) => {
     const fascia = ETA.find(x => x.da && l.a[0] <= x.a && l.a[1] >= x.da);
     const url = l.link[lg];
+    const rec = l.stato === "presto" ? "" : linkRecensione(libroSuAmazon(l, lg));
     let compra;
     if (l.stato === "presto") compra = `<span class="presto">${testo("soon")}</span>`;
     else if (formato === "ebook" && l.kindle) compra = `<a class="btn btn-nero" href="${l.kindle[lg] || l.kindle.it}" target="_blank" rel="noopener" data-id="${l.id}-kindle">${testo("kindle")}</a>${l.kindle[lg] ? "" : `<span class="nolg">${testo("nolg")}</span>`}`;
@@ -1011,7 +1081,8 @@ function disegnaLibri(entra){
       <span class="eta-et" style="--c:${fascia ? fascia.c : "#eee"}">${l.eta[lg]}</span>
       <h3>${l.pagina ? `<a href="${l.pagina}">${l.tit[lg]}</a>` : l.tit[lg]}</h3>
       <p class="txt">${l.txt[lg]}</p>
-      <div class="compra">${compra}</div>
+      <div class="compra">${compra}</div>${rec ? `
+      <a class="rec" href="${rec}" target="_blank" rel="noopener" data-rec="${l.id}">${testo("rec")}</a>` : ""}
     </article>`;
   }).join("") : `<p class="vuoto">${testo("vuoto")}</p>`;
   sistemaNota();
@@ -1531,6 +1602,51 @@ document.getElementById("formEmail").addEventListener("submit", ev => {
   document.getElementById("grazie").style.display = "block";
 });
 
+/* ===== Recensioni: modulo «Raccontaci com'è andata» =====
+   I messaggi vanno a un'App web di Google (sito/recensioni/Codice.gs): una riga nel foglio «Recensioni Nico e Oscar» e una email a Maurizio.
+   Sul sito NON compare niente da solo: i messaggi col permesso li pubblichiamo a mano.
+   REC.url vuoto = il pulsante resta nascosto sul sito vero; su localhost il modulo si vede e l'invio è finto. */
+const REC = { url: "" };
+const REC_PROVA = !REC.url && /^(localhost|127[.]0[.]0[.]1)$/.test(location.hostname);
+(function(){
+  if (!REC.url && !REC_PROVA) return;
+  const el = id => document.getElementById(id), D = el("recDialog"), F = el("formRec"), G = el("recGrazie"), err = el("recErrore"), b = el("recInvia");
+  const conta = (p, t) => { if (window.goatcounter && goatcounter.count) goatcounter.count({path:p, title:t, event:true}); };
+  el("recInvito").hidden = false;
+  el("recLibro").innerHTML = `<option value="">Scegli…</option>` + LIBRI.filter(l => l.stato !== "presto").map(l => `<option value="${l.id}">${l.tit.it}</option>`).join("") + `<option value="altro">Più di uno / non ricordo</option>`;
+  el("recEta").innerHTML = `<option value="">—</option>` + [1,2,3,4,5,6,7,8,9,10].map(n => `<option>${n} ${n === 1 ? "anno" : "anni"}</option>`).join("") + `<option>più di 10 anni</option>`;
+  el("recApri").onclick = () => { F.hidden = false; G.hidden = true; err.style.display = "none"; D.showModal(); conta("recensione-apre", "Apre il modulo recensione"); };
+  el("recChiudi").onclick = el("recFine").onclick = () => D.close();
+  D.addEventListener("click", e => { if (e.target === D) D.close(); });
+  F.addEventListener("input", () => { err.style.display = "none"; });
+  F.addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const v = id => el(id).value.trim();
+    const errore = (t, id) => { err.textContent = t; err.style.display = "block"; if (id) el(id).focus(); };
+    err.style.display = "none";
+    if (!v("recLibro")) return errore("Scegli il libro.", "recLibro");
+    if (!v("recNome")) return errore("Scrivi il tuo nome o un'iniziale.", "recNome");
+    if (v("recTesto").length < 10) return errore("Scrivi almeno due righe.", "recTesto");
+    if (v("recEmail") && !el("recEmail").checkValidity()) return errore(testo("err_mail"), "recEmail");
+    if (!el("recPrivacy").checked) return errore(testo("err_cons"));
+    const libro = LIBRI.find(l => l.id === v("recLibro"));
+    b.disabled = true; b.textContent = "Invio…";
+    try {
+      if (REC_PROVA || v("recSito")) await new Promise(r => setTimeout(r, 700));   /* prova in locale, oppure campo-trappola riempito da un robot */
+      else {
+        const r = await fetch(REC.url, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({
+          libro: libro ? libro.tit.it : "Più di uno / non ricordo", nome: v("recNome"), eta: v("recEta"), testo: v("recTesto"), email: v("recEmail"), pubblica: el("recPubblica").checked, sito: ""})});
+        const j = await r.json(); if (!j || !j.ok) throw new Error((j && j.err) || "invio");
+      }
+      const u = libro ? linkRecensione(libroSuAmazon(libro, "it")) : "";
+      el("recAmazon").hidden = el("recAmazonRiga").hidden = !u; if (u) el("recAmazon").href = u;
+      F.reset(); F.hidden = true; G.hidden = false; D.querySelector(".foglio").scrollTop = 0;
+      conta("recensione-inviata", "Ha inviato il modulo recensione");
+    } catch (e) { errore("Non siamo riusciti a inviare il messaggio. Riprova tra poco, oppure scrivici a info@nicoeoscar.it."); }
+    b.disabled = false; b.textContent = "Invia il messaggio";
+  });
+})();
+
 /* ===== Natale: dal 1 novembre al 24 dicembre (o con ?natale=1) ===== */
 if (NATALE) { document.getElementById("natale").classList.add("on"); document.getElementById("tvNatale").classList.add("on"); }
 /* video di Natale: su schermi stretti va sotto l'album, per non spingere giù il disegno da colorare */
@@ -1579,6 +1695,7 @@ document.addEventListener("click", e => {
 /* ===== Clic verso Amazon contati da GoatCounter ===== */
 document.addEventListener("click", e => {
   const a = e.target.closest('a[href*="amazon."]'); if (!a || !window.goatcounter || !goatcounter.count) return;
+  if (a.dataset.rec) { goatcounter.count({path:"clic-recensione-" + a.dataset.rec, title:"Scrivi una recensione: " + a.dataset.rec, event:true}); return; }
   goatcounter.count({path:"clic-amazon-" + (a.dataset.id || "altro"), title:a.textContent.trim(), event:true});
 });
 
